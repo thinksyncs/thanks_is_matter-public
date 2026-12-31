@@ -9,7 +9,6 @@
   \usepackage[preprint]{icml2027}
 \fi
 \usepackage{amsmath,amssymb,amsthm}
-\newtheorem{theorem}{Theorem}
 \icmltitlerunning{The Necessary Irrationality of Saying Thank You}
 \begin{document}
 \twocolumn[
@@ -26,22 +25,22 @@ When Can Courtesy Add Zero Model Input Tokens?}
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-A person may want to thank an assistant even if the model gains nothing
-from being thanked. Can the person write as usual, reach the intended
-recipient, and add no model input tokens?
-We characterize when a deterministic policy can meet finite, one-step
-requirements for delivery, request identity, and token counts.
-We then test a single text box that accepts a whole message and
-delegates arithmetic or copying to a model.
-On two Qwen models, twelve supported messages reproduced the plain
-tasks' input and generated token sequences, but six unrecognized
-variants added 27 input tokens per model in total.
-A punctuation change can alter delivery, and a translation request
-can lose its source text, so removing interface steps leaves an
-open question about the work that speakers must do.
+Asking people to omit “please” to save tokens changes a human
+practice for the convenience of a machine. We ask when an assistant
+can preserve a speaker's words, deliver the intended request and
+add zero model input tokens. We give a finite test for compatibility
+of these obligations at one decision and an audit of both the
+visible conversation and the requests that reach the model.
+On two Qwen models a single text box reproduced the plain task's
+input and output token sequences for all 12 supported messages.
+Six unrecognized variants added 27 input tokens per model in
+aggregate. Even a successful model reply can leave a task open,
+causing a subsequent “Thank you.” to disappear from a translation
+request. The interface removes explicit controls. Whether speakers
+can also avoid learning its rules remains an empirical question.
 \end{abstract}
 
-\section{Who Does the Work?}
+\section{Introduction}
 
 Consider two messages sent to the same assistant.
 \begin{quote}
@@ -52,44 +51,41 @@ Our prototype sends only \texttt{7+5} to the model in the first
 case and the full string in the second. In both cases the writer added a short expression of thanks. To obtain the same saving, they would have
 to learn which way of saying thanks the software recognizes.
 
-Why should this matter if both answers are twelve? Suppose a
-speaker says, ``I want to thank whoever helps me. Why should I
-change the way I speak when the helper is a machine?'' The reason
-to speak belongs to that person. A program that inserts a polite
-closing on their behalf can produce the same visible text without
-giving them the experience of choosing and writing it. Someone
-else may have equally good reasons to say nothing.
+This discrepancy matters even when both replies are correct.
+Someone who thanks every person who helps them may want to do
+the same with an AI. For that speaker, thanking is part of the
+practice of being courteous. A program can append the very same
+words while taking the act of writing them away. Someone else may
+prefer to leave them out.
 
-We call this tension \emph{necessary irrationality}. Under an
-objective that values task completion and counts effort, a gratuitous
-act looks wasteful. If its value to the speaker is $b$ and the
-additional effort is $c$, the speaker gains $b-c$ when the task
-and model input stay fixed. For $b>c>0$ the act makes sense on
-the speaker's own terms. What is necessary for voluntary courtesy
-is the opportunity to choose, including the choice to decline.
-No assumption about a machine's feelings or a later change in human
-behavior is required.
+We call this a \emph{necessary irrationality}. An objective that
+counts only task success and cost treats the additional effort as
+waste. A speaker may value acting consistently across encounters,
+including those with a machine. Preserving that opportunity is
+necessary if the practice is to remain voluntary. Its value is a
+normative premise. Whether using AI changes how people subsequently
+treat one another is an open empirical question.
 
 \emph{The burden of optimization should fall on the machine,
-even when it would be cheaper to change the speaker's habit.} Preserve the
-person's words and the delivery they were promised. Then ask how much
-inference can be avoided. We add a distinct engineering target of
-zero incremental model input relative to the same task without a
-closing. The ethical premise alone implies no particular token budget.
+even when it would be cheaper to change the speaker's habit.}
+This premise rules out making courtesy contingent on extra work
+to assist the optimizer. A separate engineering choice sets the
+target of zero incremental model input relative to the same
+task without the closing. Neither premise grants permission to
+silently change who receives the words.
 
-An early interface exposed the task, closing, and recipient in
-separate fields. It asked for confirmation. These controls make
-intentions observable to a tester, yet they charge the speaker for
-helping the system save tokens. A confirmation step that
-takes both speakers the same time cancels out of a comparison of
-thanking with silence. Both can be worse off. An evaluation needs
-an ordinary writing baseline.
+An early interface asked the speaker to separate the task from the
+closing, select a destination and confirm a preview. Those controls
+made delivery testable at the cost of the very work we wanted to
+avoid. A comparison of polite and plain requests within that
+interface would miss any burden common to both.
 
-We give a finite test for when a single observable message can
-satisfy several delivery and cost requirements. We then audit what
-the speaker wrote and what the model received across turns. Finally,
-we use a working example and deliberate failures to show how much
-can be missed by testing only inputs inside a grammar.
+We make three contributions. First, we specify when exact delivery
+and a token budget can coexist given the information available
+to an assistant. Second, we test attributed words and delivered
+requests against separate expectations across turns. Third, we
+use a single text box to locate failures of delivery and input
+parity that tests confined to supported messages would miss.
 
 \section{What Counts as Delivery?}
 \label{sec:delivery}
@@ -129,110 +125,57 @@ that state forward. The hidden preference in the preceding example
 offers no such evidence. Conflating the two excuses a correctable
 error as an impossibility.
 
-\section{A Finite Test for One Decision}
+\section{When Can Both Promises Hold?}
 \label{sec:test}
 
-\paragraph{Inputs to the test.}
-Let $I$ be a finite set of cases. Case $i$ specifies an observation
-$o_i$ and an independently defined, nonempty set $A_i$ of
-permitted actions from a finite universe $U$. An action is either a
-complete ordered model request, including its context, or $\bot$
-for no call. Its input cost $c(a)$ is the token count under a
-fixed serialization and tokenizer, with $c(\bot)=0$. Include any
-cost-relevant configuration in the description of the action.
+For a finite set of cases $i$, fix the observation $o_i$ available
+to the application, including permitted history and state.
+Independently specify a nonempty set $A_i$ of acceptable actions
+from a finite universe. An action is a complete ordered model
+request, including context, or $\bot$ for no call. Let $c(a)$ be
+its input token count under fixed serialization and tokenization,
+with $c(\bot)=0$. A deterministic policy must choose $f(o_i)\in A_i$.
+It has no access to the case index or a hidden preference.
 
-We allow a cap $b_i$ for each case, possibly infinite. Two
-additional sets of pairs, $E$ and $L$, require the same request
-or just the same token count, respectively. The question is
-whether there exists a deterministic function $f$ of the
-\emph{observation alone} such that, writing $a_i=f(o_i)$,
-\begin{align*}
- a_i&\in A_i,\qquad c(a_i)\le b_i &&(i\in I),\\
- a_i&=a_j &&((i,j)\in E),\\
- c(a_i)&=c(a_j) &&((i,j)\in L).
-\end{align*}
-For exact recovery of a plain task, include a reference case whose
-only allowed action is the intended plain request and connect it
-with an $E$ edge. For equality of counts alone use an $L$ edge.
-For a fixed upper bound only, set the cap. A smaller count can
-meet that cap while failing count equality.
+A case can have an input cap $b_i$ (infinite by default).
+Some pairs $E$ require identical actions. Others $L$ require
+equal counts. Link a polite case to a reference case with a
+singleton plain request using $E$ to require exact recovery, or
+$L$ for count parity. Two distinct requests of length ten meet
+parity. Requests of lengths ten and eleven both meet a cap of
+eleven but fail parity.
 
-\paragraph{Construction.}
-Join cases with the same observation or an $E$ edge. For each
-connected component $G$ of this graph, form
+\paragraph{Feasibility at one decision.}
+Connect cases with equal observations or a link in $E$.
+For each connected component $G$, retain the actions that all
+its cases permit within their respective caps,
 \[
  B_G=\bigcap_{i\in G}\{a\in A_i:c(a)\le b_i\}.
 \]
-Now regard each $G$ as a vertex and join two vertices if an $L$
-edge links their cases. Include isolated vertices at both steps.
-Write $D$ for a component of this second graph and
-$S_G=\{c(a):a\in B_G\}$.
-
-\begin{theorem}[Joint feasibility]\label{thm:joint}
-Under precisely the constraints above, a policy exists if and only if
+Next connect these groups by the links in $L$. Include isolated
+vertices at both stages. A policy exists exactly when every
+resulting component $D$ satisfies
 \[
-                   \bigcap_{G\in D} S_G\ne\varnothing
-                   \quad\text{for every }D .
+             \bigcap_{G\in D}\{c(a):a\in B_G\}\ne\varnothing .
 \]
-When $L$ is empty this reduces to $B_G\ne\varnothing$ for every $G$.
-\end{theorem}
+The first grouping forces a single action and the second a
+single cost. Conversely, a common cost in each $D$ lets us choose
+one permitted action per $G$ at that cost. This assigns each
+represented observation a unique action. With no count links,
+the test reduces to nonempty $B_G$ for every group.
 
-\begin{proof}
-Equal observations force a common action because $f$ is a function.
-Edges in $E$ require the same equality. Along any path in the first
-graph the action is therefore constant. It belongs to $B_G$.
-Every edge of the second graph forces equality of the costs of the
-two selected actions. Their common cost throughout $D$ must belong
-to every $S_G$ in that component.
+The order matters. If two indistinguishable cases require
+different literal requests of the same length, intersecting
+lengths first hides the conflict. No amount of training can
+guarantee both deliveries. If a literal request exceeds the plain
+budget, even knowing the intention will not make it fit.
 
-Conversely, choose a common cost for each $D$. For each of its
-vertices $G$, choose an action in $B_G$ at that cost. Assign the
-action to all observations in $G$. No observation occurs in two
-different vertices, so this defines a function on the represented
-observations. Membership in $B_G$ ensures permissions and caps,
-and the two constructions enforce $E$ and $L$.
-\end{proof}
-
-\paragraph{Why the order matters.}
-Two different observations may require different requests of
-length ten. A common length is possible even when a common request
-is impossible. Make the observations identical and no policy
-can deliver both required requests. Intersecting lengths first
-would miss this conflict. Conversely, requests of lengths ten and
-eleven can each meet a cap of eleven without achieving parity.
-Checking neighboring sets alone also fails. The sets
-$\{a,b\}$, $\{b,d\}$ and $\{a,d\}$ overlap in pairs but share
-no action.
-
-\paragraph{What was assumed.}
-An unrestricted lookup table is allowed. The test does not learn
-permissions, find missing intentions or guarantee an efficient
-implementation. An omitted intention can turn an empty intersection
-into an apparently feasible one. For two incompatible intentions
-occurring with conditional probabilities $p$ and $1-p$ at a single
-observation, even a randomized decision has error at least
-$\min(p,1-p)$. Applying either our policy or literal relay to twelve
-duplicated messages with opposing targets gave 12 successes out of
-24. The constructed balance tells us nothing about $p$ in use.
-
-\paragraph{Checking the construction.}
-For a fixed $D$ and cost $t$, let $m_G(t)$ count actions in $B_G$
-at cost $t$. Choices in distinct vertices at that cost are independent,
-and different common costs are disjoint possibilities. The number of
-policies on represented observations is therefore
-\[
-        \prod_D\left(\sum_{t\in c(U)}\prod_{G\in D}m_G(t)\right).
-\]
-We cross-checked this expression against a separate enumeration of
-functions of observations. Three cases give five observation
-partitions. Each of three pairs has no link, an exact link, or a
-length link. Each case permits one of seven nonempty subsets of
-three actions. With two cost maps and two cap vectors this gives
-$5\cdot 3^3\cdot 7^3\cdot 4=185{,}220$ labeled settings.
-The two counts agreed in all settings. The cost maps were
-$(0,1,1)$ and $(0,1,2)$, and the caps were $(2,2,2)$ and
-$(0,1,2)$. This checks an implementation of the argument on a
-small domain.
+This elementary test assumes unrestricted choice of a function
+and no further constraints. It neither learns $A_i$ nor detects
+omitted intentions. It covers one decision. An allowed action may
+erase the very state needed on a later turn, as in the translation
+example. Appendix~\ref{app:finite} checks the construction by
+independent enumeration.
 
 \section{Auditing Two Histories}
 \label{sec:audit}
@@ -253,58 +196,29 @@ Compare them to an independent sequence of tasks and replies.
 A failed call still counts as an attempt. Erasing the outgoing task
 would save tokens but fail this second check.
 
-\paragraph{What follows across turns.}
-Fix initial model history, request construction, task sequence and
-model settings. For each delegated task assume exact recovery of
-the reference body. Couple the runs so that identical requests
-receive the same outcome, including reply or failure. Identical
-histories and bodies then give identical requests. On success
-both histories append the same task and reply. On failure neither
-commits. A local acknowledgment makes no call and leaves model
-history untouched. Induction gives identical model requests at all
-matched steps, hence zero extra model input through any fixed
-follow-up. This argument needs no assumption of constant output
-length across \emph{different} requests.
+\paragraph{Why later requests matter.}
+A single local closing can be absent from the current request
+and still leak into the next one. Fix the initial history, task
+sequence, serialization and model settings. Couple identical
+requests to the same reply or failure. If the adapter recovers
+each plain task exactly, both runs append the same task and reply
+on success and neither commits on failure. A local acknowledgment
+changes only the visible history. The model histories thus remain
+identical through any fixed follow-up. Real users can change their
+next message after a local reply, and hosted runs can diverge.
 
-This is a conditional invariant for a fixed policy. An action allowed
-now may discard information needed later. For instance, one permitted action may preserve a pending
-translation flag while another clears it. If the latter merges
-a request for literal text with a local closing, a feasible first
-step can make the next step impossible.
-Theorem~\ref{thm:joint} does not synthesize a policy over future
-states. Nor can it predict
-how people will change their next request in response to a local reply.
+\paragraph{A fault invisible to fixed destinations.}
+To isolate the audit from language recognition, we used a separate
+scripted interface that declares a destination for each closing.
+We injected a fault that forwards a local closing if the preceding
+one went to the model. Every test with a fixed destination passed.
+Allowing switches exposed 284 violations among 625 four-turn paths.
+An auditor that checks only answers or only continuous use of
+one destination would miss the fault. Appendix~\ref{app:audit}
+gives the controls and their scope.
 
-\paragraph{A failure that requires switching.}
-A separate diagnostic interface allows an explicit declaration of
-destination. A script can therefore supply a ground truth unavailable
-from text alone. Each turn permits silence or one of two closings,
-each kept local or sent literally. In this test silence means omitting
-the closing. The task still goes to the model. We held the four
-tasks and their respective replies fixed and added a common fifth
-request. All $5^4=625$ paths passed for the reference implementation.
-
-Now inject one fault. Send a local closing to the model if the
-immediately preceding closing was sent literally. Each suite that
-keeps the destination fixed passes all $3^4=81$ paths, including
-omissions. When switches are allowed, the fault violates delivery
-on 284 paths. There are three positions for the pair, four language
-combinations, and 25 assignments to the remaining positions. Only
-pairs starting at positions one and three can co-occur. Subtract
-their 16 overlaps to obtain $3\cdot4\cdot25-16=284$.
-This conditional fault would be invisible to a comparison
-limited to people who never switch destinations.
-
-In a second injection, swap every nonempty destination before the
-preview. On every path the preview predicts the actual request
-and the user's own words remain intact. Still, 624 paths violate
-the original declaration. Only the all-blank path escapes. A script
-always confirmed the preview. This tests the auditor, without
-estimating how many people would catch an error.
-
-\section{A Single Message in Practice}
-
-\subsection{A Deliberately Limited Service}
+\section{Evaluation of a Single Text Box}
+\label{sec:models}
 
 The speaker submits one ordinary string. The application retains
 the original in its session transcript and applies a deterministic
@@ -325,124 +239,54 @@ For zero or multiple parses the entire string goes through.
 The record of what was sent is available after sending.
 It cannot prevent an unwanted disclosure.
 
-\subsection{What the Grammar Hides}
+\paragraph{Can the speaker vary the wording?}
+All 1,080 combinations generated from the grammar matched the
+plain task's request history through a scripted follow-up.
+However, when we fixed the intended delivery and varied the
+wording, punctuation and separator, only two of eight attached
+closings and two of four standalone ones met the same target.
+These are constructed counterexamples. Neither result estimates
+coverage in ordinary conversation.
 
-We crossed 12 distinct task bodies with all nine openings and ten
-endings in the rules. The 1,080 inputs include 12 plain baselines.
-For each we captured actual requests and committed histories at
-a scripted backend. All matched the corresponding plain tasks
-through a fixed follow-up. Nine standalone acknowledgments
-each skipped a call after completion and went through at cold
-start. Twelve literal controls, including translation and correction,
-passed unchanged. A separate test checked all four-turn sequences
-over five whole messages against an independently specified
-reference. This test has 625 paths by construction and uses no
-destination labels.
+\paragraph{Do equal inputs preserve performance?}
+For each of two Qwen models we compared three calls per item.
+\emph{Plain} sends the concise task. \emph{Full} sends the original
+message verbatim to the model. \emph{Single} submits that same
+message to the application. On all 12 supported items per model,
+Single reproduced every Plain input and generated token ID. The
+six uncovered items went through in full and added 27 input tokens
+per model in total. These cases remain in the evaluation.
 
-These results measure consistency with a grammar used to generate
-the inputs. As a stress test we instead fixed the intended routing
-and varied two English expressions, ``Thanks'' and ``Thank you,''
-each followed by a period or an exclamation mark. We tested each
-alone after completion and attached to \texttt{7+5} by a space or
-a newline. The target in each case was to add nothing to the model
-request sequence. Only two of four standalone messages and two of
-eight attached messages met that target. Neither exclamation-mark
-variant worked in either position. Adding these particular strings
-to a list would fix this test. It would leave the question of
-unseen expressions open.
+The comparison that matters for a person accustomed to literal
+chat is Single versus Full. With Qwen3-4B, Single corrected two
+English copy answers and lost one Japanese answer on the supported
+set. The smaller model missed every supported exact target under
+both Single and Plain. A local calculator and copy function solved
+all 12 supported items without model inference. These tasks isolate
+request construction but provide little evidence of practical
+efficiency or general quality preservation.
+Appendix~\ref{app:single} reports all conditions.
+Appendix~\ref{app:declared} separates earlier experiments that
+supplied the boundary to the application.
 
-\subsection{Model Runs Including Fallbacks}
-\label{sec:models}
+\section{Does the Speaker Still Do the Work?}
 
-\begin{table}[t]
-\caption{Input tokens, generated tokens, and exact answers, summed over separate calls. Each model saw 12 supported messages (In) and six unrecognized ones (Out). Plain sends the concise task, Full sends the entire message, and Single gives the entire message to the application.}
-\label{tab:qwen}
-\centering
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
-\toprule
-Model & Set & Plain & Full & Single \\
-\midrule
-0.5B & In & 421/165/0 & 483/188/1 & 421/165/0\\
-     & Out & 207/72/0 & 234/93/0 & 234/93/0\\
-4B   & In & 649/38/10 & 711/42/9 & 649/38/10\\
-     & Out & 321/18/5 & 348/18/5 & 348/18/5\\
-\bottomrule
-\end{tabular*}
-\end{table}
+A service can impose an extra operation, reward particular
+wording, or require users to anticipate and repair an incorrect
+delivery. This prototype removes the first requirement.
+The difference between “Thanks.” and “Thank you.” exposes
+the second. The lost translation illustrates the third.
+We have no participant data.
 
-For each of 18 examples per model we ran three independent calls
-with fresh histories (Table~\ref{tab:qwen}). We compared all prompt
-and generated token IDs, including the prompt template and generated
-stop tokens. We scored the full decoded answer after excluding the
-stop, without trimming. The first run used Qwen2.5-0.5B-Instruct
-with 4-bit ONNX weights and a 20-token cap. After its low exact
-scores we used Qwen3-4B-Instruct-2507 with Q4\_K\_M weights, a
-32-token cap and a fixed answer-format instruction in all three
-conditions. Both runs used greedy decoding. The change of prompt,
-runtime, model and cap precludes attributing differences to size.
-
-On every supported example, Single and Plain matched in both ID
-sequences on each model. The smaller model missed all twelve exact
-targets in both conditions. For the larger model, Single corrected
-two English copy answers relative to Full and lost one Japanese
-answer by retaining quotation marks. Identical computation relative
-to Plain provides no guarantee of equivalent performance relative
-to Full.
-
-The uncovered examples included ``Could you please calculate
-7 + 5?'' and a Japanese closing expressing how helpful the service
-always is. All six passed through literally. Across all 18 items,
-Single used 655 input tokens versus 628 for Plain on the smaller
-model and 997 versus 970 on the larger. Each saved 62 tokens
-relative to Full and spent 27 more than Plain. A scripted follow-up
-also retained the extra text. The proportion of uncovered items
-was chosen deliberately and estimates no population frequency.
-
-\paragraph{A simpler baseline.}
-The offline demonstration already contains a calculator and a copy
-function. Running that code after the same routing step, with no
-language model, solved all twelve supported examples and none of
-the six uncovered ones. Thus the supported tasks are useful for
-testing request construction precisely. They provide little evidence
-for an efficiency advantage over local execution. A deployment
-study needs tasks for which model inference adds value.
-
-\section{What Would Count as Less Work?}
-
-There are at least three ways a system can make a person pay for
-its optimization. It can ask for another operation. It can make
-savings conditional on choosing particular words. It can require
-the person to anticipate or repair a routing decision. Our prototype
-removes the first requirement, exhibits the second, and cannot
-rule out the third. We have no participant data.
-
-A decisive comparison would freeze the rules and collect
-independently authored English and Japanese messages before
-revealing the supported phrases. Randomly assign people to
-ordinary chat, the single-box service, or the explicit control.
-Include cases with no closing, local thanks, literal delivery,
-pending clarifications, and later references to visible messages.
-Specify the required recipient outside the routing system on
-directed trials. Use separate free-choice trials to assess whether
-speakers felt that the words were their own.
-
-Count every assigned trial, including abandonment and
-reformulation. For trials with a defined plain task, report the
-fraction meeting \emph{both} the intended delivery and the
-plain input budget on the first attempt. Separately report
-tasks where literal delivery alone already exceeds that budget.
-Stratify by whether the interface offers the required action.
-Compare time, edits and mistaken beliefs about the recipient
-on shared tasks, including those where speakers decline to thank.
-Measure total model input spent on repairs as well.
-
-Set practical noninferiority margins and sample sizes before data
-collection. If people in the single-box condition repeatedly change
-their words to obtain savings, or mistake who received them more
-often than the margin allows, the claim that the machine absorbed
-the work fails. A perfect internal trace would leave that result
-unchanged. A later measure of spontaneous thanks to another person
-would address a different question about cultural transfer.
+A human evaluation should collect independently authored messages
+before disclosing the grammar. Compare ordinary chat, the single
+text box and explicit controls on tasks with shared delivery options.
+The primary outcome should be the fraction of assigned trials
+meeting both delivery and budget on the first attempt. Measure
+time, edits and misunderstanding of the recipient separately.
+Additional reformulation or recipient errors beyond a prespecified
+margin would count against the claim even if every internal trace
+passed. Appendix~\ref{app:study} describes a proposed protocol.
 
 \section{Relation to Earlier Work}
 
@@ -514,4 +358,87 @@ earlier review.\fi
 
 \bibliography{refs}
 \bibliographystyle{icml2027}
+
+\clearpage
+\appendix
+\onecolumn
+\section{Single-Message Experiments}
+\label{app:single}
+
+\paragraph{Comparisons and scoring.}
+The unit of comparison is one independently executed call in a fresh conversation. We ran each of the three conditions in Section~\ref{sec:models} for every item, for 108 calls. We compared the entire prompt and generated ID arrays, including chat templates and generated stop tokens, before aggregating. Correctness requires the full decoded answer, excluding the stop, to equal the target without trimming. Each condition uses the same task and target. The deliberate inclusion of six uncovered items prevents a test that reports savings only when recognition succeeds.
+
+\begin{table}[!ht]
+\caption{Single text box. Entries give input tokens / generated tokens / exact answers. The last column counts items with both ID sequences identical under Single and Plain. The comparison is within each model.}
+\label{tab:qwen}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Model & Set & Plain & Full & Single & Same IDs\\
+\midrule
+Qwen2.5-0.5B & Supported & 421/165/0 & 483/188/1 & 421/165/0 & 12/12\\
+ & Uncovered & 207/72/0 & 234/93/0 & 234/93/0 & 0/6\\
+Qwen3-4B & Supported & 649/38/10 & 711/42/9 & 649/38/10 & 12/12\\
+ & Uncovered & 321/18/5 & 348/18/5 & 348/18/5 & 0/6\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The first run used Qwen2.5-0.5B-Instruct with 4-bit ONNX weights and a 20-token cap. After the low exact scores we used Qwen3-4B-Instruct-2507 with Q4\_K\_M weights, a 32-token cap and a fixed answer-format instruction in all arms. Both used greedy decoding. Model, runtime, instruction and cap changed together. Table~\ref{tab:qwen} therefore cannot isolate a model-size effect. Single used 655 versus 628 Plain input tokens on the smaller model and 997 versus 970 on the larger. Each saved 62 relative to Full. Running the demonstration's calculator and copy function after the same routing step gave 12/12 supported and 0/6 uncovered exact answers without inference.
+
+\paragraph{Text and state controls.}
+We crossed 12 bodies with nine openings and ten endings including empty choices, giving 1,080 distinct inputs, 12 of them plain. At a recording backend we captured the request, reply, committed histories and a fixed follow-up. All traces matched their plain counterparts. Nine standalone forms each skipped a call after completion and passed through at cold start. All 12 literal controls passed unchanged. In a separate test all $5^4$ sequences of five fixed whole messages matched an independent reference. These sequences use no destination labels.
+
+We held the target fixed at one backend request containing only \texttt{7+5}. We varied “Thanks” versus “Thank you”, period versus exclamation mark, and a space versus newline before an attached closing. Only “Thank you.” with either separator passed. When sent separately after completion, both period forms passed. Uncovered model inputs included “Could you please calculate 7 + 5?” and a Japanese closing expressing how helpful the service always is. The full text remained in the next scripted request. The pending translation in Section~\ref{sec:delivery} used a scripted reply and a subsequent request to quote the last backend answer. It tested routing without requiring a model to translate.
+
+\section{Finite Checks on the Decision Rule}
+\label{app:finite}
+
+Write $U$ for the action universe and $m_G(t)$ for the number of actions in $B_G$ costing $t$. Choices within a common cost are independent between groups. Different costs are disjoint possibilities. The number of deterministic policies on represented observations is therefore
+\[
+        \prod_D\left(\sum_{t\in c(U)}\prod_{G\in D}m_G(t)\right).
+\]
+An independent enumerator tried every function of the observations. We used three cases with five possible observation partitions, three pair types (none, exact, count) on each of three edges, and seven nonempty permission sets per case drawn from three actions. The two cost maps $(0,1,1)$ and $(0,1,2)$ were crossed with caps $(2,2,2)$ and $(0,1,2)$. The counts agreed in all $5\cdot3^3\cdot7^3\cdot4=185{,}220$ labeled settings. This checks code on a small domain.
+
+In a separate control, each of 12 messages appeared twice under identical observations with opposing requirements, literal or local. Both Single and literal relay met 12/24, on opposite halves. For incompatible actions with conditional probabilities $p$ and $1-p$, even randomization leaves error at least $\min(p,1-p)$. The chosen balance tells us nothing about $p$ among users.
+
+\section{Audits with Explicit Delivery Instructions}
+\label{app:audit}
+
+\paragraph{Switching destinations.}
+At each of four turns a script supplies a fixed task and one of five choices. It omits the closing or adds an English or Japanese closing that stays local or goes to the model. Replies are fixed by turn. A fifth common request tests retained history. All 625 paths passed on the reference implementation. For the fault in Section~\ref{sec:audit}, each fixed-destination suite passed all $3^4=81$ paths. A literal-to-local transition can start in three places with four language combinations and 25 assignments elsewhere. Only starts one and three can coincide, giving $3\cdot4\cdot25-16=284$ wrong paths. In a second control we swapped every nonempty destination before preview. A script always confirmed. All previews matched the resulting requests, yet 624 paths violated the original instructions. Only the all-blank path escaped.
+
+\paragraph{Bounded state checks.}
+A separate Quint model compares a mediator with a reference over eight typed inputs, two replies, success or failure and the next completion bit. We checked committed histories, attempted requests, displayed user inputs, completion, observed decisions and preservation of committed state after a failure. Breadth-first exploration with Quint 0.35.1 (JavaScript evaluator) reached 15,052 states including the root over 47,680 transitions through depth three. Neither this run nor 1,000 simulated traces of up to 20 steps (seed 1) found a violation. Suppressing pending input and committing a failed call were each detected at depth one. Leaking a display marker into a later request was detected at depth two. These bounded checks abstract away tokenization, natural language recognition and the text of displayed replies. They establish no refinement or liveness result.
+
+\section{Earlier Model Experiments with Declared Boundaries}
+\label{app:declared}
+
+Here the caller supplied the boundary. These experiments cannot measure the cost of finding it. Plain and Local submit the same task, while Literal submits the entire message shown in Local. Each arm ran separately. In Table~\ref{tab:earlier} the first two blocks use 4-bit ONNX weights, greedy decoding and a 20-token limit. Scoring strips outer whitespace. The second block reuses the 12 English tasks with a capitalization change and adds 12 Japanese tasks. Its token totals include two additional dialogues with 28 calls in all for Plain or Local and 30 for Literal. Every follow-up missed. In the last block a fresh Plain repeat also matched Plain. The 1.7B run used int8 ONNX, thinking disabled and a 32-token limit. Fourteen of 24 generations hit the cap. The 4B run used a 4-bit GGUF model and a 128-token limit. Both used greedy decoding.
+
+\begin{table}[!ht]
+\caption{Declared roles, separate runs. Entries give input tokens / generated tokens / exact task answers. Plain and Local matched on both ID sequences in each comparison. Scores in the bilingual block cover the 24 single turns.}
+\label{tab:earlier}
+\centering
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Test & Model & Plain or Local & Literal\\
+\midrule
+Only “please” and a space (12) & Qwen2.5-0.5B & 500/61/5 & 512/38/4\\
+ & SmolLM2-135M & 513/170/0 & 525/161/0\\
+Bilingual (24) plus dialogues & Qwen2.5-0.5B & 1,243/258/7 & 1,456/280/6\\
+ & SmolLM2-135M & 1,510/411/0 & 1,912/487/0\\
+Six separate requests & Qwen3-1.7B & 229/119/1 & 262/164/1\\
+One six-item batch & Qwen3-4B-Instruct-2507 & 208/28/5 & 237/28/5\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Hosted services.}
+On 30 December 2026 (Japan time) each condition used two fresh numbered batches (6 and 12 items). We designed the second after seeing the first and fixed each key before its run. We trimmed lines, ignored blank lines and compared answers in order. For Plain, Literal, Local and a fresh Plain repeat, signed-out ChatGPT web scored 15, 18, 18 and 18 out of 18. The repeat corrected all three errors from the same text. Model and token counts were unavailable. Gemini 3.5 Flash via Vertex AI (default sampling, cap 4,096) scored 18 in each condition. Input counts were 620, 729, 620 and 620. Each used 60 answer tokens. Reasoning counts were 3,118, 3,651, 3,730 and 3,237. In the second batch Local used 3,343 total tokens versus 3,119 for Literal despite shorter input. We excluded two rejected Argon calls and an unintended repeat. Two shared contexts per condition cannot support a population claim.
+
+\section{Proposed Human Evaluation}
+\label{app:study}
+
+Freeze the grammar. Randomly assign participants to the three interfaces in Section~6. Use English and Japanese tasks with silence, local thanks, literal data, pending requests and later references. Record intended recipients independently of the router on directed trials. Use free-choice trials to ask whether people felt the words were their own. Count abandonment and repairs, including all model input spent on corrections. Report cases where literal delivery alone exceeds budget separately and stratify by available actions. Prespecify sample sizes and practical noninferiority margins before collecting data. This study has not been run.
 \end{document}

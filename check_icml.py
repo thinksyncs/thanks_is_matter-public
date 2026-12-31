@@ -22,8 +22,8 @@ def components(nodes, edges):
 
 def count(obs, links, allowed, cost, caps):
     """Intersect on exact equality first, then count choices per common length."""
-    exact = [(i, j) for (i, j), kind in links.items()
-             if obs[i] == obs[j] or kind == "E"]
+    exact = [(i, j) for i, j in combinations(range(len(obs)), 2) if obs[i] == obs[j]]
+    exact.extend(pair for pair, kind in links.items() if kind == "E")
     blocks = components(range(len(obs)), exact)
     owner = {i: b for b, group in enumerate(blocks) for i in group}
     lengths = [(owner[i], owner[j]) for (i, j), k in links.items() if k == "L"]
@@ -53,6 +53,9 @@ def graphs():
     # Two singleton permissions give a minimal separation. Equal lengths do
     # not resolve conflicting obligations on one indistinguishable input.
     tied = (0, 1, 1)
+    # A missing pair still forces the same action on identical observations.
+    sparse = ('00', {}, [{1}, {2}], tied, (1, 1))
+    assert count(*sparse) == enumerate_policies(*sparse) == 0
     for obs, link, expected in [("01", "L", 1), ("01", "E", 0), ("00", "L", 0)]:
         assert count(obs, {(0, 1): link}, [{1}, {2}], tied, (1, 1)) == expected
     assert count("0", {}, [{2}], (0, 1, 2), (1,)) == 0  # cap alone can fail
