@@ -41,11 +41,12 @@ at one decision. Giving the policy perfect case information
 makes 8,898 of 115,488 infeasible synthetic specifications
 feasible. The rest remain impossible under the same constraints.
 A paired audit checks what the speaker sees and what the model
-receives. On two Qwen models, the routed input and generated
-tokens matched the plain task on all 12 supported messages.
+receives. On two Qwen models, routed and plain requests produced
+identical input and output token sequences on 12/12 supported items.
 Six uncovered messages added 27 input tokens per model in total.
-A separate translation test lost the source text. Even an
-interface with no extra controls can make people adapt their wording.
+A separate translation test lost the source text. Even without
+extra controls, writers may have an incentive to change their
+wording.
 \end{abstract}
 
 \section{Introduction}
@@ -475,9 +476,8 @@ and bounded state checks.
 Of the 185,220 labeled specifications in Appendix~\ref{app:finite},
 69,732 admitted a policy with the supplied observations.
 Distinguishing every case made another 8,898 feasible.
-The other 106,590 failed even then. The constructed grid cannot estimate how often richer
-dialogue state would help users. The following tests use scripted backends
-and, separately, model calls.
+The other 106,590 failed even then. This grid cannot estimate
+how often richer dialogue state would help users.
 
 \subsection{Conformance and Wording}
 
@@ -627,18 +627,18 @@ They cannot validate the single text box.
 
 I want to extend the same courtesy to anyone I address,
 including an AI. Others should be equally free to say nothing.
-The decision test identifies when a specified delivery
-can meet an input budget. The audit checks what happens
+Our test decides whether a policy can meet fixed delivery and
+input constraints at one decision. The audit checks what happens
 after Send. If people have to learn whether “Thanks.” or
 “Thank you.” saves tokens, the system has already returned
 part of the work to them.
 
 \section*{Impact Statement}
-A recognizer trained on a narrow range of expressions can reward
-people who adopt its preferred register and penalize others.
+A narrow grammar can reward people who adopt its
+preferred register and penalize others.
 Literal fallback may expose words a speaker expected to remain
 local. Suppressing an apparent closing may instead destroy data.
-A client that stores both histories also needs a deletion policy.
+Both histories need a deletion policy.
 For conversations involving consent, distress, or an unresolved
 request, this prototype provides no basis for silently discarding
 text. No study of people or long-term social effects was conducted.
