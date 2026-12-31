@@ -1,0 +1,77 @@
+{
+  "graphs": [
+    {
+      "cost": [
+        0,
+        1,
+        1
+      ],
+      "caps": [
+        2,
+        2,
+        2
+      ],
+      "checked": 46305,
+      "feasible": 26313,
+      "policies": 40512
+    },
+    {
+      "cost": [
+        0,
+        1,
+        1
+      ],
+      "caps": [
+        0,
+        1,
+        2
+      ],
+      "checked": 46305,
+      "feasible": 9696,
+      "policies": 11200
+    },
+    {
+      "cost": [
+        0,
+        1,
+        2
+      ],
+      "caps": [
+        2,
+        2,
+        2
+      ],
+      "checked": 46305,
+      "feasible": 24339,
+      "policies": 33216
+    },
+    {
+      "cost": [
+        0,
+        1,
+        2
+      ],
+      "caps": [
+        0,
+        1,
+        2
+      ],
+      "checked": 46305,
+      "feasible": 9384,
+      "policies": 10240
+    }
+  ],
+  "delivery": {
+    "pending_source_forwarded": false,
+    "visible_last_reply": "You're welcome.",
+    "backend_last_reply": "Send the source text.",
+    "attached_matched_of_8": [
+      "7+5 Thank you.",
+      "7+5\nThank you."
+    ],
+    "standalone_matched_of_4": [
+      "Thanks.",
+      "Thank you."
+    ]
+  }
+}
