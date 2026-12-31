@@ -44,3 +44,33 @@ grep -qi 'McKenzie' paper.txt
 grep -q 'Akira Okutomi' paper.txt
 grep -q '10.54941/ahfe1008271' paper.bbl
 echo 'Clean upload sources reproduce the preprint.'
+
+# Build branch only. Export the two public release files and a visual proof.
+if [[ "${GITHUB_REPOSITORY:-}" == "thinksyncs/thanks_is_matter-public" && "${GITHUB_REF_NAME:-}" == "build/arxiv-368e545" ]]; then
+  cmp paper.pdf verify/paper.pdf
+  pdftoppm -f 1 -l 1 -scale-to 960 -singlefile -jpeg paper.pdf first
+  pdftoppm -f 6 -l 6 -scale-to 960 -singlefile -jpeg paper.pdf conclusion
+  python3 - <<'PY'
+import base64, pathlib, subprocess, tarfile
+p=pathlib.Path
+with tarfile.open("thanks-is-matter-arxiv.tar.gz") as t:
+    assert sorted(t.getnames())==sorted("paper.tex paper.bbl icml2027.sty fancyhdr.sty algorithm.sty algorithmic.sty".split())
+    for m in t:
+        assert m.isfile() and t.extractfile(m).read()==p(m.name).read_bytes()
+pages=p('paper.txt').read_text().strip().split('\f')
+assert len(pages)==11
+for n,word in [(1,'37,044'),(1,'185,220'),(1,'115,488'),(1,'8,898'),(6,'Speakers should be free'),(6,'McKenzie'),(6,'AI Use Disclosure'),(6,'independent critiques'),(7,'References'),(8,'Single-Message Experiments'),(9,'Audits with Explicit'),(10,'Earlier Model Experiments'),(11,'Proposed Human Evaluation')]:
+    assert word in pages[n-1], (word,n)
+text=subprocess.check_output(["pdftotext","-f","6","-l","6","-raw","paper.pdf","-"],text=True)
+import re
+disclosure=" ".join(re.sub(r"-\s*\n", "",text).split())
+assert "The author conceived the research question and established the design requirements. ChatGPT and Codex assisted with formalization, implementation, experiments, analysis, and most of the manuscript drafting. Gemini and OpenAI models provided independent critiques. The author takes full responsibility for the manuscript." in disclosure, disclosure[-600:]
+print("Checked upload, references, updated paragraphs and all 11 pages")
+for file in ['paper.pdf','thanks-is-matter-arxiv.tar.gz','first.jpg','conclusion.jpg']:
+    data=p(file).read_bytes()
+    b=base64.b64encode(data).decode()
+    print('PROOF-FILE',file,len(data),subprocess.check_output(['git','hash-object',file],text=True).strip())
+    for i in range(0,len(b),2048):
+        print('PROOF-BYTES',file,i,b[i:i+2048])
+PY
+fi
