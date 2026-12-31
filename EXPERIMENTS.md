@@ -2,9 +2,22 @@
 
 [Paper](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [Requirements](spec/contract.md) · [Reviews](paper/reviews/README.md)
 
-## Confirming a choice before transmission
+## One message, one send
 
-[Table 9](paper/alphaxiv.tex#L1185-L1235) tests the terminal client with scripted input and output. Run from the repository root with Python 3.10 or later. No external services are involved.
+Start with [the one-box experiment](NATURAL.md) for Sections 6.2, 6.6 and 6.7, including Table 10, inference workflows and raw token IDs. The application receives a whole message in one field. The [offline demo](natural-demo.html) has no required preview. Under the task convention, all 1,068 decorated inputs matched the respective plain tasks through a scripted follow-up. The 12 plain baselines bring the total to 1,080. Six deliberately uncovered variants went through literally and added 27 model input tokens in total on each Qwen model. The earlier hosted experiments below used supplied task boundaries.
+
+```sh
+python3 -B -m unittest test_natural
+python3 -B check_natural.py | diff -u data/natural_audit.json -
+python3 -B check_natural_results.py
+node check_natural_demo.mjs
+```
+
+## Diagnostic control with an explicit destination
+
+The separate terminal lets a script declare different intentions for identical words. Its extra operations are confined to this comparison. After [round 3](paper/reviews/round3/README.md) we added independent checks for the backend's original reply, all emitted user and reply lines, and the receipt alone. Reversing only the receipt fails the receipt check on 624 paths and leaves the other checks intact. A nonempty edit retains its existing destination unless changed. A failed attempt requires a fresh decision before retry. The archived probes in `paper/reviews/round3/` use the previous client and tests.
+
+[Table 9](paper/alphaxiv.tex#L1269-L1310) tests the terminal client with scripted input and output. Run from the repository root with Python 3.10 or later. No external services are involved.
 
 ```sh
 python3 -B -m unittest -v test_choice_cli test_confirmation
@@ -40,7 +53,7 @@ These checks were performed after the 21-page review. The current paper incorpor
 
 ## Changing destinations across turns
 
-In [Section 6.3](paper/alphaxiv.tex#L959-L1084) each of four turns allows a blank closing, English or Japanese kept local, or the same two closings sent literally. The fifth question is fixed and all replies are scripted. For each policy, [the test](check_delivery.py) runs all 625 paths, preserves both records at every prefix and reuses those immutable observations.
+In [Section 6.3](paper/alphaxiv.tex#L1034-L1168) each of four turns allows a blank closing, English or Japanese kept local, or the same two closings sent literally. The fifth question is fixed and all replies are scripted. For each policy, [the test](check_delivery.py) runs all 625 paths, preserves both records at every prefix and reuses those immutable observations.
 
 ```sh
 python3 -B check_delivery.py | diff -u data/delivery_audit.json -
@@ -92,7 +105,7 @@ For the last column, remove the path identifier and compare multisets of (comple
 
 ### Follow-up checks for Section 6
 
-The [three speakers on page 13](paper/alphaxiv.tex#L798-L825) are an illustration. The actual Japanese closing in the four-task fixture is “とても助かりました。” The [standalone Python example on page 21](paper/alphaxiv.tex#L1344-L1366) gives the three distances above and a fourth value of 0 when the faithful system serves a differently weighted population. This calculation uses no model calls.
+The [three speakers on page 13](paper/alphaxiv.tex#L805-L833) are an illustration. The actual Japanese closing in the four-task fixture is “とても助かりました。” The [standalone Python example on page 24](paper/alphaxiv.tex#L1564-L1586) gives the three distances above and a fourth value of 0 when the faithful system serves a differently weighted population. This calculation uses no model calls.
 
 The [first follow-up](paper/reviews/probe_49c51d0.py) checks the distance formula on 1,000 weight vectors and verifies the example with a different population. In separate runs, each of the 81 paths has one timeout in one of five positions, followed by a retry. The reference includes failed attempts, while committed histories advance only on success. All 405 runs pass on the adapter and all 405 expose a control that commits a failed attempt.
 

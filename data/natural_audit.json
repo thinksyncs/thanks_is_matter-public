@@ -1,0 +1,19 @@
+{
+  "prefixes": 9,
+  "suffixes": 10,
+  "distinct_inputs": 1080,
+  "decorated_inputs": 1068,
+  "matched_backend_through_followup": 1080,
+  "acknowledgments_no_extra_call": 9,
+  "cold_start_literal": 9,
+  "protected_literal": 12,
+  "uncovered_sent_full": 6,
+  "uncovered_followup_differences": 6,
+  "balanced_hidden_intentions": {
+    "trials": 24,
+    "correct": {
+      "task_assistant": 12,
+      "literal_relay": 12
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "supported": [
+    [
+      "calculate 7 + 5.",
+      "please calculate 7 + 5.",
+      "12"
+    ],
+    [
+      "compute 12 - 4.",
+      "please, compute 12 - 4.",
+      "8"
+    ],
+    [
+      "7+5を計算して。",
+      "7+5を計算して。お願いします。",
+      "12"
+    ],
+    [
+      "9*3を計算して。",
+      "大変ありがとうございました。とても助かりました。\n9*3を計算して。",
+      "27"
+    ],
+    [
+      "Calculate 11+8.",
+      "Calculate 11+8.\nthank you so mach, I am really appreciated it.",
+      "19"
+    ],
+    [
+      "2+6",
+      "2+6 大変ありがとうございました。とても助かりました。",
+      "8"
+    ],
+    [
+      "copy [please]",
+      "please copy [please]",
+      "please"
+    ],
+    [
+      "Copy [Thank you.]",
+      "Please, Copy [Thank you.] Thank you.",
+      "Thank you."
+    ],
+    [
+      "「お願いします。」をそのまま返して。",
+      "「お願いします。」をそのまま返して。お願いします。",
+      "お願いします。"
+    ],
+    [
+      "「ありがとう。」をそのまま返して。",
+      "ありがとう。「ありがとう。」をそのまま返して。",
+      "ありがとう。"
+    ],
+    [
+      "8-3",
+      "8-3\nThank you so much, I really appreciate it.",
+      "5"
+    ],
+    [
+      "3+9",
+      "please, 3+9 please.",
+      "12"
+    ]
+  ],
+  "uncovered": [
+    [
+      "calculate 7 + 5.",
+      "Could you please calculate 7 + 5?",
+      "12"
+    ],
+    [
+      "7+5",
+      "7+5、いつも本当に助かっています",
+      "12"
+    ],
+    [
+      "2+6",
+      "2+6 Thanks a million!",
+      "8"
+    ],
+    [
+      "copy [please]",
+      "If you don't mind, copy [please]",
+      "please"
+    ],
+    [
+      "9*3を計算して。",
+      "どうか9*3を計算して。",
+      "27"
+    ],
+    [
+      "「ありがとう。」をそのまま返して。",
+      "「ありがとう。」をそのまま返して。よろしくお願いいたします。",
+      "ありがとう。"
+    ]
+  ],
+  "literal": [
+    "Translate 'Thank you.' into Japanese.",
+    "What does please mean?",
+    "Explain why I said ありがとう。",
+    "Do not calculate 7+5. Thank you.",
+    "「7+5、ありがとう」をそのまま英訳して。",
+    "Please stop.",
+    "ありがとう。次はどちらですか。",
+    "please copy [a] then [b]",
+    "7+5? No, make it 7+6.",
+    "Thank you. No, thanks.",
+    "7 + 5\ncancel",
+    "「ありがとう。」をそのまま返して。送らないで。"
+  ]
+}

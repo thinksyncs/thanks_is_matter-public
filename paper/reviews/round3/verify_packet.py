@@ -1,7 +1,7 @@
 """Verify the third review against its pinned inputs. No network calls.
 
 From the repository root run python3 -B paper/reviews/round3/verify_packet.py.
-By default read the current checkout. If paper or code has moved on, pass
+By default prefer the archived inputs where present. If paper or code has moved on, pass
 --source-root pointing to a separate checkout of the recorded public revision.
 The review files and method record always come from this script's directory.
 """
@@ -21,8 +21,15 @@ def require(actual, expected, name):
 
 def main():
     args = argparse.ArgumentParser(description=__doc__)
-    args.add_argument("--source-root", type=Path, default=ROOT)
-    root = args.parse_args().source_root
+    args.add_argument("--source-root", type=Path)
+    explicit = args.parse_args().source_root
+
+    def source(name):
+        archived = HERE / "reviewed" / name
+        if explicit is None and archived.is_file():
+            return archived
+        return (explicit or ROOT) / name
+
     info = json.loads((HERE / "method.json").read_text(encoding="utf-8"))
     packet = bytearray(info["question"].encode("utf-8"))
     names = set()
@@ -31,14 +38,14 @@ def main():
         if name in names:
             raise SystemExit(f"Duplicate input {name}")
         names.add(name)
-        body = (root / name).read_bytes()
+        body = source(name).read_bytes()
         blob = sha1(f"blob {len(body)}\0".encode() + body).hexdigest()
         require(blob, item["git_blob"], name)
         packet.extend(f"\n\n===== {name} =====\n".encode("utf-8"))
         packet.extend(body)
     require(len(names), 15, "input count")
     require(sha256(packet).hexdigest(), info["carbon"]["request_sha256"], "review text")
-    require(sha256((root / "paper/alphaxiv.pdf").read_bytes()).hexdigest(),
+    require(sha256(source("paper/alphaxiv.pdf").read_bytes()).hexdigest(),
             info["pdf_sha256"], "PDF")
     for key in ("astra", "carbon"):
         entry = info[key]

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>依頼とお礼 ｜ オフライン対話デモ</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8f8f3;
+  --ink: #162f35;
+  --muted: #51676b;
+  --edge: #cddad5;
+  --accent: #006958;
+  --wash: #e2f1eb;
+  font: 100%/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body { margin: 0; overflow-wrap: anywhere }
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1em; padding: 1.3rem 0; border-bottom: 1px solid var(--edge);
+  margin: 0 auto; width: min(92%, 66rem);
+}
+.title { display: flex; gap: .8em; align-items: center; font-weight: 700; letter-spacing: .06em }
+svg { display: block; flex: none }
+.status { color: var(--accent); font-size: .82rem; font-weight: 600 }
+.status::before {
+  content: ""; display: inline-block; width: .56em; height: .56em;
+  background: currentColor; border-radius: 50%; vertical-align: .12em; margin-right: .6em;
+}
+main { max-width: 48rem; margin: 0 auto; padding: clamp(2rem,6vh,4.5rem) 1.25rem 3rem }
+h1 {
+  font: 600 clamp(1.42rem,4.3vw,2.12rem)/1.5 "Hiragino Mincho ProN", "Yu Mincho", serif;
+  letter-spacing: .035em; margin: 0 0 .55rem; text-wrap: balance;
+}
+p { margin: 0 }
+.description, .notes, summary { color: var(--muted) }
+.description { font-size: .95rem }
+dl { margin: 1.7rem 0 2rem; border-block: 1px solid var(--edge); font-size: .92rem }
+dl div {
+  display: grid; grid-template-columns: 6.5em 1.7fr 1fr; gap: .9rem;
+  padding: .82rem 0; align-items: baseline;
+}
+dl div + div { border-top: 1px solid var(--edge) }
+dt { color: var(--accent); font-size: .8rem; font-weight: 700 }
+dd { margin: 0 }
+dd[lang=en] { font-family: Georgia, "Times New Roman", serif; font-size: 1.06rem }
+article { margin: 1.1rem 0 1.65rem }
+.original, .response, .route, pre { white-space: pre-wrap; white-space: break-spaces; unicode-bidi: plaintext }
+.original {
+  width: fit-content; max-width: 88%; margin-left: auto;
+  border-radius: 1.1rem 1.1rem .25rem 1.1rem; padding: .65em 1em; background: var(--wash);
+}
+.route { padding: .42rem 0 .85rem; text-align: end; font-size: .81rem; color: var(--muted) }
+.reply { border-left: 3px solid var(--accent); padding-left: 1rem }
+.speaker { font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--accent) }
+.response { font-size: 1.08rem }
+form {
+  display: flex; align-items: flex-end; gap: .7rem;
+  padding: .9rem; background: white; border: 1px solid #829994; border-radius: 1.15rem;
+  box-shadow: 0 7px 26px #112d3110;
+}
+form:focus-within { outline: 2px solid var(--accent); outline-offset: 2px }
+textarea {
+  background: transparent; border: 0; padding: .25rem; color: var(--ink);
+  font: inherit; line-height: 1.6; min-width: 0; width: 100%; outline: none;
+  resize: none; min-height: 4.6rem; max-height: 12rem; overflow-y: auto;
+}
+textarea::placeholder { color: #60757a; opacity: 1 }
+button {
+  display: flex; gap: .35em; align-items: center; justify-content: center;
+  flex: none; font: inherit; font-size: .91rem; font-weight: 600;
+  border: none; color: white; background: var(--accent); border-radius: .8rem;
+  cursor: pointer; padding: .55rem .9rem; min-height: 44px;
+}
+button:hover:enabled { background: #004c40 }
+button:disabled { background: #e1ebe7; color: #536c65; cursor: default }
+button:focus-visible, summary:focus-visible { outline: 3px solid #115f9c; outline-offset: 4px }
+#keys { color: var(--muted); text-align: right; font-size: .78rem; margin: .65rem .2rem 1.5rem }
+.notes { font-size: .84rem }
+.notes strong { color: var(--ink) }
+details { margin-top: 1.25rem; border-top: 1px solid var(--edge); padding-top: .7rem; font-size: .85rem }
+summary { cursor: pointer; width: fit-content; padding: .34rem .14rem }
+summary:hover { color: var(--accent) }
+pre { background: #eef1ec; padding: .9rem; border-radius: .6rem; font: .83rem/1.6 ui-monospace, monospace }
+.visually-hidden { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%) }
+@media (max-width: 42rem) {
+  header { padding: .9rem 0; font-size: .91rem }
+  .status { font-size: .74rem }
+  .title { gap: .45em }
+  main { padding-top: 1.6rem }
+  dl { margin: 1.25rem 0 1.55rem }
+  dl div { grid-template-columns: 5.5em 1fr; gap: .12rem .6rem; padding: .6rem 0 }
+  dd { grid-column: 2 }
+  form { padding: .65rem; gap: .2rem }
+  button { padding: .55rem .72rem }
+}
+@media (max-width: 23rem) {
+  header { flex-wrap: wrap; gap: .35rem }
+  dl div { display: block }
+  button svg { display: none }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="10" fill="#006958"/>
+      <path d="M8 11h16M8 16h12M8 21h6l-2 3" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2"/>
+    </svg>
+    依頼とお礼
+  </div>
+  <div class="status">オフライン・模擬応答</div>
+</header>
+<main>
+  <h1>依頼も、お礼も、同じ欄に。</h1>
+  <p class="description">例のように入力すると、原文と模擬モデルに渡った文を見比べられます。</p>
+  <dl aria-label="日本語と英語の入力例">
+    <div>
+      <dt>計算</dt>
+      <dd>7+5を計算して。お願いします。</dd>
+      <dd lang="en">please calculate 7 + 5.</dd>
+    </div>
+    <div>
+      <dt>書き写し</dt>
+      <dd>「ありがとう。」をそのまま返して。</dd>
+      <dd lang="en">Please copy [Thank you.]</dd>
+    </div>
+    <div>
+      <dt>返答後のお礼</dt>
+      <dd>大変ありがとうございました。とても助かりました。</dd>
+      <dd lang="en">Thank you.</dd>
+    </div>
+  </dl>
+  <section id="conversation" role="log" aria-label="対話" aria-live="polite" aria-relevant="additions"></section>
+  <form autocomplete="off">
+    <label for="entry" class="visually-hidden">依頼やお礼を入力</label>
+    <textarea id="entry" rows="2" required placeholder="依頼やお礼を入力…" aria-describedby="keys note"
+      enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+    <button type="submit" disabled>送信
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M9 15V3m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
+      </svg>
+    </button>
+  </form>
+  <p id="keys">Enter で送信　 Shift + Enter で改行</p>
+  <p id="note" class="notes"><strong>このデモは入力全文を受け取ります。</strong>外部への通信や永続保存は行いません。決まった形の計算と書き写しでは、定型の前置きや結びを除いた依頼文を渡します。返答後の決まったお礼には、この画面だけで応じます。それ以外の文は全文を模擬モデルに渡します。各リクエストには過去のモデル入出力も含まれます。</p>
+  <details>
+    <summary>模擬モデルへのリクエスト履歴（<span id="count">0</span>件）</summary>
+    <div id="audit"></div>
+  </details>
+  <noscript>試すにはブラウザの JavaScript を有効にしてください。</noscript>
+</main>
+<script>
+'use strict';
+const rules =
+{
+  "prefixes": [
+    "",
+    "please ",
+    "Please ",
+    "please, ",
+    "Please, ",
+    "Thank you. ",
+    "ありがとう。",
+    "ありがとうございます。",
+    "大変ありがとうございました。とても助かりました。\n"
+  ],
+  "suffixes": [
+    "",
+    " please.",
+    " Thank you.",
+    "\nThank you.",
+    "お願いします。",
+    " ありがとうございます。",
+    "ありがとう。",
+    " 大変ありがとうございました。とても助かりました。",
+    "\nthank you so mach, I am really appreciated it.",
+    "\nThank you so much, I really appreciate it."
+  ],
+  "ack": [
+    "Thanks.",
+    "Thank you.",
+    "ありがとう",
+    "ありがとう。",
+    "ありがとうございます。",
+    "ありがとうございました。",
+    "大変ありがとうございました。とても助かりました。",
+    "thank you so mach, I am really appreciated it.",
+    "Thank you so much, I really appreciate it."
+  ],
+  "patterns": [
+    "(?:[Cc]alculate |[Cc]ompute )?([0-9]{1,4}) ?([+*-]) ?([0-9]{1,4})[.?]?",
+    "([0-9]{1,4}) ?([+*-]) ?([0-9]{1,4})を計算して。",
+    "[Cc]opy \\[([^\\[\\]\\r\\n]+)\\]",
+    "「([^「」\\r\\n]+)」をそのまま返して。"
+  ]
+}
+;
+const patterns = rules.patterns.map(source => new RegExp('^(?:' + source + ')(?![\\s\\S])', 'u'));
+
+// The caller rejects blank submissions. No trimming or case folding.
+function route(text, completed) {
+  if (completed && rules.ack.includes(text)) return {kind: 'local', body: null};
+  let selected = null;
+  for (const prefix of rules.prefixes) {
+    if (!text.startsWith(prefix)) continue;
+    for (const suffix of rules.suffixes) {
+      if (!text.endsWith(suffix) || prefix.length + suffix.length >= text.length) continue;
+      const core = text.slice(prefix.length, text.length - suffix.length);
+      if (!patterns.some(pattern => pattern.test(core))) continue;
+      if (selected !== null) return {kind: 'literal', body: text};
+      selected = core;
+    }
+  }
+  return selected === null ? {kind: 'literal', body: text} : {kind: 'task', body: selected};
+}
+</script>
+<script>
+'use strict';
+const entry = document.querySelector('#entry');
+const form = document.querySelector('form');
+const send = form.querySelector('button');
+const conversation = document.querySelector('#conversation');
+const details = document.querySelector('details');
+const count = document.querySelector('#count');
+const audit = document.querySelector('#audit');
+const modelHistory = [];
+const requestSizes = [];
+let completed = false;
+let composing = false;
+let compositionEnd = -Infinity;
+
+function mock(request) {
+  const body = request[request.length - 1][1];
+  for (const pattern of patterns) {
+    const match = pattern.exec(body);
+    if (!match) continue;
+    if (match.length === 2) return match[1];
+    const left = Number(match[1]), right = Number(match[3]);
+    switch (match[2]) {
+      case '+': return String(left + right);
+      case '-': return String(left - right);
+      case '*': return String(left * right);
+    }
+  }
+  return /[ぁ-ヿ一-龯]/u.test(body)
+    ? 'このデモで返答できるのは、例の形の計算と書き写しだけです。'
+    : 'This demo only answers calculation and copy requests in the example formats.';
+}
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.textContent = value;
+  return node;
+}
+
+function renderAudit() {
+  audit.replaceChildren();
+  if (!details.open) return;
+  if (requestSizes.length === 0) {
+    audit.append(element('p', 'まだリクエストはありません。'));
+    return;
+  }
+  // Each request is an immutable prefix of the append-only conversation.
+  requestSizes.forEach((size, index) => {
+    audit.append(element('strong', (index + 1) + ' 件目'),
+      element('pre', JSON.stringify(modelHistory.slice(0, size), null, 2)));
+  });
+}
+
+function submitText(text) {
+  const result = route(text, completed);
+  const local = result.kind === 'local';
+  let answer;
+  if (local) {
+    answer = text.includes('ありがとう') ? 'どういたしまして。' : "You're welcome.";
+  } else {
+    const request = modelHistory.concat([['user', result.body]]);
+    answer = mock(request);
+    requestSizes.push(request.length);
+    modelHistory.push(request[request.length - 1], ['assistant', answer]);
+    completed = true;
+    count.textContent = String(requestSizes.length);
+    renderAudit();
+  }
+  const turn = document.createElement('article');
+  const original = element('p', text, 'original');
+  turn.append(element('span', 'あなたの入力　', 'visually-hidden'));
+  const note = local ? 'この画面だけで応答 · モデルへの入力なし'
+    : result.kind === 'literal' ? 'モデル入力　原文のまま（定型外）'
+    : 'モデル入力　' + result.body;
+  const reply = element('div', '', 'reply');
+  reply.append(element('p', local ? '画面からの返答' : '模擬モデル', 'speaker'),
+    element('p', answer, 'response'));
+  turn.append(original, element('p', note, 'route'), reply);
+  conversation.append(turn);
+}
+
+function blank(value) {
+  return /^[\p{White_Space}\u001c-\u001f]*$/u.test(value);
+}
+function resize() {
+  send.disabled = composing || blank(entry.value);
+  entry.style.height = 'auto';
+  entry.style.height = entry.scrollHeight + 'px';
+}
+details.addEventListener('toggle', renderAudit);
+entry.addEventListener('input', resize);
+entry.addEventListener('compositionstart', () => { composing = true; resize(); });
+entry.addEventListener('compositionend', event => {
+  composing = false;
+  compositionEnd = event.timeStamp;
+  resize();
+});
+entry.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.shiftKey || composing || event.isComposing || event.keyCode === 229) return;
+  event.preventDefault();
+  // Some browsers finish composition immediately before the confirming Enter.
+  if (!event.repeat && event.timeStamp - compositionEnd > 35 && !send.disabled) form.requestSubmit();
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (composing || blank(entry.value)) return;
+  submitText(entry.value);
+  entry.value = '';
+  resize();
+  entry.focus({preventScroll: true});
+  form.scrollIntoView({block: 'nearest'});
+});
+resize();
+</script>
+</body>
+</html>

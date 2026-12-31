@@ -1,8 +1,12 @@
 # Independent AI reviews
 
+**[Current 27-page paper](../alphaxiv.pdf)** · [Response to the third round](round3/README.md#changes-in-the-27-page-edition) · [Whole-message experiments](../../NATURAL.md) · [Build record](build-7e66926.json)
+
+The latest independent reports concern the archived 24-page edition. Neither reviewer has assessed the new single-box results.
+
 **[Round 3 · 24-page preprint](round3/README.md)** · [Carbon](round3/carbon.md) · [Astra](round3/astra.md) · [Checks and qualifications](round3/checks.md)
 
-[Response and new tests in the 24-page edition](revision.md) · [Current PDF](../alphaxiv.pdf)
+[Response and new tests in the 24-page edition](revision.md) · [24-page PDF](round3/reviewed/paper/alphaxiv.pdf)
 
 **[Round 2 · 21-page revision](round2/README.md)** · [Carbon](round2/carbon.md) · [Astra](round2/astra.md) · [Follow-up tests](round2/checks.md) · [Technical precedents](round2/prior-art.md)
 

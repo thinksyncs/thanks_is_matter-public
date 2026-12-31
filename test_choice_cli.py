@@ -1,8 +1,10 @@
 """Exercise the terminal dialogue with scripted keystrokes and a recording backend."""
 from collections import Counter
+from dataclasses import replace
 from itertools import product
 import json
 import unittest
+from unittest.mock import patch
 
 from check_choice import CLOSINGS, FOLLOW_UP, TASKS
 from choice_cli import run
@@ -30,6 +32,18 @@ class FlipBeforePreview(Chat):
         return super().preview(body, closing=closing, destination=destination)
 
 
+class FlipReceiptOnly(Chat):
+    """Leave preview, request and histories intact, but mislabel the receipt."""
+    def confirm(self, plan):
+        reply = super().confirm(plan)
+        if plan.closing:
+            receipt = self.receipts[-1]
+            reverse = {"literal": "local", "local": "literal"}
+            wrong = replace(receipt, destination=reverse[receipt.destination])
+            self._receipts = self.receipts[:-1] + (wrong,)
+        return reply
+
+
 class ChoiceClientTests(unittest.TestCase):
     def test_edits_and_cancellation(self):
         out, calls = [], []
@@ -44,7 +58,7 @@ class ChoiceClientTests(unittest.TestCase):
         script(chat, [
             "unused", "", "cancel",
             "draft", "thanks", "n", "local",
-            "task", "  task  ", "closing", " thanks ", "n", "",
+            "task", "  task  ", "closing", " thanks ", "n", "literal",
             "route", "local", "send",
         ], out.append)
         self.assertEqual(calls, [(("user", "  task  "),)])
@@ -63,6 +77,58 @@ class ChoiceClientTests(unittest.TestCase):
         self.assertEqual(chat.model[::2], (("user", "first"), ("user", "secondB")))
         self.assertIn('You [literal] "secondB"', out)
         self.assertEqual(out[-1], "Cancelled.")
+
+    def test_nonempty_edit_keeps_route_unless_changed(self):
+        for selection, label, sent in (("", "local", "task"), ("literal", "literal", "taskB")):
+            with self.subTest(selection=selection):
+                out = []
+                chat = Chat(lambda request: "ok")
+                script(chat, ["task", "A", "n", "local", "closing", "B", "n", selection,
+                              "send"], out.append)
+                self.assertIn('Closing [local] "A"', out)
+                self.assertIn(f'Closing [{label}] "B"', out)
+                self.assertEqual(chat.receipts[0].destination, label)
+                self.assertEqual(chat.model[0], ("user", sent))
+
+    def test_failed_attempt_requires_new_confirmation_or_cancel(self):
+        for failure, action in product((TimeoutError, TypeError, ValueError), ("send", "cancel")):
+            with self.subTest(failure=failure, action=action):
+                calls, out = [], []
+                confirmations = 0
+
+                def backend(request):
+                    # An automatic retry would arrive before a second explicit send.
+                    self.assertEqual(confirmations, len(calls) + 1)
+                    calls.append(request)
+                    if len(calls) == 1:
+                        if failure is TypeError:
+                            return None
+                        raise failure("scripted")
+                    return "ok"
+
+                chat = Chat(backend)
+
+                def before_send():
+                    nonlocal confirmations
+                    self.assertEqual((chat.transcript, chat.model, chat.receipts), ((), (), ()))
+                    confirmations += 1
+                    self.assertEqual(out.count('Full request [["user", "task"]]'), confirmations)
+
+                script(chat, ["task", "A", "y", "local", "send", "", action],
+                       out.append, before_send)
+                self.assertTrue(any(line.startswith(f"Confirmation failed ({failure.__name__})")
+                                    for line in out))
+                self.assertEqual(out.count('Closing [local] "\\nA"'), 2)
+                self.assertEqual(out.count('Full request [["user", "task"]]'), 2)
+                if action == "cancel":
+                    self.assertEqual(len(calls), 1)
+                    self.assertEqual((chat.transcript, chat.model, chat.receipts), ((), (), ()))
+                    self.assertEqual(out[-1], "Cancelled.")
+                else:
+                    self.assertEqual(calls, [(("user", "task"),)] * 2)
+                    self.assertEqual(chat.model, (("user", "task"), ("assistant", "ok")))
+                    self.assertEqual(chat.transcript, (("user", "task\nA"), ("assistant", "ok")))
+                    self.assertEqual([r.turn for r in chat.receipts], [1])
 
     def exercise(self, client, path):
         # Freeze the choices and all expected prefixes before the first input.
@@ -84,7 +150,7 @@ class ChoiceClientTests(unittest.TestCase):
             display += (("user", shown), ("assistant", str(n)))
             expected.append((body, suffix, label, shown, prompt, request, display, history))
 
-        outputs, calls, labels, previews = [], [], [], []
+        outputs, calls, dialogue, previews = [], [], [], []
         errors = set()
 
         def field(line, prefix):
@@ -115,7 +181,6 @@ class ChoiceClientTests(unittest.TestCase):
             if request != ref:
                 errors.add("backend")
             calls.append(request)
-            labels.append(actual_label)
             return str(len(calls))
 
         def write(line):
@@ -126,10 +191,16 @@ class ChoiceClientTests(unittest.TestCase):
                 receipt = chat.receipts[-1]
                 self.assertEqual((len(chat.receipts), receipt.turn), (turn, turn))
                 self.assertEqual(receipt.closing, suffix)
-                self.assertEqual(receipt.destination, "local" if labels[-1] == "local" else "literal")
-                if labels[-1] != label:
+                # Score the actual receipt against the preselected route, even
+                # if the preview was correct. A blank has no destination.
+                valid_routes = ("literal", "local") if suffix else ("literal",)
+                self.assertIn(receipt.destination, valid_routes)
+                receipt_label = receipt.destination if receipt.closing else "omitted"
+                if receipt_label != label:
                     errors.add("confirmed_route")
-                self.assertEqual(field(outputs[-2], f"You [{labels[-1]}] "), shown)
+                self.assertEqual(field(outputs[-2], f"You [{receipt_label}] "), shown)
+                dialogue.extend([f"You [{receipt_label}] " + json.dumps(shown, ensure_ascii=False),
+                                 "Reply " + json.dumps(str(turn))])
                 self.assertEqual(field(line, "Reply "), str(turn))
                 self.assertEqual(chat.transcript, transcript)
                 self.assertEqual(chat.model, calls[-1] + (("assistant", str(turn)),))
@@ -140,13 +211,33 @@ class ChoiceClientTests(unittest.TestCase):
         script(chat, keys, write, before_send)
         self.assertEqual(len(calls), 5)
         self.assertEqual(len(chat.receipts), 5)
-        self.assertEqual(sum(line.startswith("Reply ") for line in outputs), 5)
+        # Include every speaker line, even before or after a valid pair.
+        speakers = [line for line in outputs if line.startswith(("You ", "Reply "))]
+        self.assertEqual(len(dialogue), 10)
+        if speakers != dialogue:
+            errors.add("dialogue")
         return errors
+
+    def test_extra_speaker_line_before_correct_pair(self):
+        original = run
+
+        def inject(chat, read, write):
+            def output(line):
+                if line.startswith("You ["):
+                    write('You [literal] "I never selected this."')
+                write(line)
+            original(chat, read, output)
+
+        options = (("", "omitted"),) + tuple(product(CLOSINGS[1:], ("local", "literal")))
+        with patch(__name__ + ".run", inject):
+            for path in product(options, repeat=4):
+                with self.subTest(path=path):
+                    self.assertEqual(self.exercise(Chat, path), {"dialogue"})
 
     def test_all_625_paths(self):
         options = (("", "omitted"),) + tuple(product(CLOSINGS[1:], ("local", "literal")))
         self.assertEqual((len(options), len(TASKS)), (5, 4))
-        fault_counts = Counter()
+        fault_counts, receipt_counts = Counter(), Counter()
         checks = {"preview_route", "current_input", "backend", "confirmed_route", "history"}
         for path in product(options, repeat=4):
             with self.subTest(path=path):
@@ -154,7 +245,11 @@ class ChoiceClientTests(unittest.TestCase):
                 errors = self.exercise(FlipBeforePreview, path)
                 self.assertEqual(errors, checks if any(s for s, _ in path) else set())
                 fault_counts.update(errors)
+                receipt = self.exercise(FlipReceiptOnly, path)
+                self.assertEqual(receipt, {"confirmed_route"} if any(s for s, _ in path) else set())
+                receipt_counts.update(receipt)
         self.assertEqual(fault_counts, {check: 624 for check in checks})
+        self.assertEqual(receipt_counts, {"confirmed_route": 624})
 
 
 if __name__ == "__main__":

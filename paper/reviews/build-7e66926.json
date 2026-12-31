@@ -1,0 +1,131 @@
+{
+  "source_commit": "7e66926607654fc168400435a967bf9f28c9b81a",
+  "source_path": "paper/alphaxiv.tex",
+  "source_blob": "8fd107eb7892ac0e1ad2d35c50aa10b00ffbbead",
+  "source_sha256": "8e84112aa7700cd1c02977e6b8a6687af7c0e65c37347d9311deb448046b7ac4",
+  "pdf_path": "paper/alphaxiv.pdf",
+  "pdf_blob": "c6ca4772d2c6564a5812bb7bd264e621f74a4f26",
+  "sha256": "d4f96b752fdbae17b1ba51037df6d0375cf5d72a7af613c659b804f1c7eeb936",
+  "engine": "pdfTeX 3.1415926-1.40.11 (TeX Live 2010), LaTeX2e 2015-10-01 patch 1",
+  "package": "texlive@1.2.0",
+  "integrity": "sha512-hcs+WC419GgfGfW2oBFbi3LUbRBef7KK+1bqywd2iVTeAyDpGduRetHiBK5vaNNtSUFdsxXbvr3yESAv1CDGrw==",
+  "runner": "paper/build.mjs",
+  "runner_blob": "c1942ccdbb6e394a856d34c508bba12a4eab56a4",
+  "source_date_epoch": 1798685400,
+  "build": "The public verification commit pins the source and the PDF. GitHub Actions verified the package digest, ran two fresh pdfTeX workers with the first auxiliary file supplied to the second, then compared the rebuilt PDF byte for byte with an independent build. Both builds produced the same source, auxiliary and PDF digests.",
+  "argv": [
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-no-shell-escape",
+    "-output-format",
+    "pdf",
+    "alphaxiv.tex"
+  ],
+  "passes": 2,
+  "aux_stable": true,
+  "page_points": [
+    612,
+    792
+  ],
+  "bytes": 301776,
+  "pages": 27,
+  "aux_sha256": "ade01a35b3989d2cebdea9aa1deaa741c8fe6d8f52147c309aef4db6b9b00a3d",
+  "text_sha256": "581f18056872c46190b6e207530fefd8e7ff0f6ad47e218e88d90a2c651b7237",
+  "references": 28,
+  "tables": {
+    "1": 5,
+    "2": 7,
+    "3": 9,
+    "4": 10,
+    "5": 12,
+    "6": 17,
+    "7": 18,
+    "8": 19,
+    "9": 20,
+    "10": 22
+  },
+  "fonts": 14,
+  "embedded": 14,
+  "to_unicode": 14,
+  "clipped": 0,
+  "unresolved": 0,
+  "missing_characters": 0,
+  "overfull": 0,
+  "underfull": [],
+  "qa": "All 27 pages were rendered and the layout inspected, including Table 10 on page 22. All 14 fonts have embedded files and Unicode maps. The extracted abstract matches the draft after whitespace normalization. Section 6 opens on page 13. The standalone Python on page 24 matches the source after whitespace removal. The source listing gave 0, 0, 1/4, 0. The personal statement appears on page 25. All 28 citation keys match the 28 bibliography entries on pages 26 and 27.",
+  "text_extraction": "pypdfium2 5.13.0 get_text_range() per page, remove CR, join pages with one LF and hash as UTF-8.",
+  "cloud_delivery": {
+    "source_sha256": "8e84112aa7700cd1c02977e6b8a6687af7c0e65c37347d9311deb448046b7ac4",
+    "pdf_sha256": "d4f96b752fdbae17b1ba51037df6d0375cf5d72a7af613c659b804f1c7eeb936",
+    "pdf_bytes": 301776,
+    "pdf_id": "08CAE2256B75C2F77753E46C9A3264F6",
+    "aux_sha256": "ade01a35b3989d2cebdea9aa1deaa741c8fe6d8f52147c309aef4db6b9b00a3d",
+    "aux_stable": true,
+    "warnings": [],
+    "flags": [
+      "-interaction=nonstopmode",
+      "-halt-on-error",
+      "-no-shell-escape",
+      "-output-format",
+      "pdf",
+      "alphaxiv.tex"
+    ],
+    "node_version": "v22.23.5",
+    "pages": 27
+  },
+  "audit_replay": {
+    "environment": "GitHub Actions, Ubuntu 24.04, Python 3.12.3, Node.js 22.23.5",
+    "unittest_passed": 35,
+    "optimized_confirmation_tests_passed": 7,
+    "archive_match": {
+      "data/natural_audit.json": true,
+      "data/delivery_audit.json": true,
+      "data/history_audit.json": true
+    },
+    "review_manifests_passed": 3,
+    "demo_route_checks": 2214,
+    "single_message_audit": {
+      "prefixes": 9,
+      "suffixes": 10,
+      "distinct_inputs": 1080,
+      "decorated_inputs": 1068,
+      "matched_backend_through_followup": 1080,
+      "acknowledgments_no_extra_call": 9,
+      "cold_start_literal": 9,
+      "protected_literal": 12,
+      "uncovered_sent_full": 6,
+      "uncovered_followup_differences": 6,
+      "balanced_hidden_intentions": {
+        "trials": 24,
+        "correct": {
+          "task_assistant": 12,
+          "literal_relay": 12
+        }
+      }
+    },
+    "single_message_four_turn_paths": 625,
+    "three_node_assignments": 343,
+    "model_archives_verified": [
+      "data/natural_qwen.json",
+      "data/natural_qwen3.json"
+    ]
+  },
+  "public_builds": [
+    {
+      "commit": "7e66926607654fc168400435a967bf9f28c9b81a",
+      "url": "https://github.com/thinksyncs/thanks_is_matter-public/actions/runs/52925344496"
+    }
+  ],
+  "inference_runs": [
+    {
+      "commit": "cddec3fff54343581163012734073b9c92d1454f",
+      "url": "https://github.com/thinksyncs/thanks_is_matter-public/actions/runs/52924048137",
+      "report": "e3407279de597e5db053153f2ef77d5eb8db0d12"
+    },
+    {
+      "commit": "d113b658b343302f8214809c9761b7531eb3618e",
+      "url": "https://github.com/thinksyncs/thanks_is_matter-public/actions/runs/52924348913",
+      "report": "d41fdcb1042a7754c4f7331fdd191821659157c8"
+    }
+  ]
+}

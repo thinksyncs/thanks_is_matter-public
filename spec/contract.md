@@ -1,6 +1,10 @@
 # Agent contract and scope
 
-The agent is a serial dialogue mediator, not a general natural-language classifier.
+This file describes two interfaces. The ordinary [task assistant](../natural.py) observes one raw message and service state. The [diagnostic terminal](../choice_cli.py) can vary declarations independently of text. R6–R12 concern explicit declarations, and R13–R16 specify ordinary input. Both commit the original words, observe actual attempts and keep model history separate. R2's explicit acknowledgment label is specific to the declared interface. The ordinary service uses the separate whole-message rule in R15.
+
+## Declared interface
+
+The agent is a serial dialogue mediator.
 The environment designates a completion flag and an authored message type. An
 independent reference stream consists of the intended task bodies, including
 content that happens to look like thanks. Both lanes receive the same model
@@ -24,7 +28,7 @@ This contract is a research target. It does not authorize any external action.
 
 [Section 6.1–6.4](../paper/alphaxiv.tex#L827-L1236) distinguishes the value of protecting authorship from the input budget. The [terminal client](../choice_cli.py) exercises R9. The Python adapter alone cannot certify that the speaker understood the choice. The [observation test](../paper/reviews/probe_observation.py) uses simulated output and tests the boundary of that guarantee. R10 is checked on all [625 successful paths](../check_delivery.py) with indexed replies. This is a concrete Python check. It does not extend the existing Quint state space. The inspection effort and willingness to use the feature have not been measured.
 
-R11 and R12 apply to `Chat.preview`, `cancel` and `confirm`. The session has one outstanding preview. Text includes its separator and a blank closing is shown as omitted. Each turn defaults to literal transmission. The terminal client uses an explicit send action and scripted responses. The [terminal tests](../test_choice_cli.py) freeze intended choices before input. The [confirmation tests](../test_confirmation.py) exercise failure and cancellation. The `transcript` and `receipts` properties return tuples. The older `display` property returns a list copy. Receipts retain the closing locally and should be subject to the transcript's retention policy. The legacy send methods remain available for direct use without a preview.
+R11 and R12 apply to `Chat.preview`, `cancel` and `confirm`. The session has one outstanding preview. Text includes its separator and a blank closing is shown as omitted. New nonempty closings default to literal transmission. Editing a nonempty closing within that turn preserves its last route by default. The terminal client uses an explicit send action and scripted responses. The [terminal tests](../test_choice_cli.py) freeze intended choices before input. The [confirmation tests](../test_confirmation.py) exercise failure and cancellation. The `transcript` and `receipts` properties return tuples. The older `display` property returns a list copy. Receipts retain the closing locally and should be subject to the transcript's retention policy. The legacy send methods remain available for direct use without a preview.
 
 R8 makes the paired check in [Section 6](../paper/alphaxiv.tex) explicit. Use the selection recorded before the component under test. Collect requests at an independent backend recorder. Equal displays can come from different field boundaries, so do not infer a declaration from the rendered string. The reference is determined by intended bodies and permitted local acknowledgments. An empty request sequence is correct only when the reference requires no calls. Check the [indexed-reply experiment](../check_history.py) separately from the bounded Quint model, which abstracts displayed replies.
 
@@ -39,3 +43,18 @@ request bodies to distinct symbols. Its result does not establish parser
 correctness, human behavior, persistence across crashes or exactly-once
 delivery of external effects. The implementation tests must observe backend
 requests and both histories independently. No liveness property is assumed.
+
+## One message per send
+
+The user submits one ordinary message to a calculation and copy assistant. No setup, role label, destination selection or confirmation is requested. Input consists of the submitted Unicode string and the service's own completion state. The grammar is part of that service's definition. A general chat relay that promises verbatim delivery should pass the full message unchanged.
+
+| ID | Required observable | Independent check |
+| --- | --- | --- |
+| R13 | A single nonblank string is enough. The application receives and displays the exact submitted message, including outer words. No extra model call infers its role. | Compare the entire transcript to the original messages and captured backend replies. |
+| R14 | With exactly one decomposition under [the grammar](../natural_rules.json), send the exact internal task once. Preserve case, spaces and quoted payloads. | Compare model requests and history at every prefix with an independent plain-task run. |
+| R15 | After a completed request, a listed standalone acknowledgment produces a local reply with no model call or model history change. An uncompleted or failed request grants no such permission. | Check the same string at cold start, after success and after a timeout. |
+| R16 | A nonmatching message or multiple parses trigger literal delivery. No zero-increment claim applies to that path. | Include uncovered polite forms, mixed instructions and protected literal controls in the denominator. |
+
+A successful model answer ends a task in this service. The completion bit describes application state rather than a human decision. A failure clears the bit and leaves the two committed histories unchanged. No attempt is silently repeated. These are Python and offline demo checks. The earlier Quint model does not cover inference of intent, grammar recognition or these interface rules.
+
+The application receives the message. Whether the speaker also wants the underlying model to receive the entire string can be unobservable. See [the experiments and conditions](../NATURAL.md) for the collision test and limitations.
