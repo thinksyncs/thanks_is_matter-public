@@ -1,22 +1,40 @@
-# Independent AI review of the 18-page preprint
+# Two independent AI reviews of the 18-page preprint
 
-31 December 2026 · [Reviewed PDF](../alphaxiv.pdf) · [Source](../alphaxiv.tex) · [Question and eight source files](method.json) · [Clarifications and follow-up](notes.md)
+31 December 2026 · [Reviewed PDF](../alphaxiv.pdf) · [TeX](../alphaxiv.tex) · [Questions and inputs](method.json) · [Evidence checks](notes.md) · [日本語の要約](#日本語の要約)
 
-These are requested technical critiques. They are separate from any venue's evaluation. Each request uses the same manuscript, supporting code, stored results, Quint specification and review question. The manuscript identifies the author and discloses earlier AI assistance. The reviewers receive no previous reports or responses to this round.
-
-| Reviewer | Status | Main concern |
+| Reviewer | Verdict | Main challenge |
 | --- | --- | --- |
-| [GPT-6.3 Astra](astra.md) | Minor revision | People still have to mark what stays local. The test observes a recorded choice and a transcript in memory. |
-| Gemini 4 Carbon | No report available | The connection timed out before any response was received. No verdict is attributed. |
+| [GPT-6.3 Astra · Max](astra.md) | Minor revision | Declaring a local field may transfer work to the speaker. The test observes an in-memory transcript. |
+| [Gemini 4 Carbon · HIGH](carbon.md) | Minor revision | The mathematics survives removal of “necessary irrationality.” What does that idea contribute, and can a compliant adapter still undermine the speaker's choice? |
 
-### Reading the results
+Both reports recommend changes. Carbon labels four items as release blockers despite its overall minor-revision verdict. The two reports assess the same preprint. The [editorial notes](notes.md) check their claims without changing the reviewed source or PDF. No venue issued these judgments.
 
-The [report](astra.md) assesses the preprint by inspection. The [follow-up control](probe_final_commit.py) was run separately after Astra proposed it. The paper and its original data are preserved. See [the notes](notes.md) for what the results show about the limits of the audit.
+## What each reviewer received
 
-### 日本語の要約
+The two reviewers read the same eight files, including the TeX source, Python code, archived audit counts and Quint specification. The source identifies the author and discloses earlier AI assistance. Each reviewer received a common question. Carbon also received an explicit request for a third-person critique, a counterexample, an assessment of novelty without the central phrase, and a test that could change the verdict. Neither received the other's report or the follow-up notes. Different prompts and model settings limit comparisons of the verdicts.
 
-Astraの判定は**軽微な修正**。第6節の3人の例と、集計が一致しても一人ずつの選択がすべて変わり得るという反例を評価した。要旨では、記録済みの選択を入力直前に入れ替える合成試験であることを明示し、結論では入力欄を選び分ける負担が未測定であることを補うよう求めている。
+Both reports use inspection only. The runs described in the [notes](notes.md) are separate editorial checks. The Carbon report came from a completed EU request. Earlier incomplete attempts supplied no review text.
 
-査読後に行った追試では、5回目の回答を正しく表示した直後に、次の会話用の履歴だけを故意に書き換えた。表示と送信列は81通りすべてで正しかった。確定した履歴を調べると、81通りすべての誤りが分かった。これは表6には含めていない追加実験である。
+## What survives scrutiny?
 
-Carbonの応答は通信のタイムアウトで取得できず、判定は記載していない。
+The three speakers make an important point. A system can preserve aggregate transcript statistics and still misrepresent every speaker. Comparing the recorded choice with the transcript, outgoing requests and committed history exposes that particular fault. Whether someone could comfortably decline an automatic closing or knew where the words would go requires additional evidence.
+
+From the repository root, use Python 3.10 or later.
+
+```sh
+python3 -B paper/reviews/verify_packet.py
+python3 -B paper/reviews/probe_final_commit.py
+python3 -B paper/reviews/probe_observation.py
+```
+
+The first command checks file integrity. The two probes use scripted replies and belong to the follow-up, outside Table 6.
+
+## 日本語の要約
+
+両者とも判定は**軽微な修正**。Carbonは公開前に直すべき点を4件挙げた。2件の講評は独立に取得した。原稿と資料は共通で、Carbonにはさらに、第三者の視点で主張を崩し得る反例と、判定を変える実験条件を問うた。学会や投稿サービスの審査結果ではない。
+
+- **Astra** は、礼語を別欄に指定する作業そのものが人の負担になる点を指摘した。会話記録が正しくても、本人が実際に何を見たかまでは分からない。
+- **Carbon** は、「必要な非合理性」という表現を外しても定理と検査が成立すると指摘した。独自性の候補として、本人が指定した範囲に従う処理と、選択・表示・実際の送信・確定履歴を各段階で照合する検査を組み合わせた点を挙げた。
+- **検証結果**として、選択の記録前や表示用の文字列を作る段階で文末を変更すると、内部検査が81通りすべてに合格しても、元の選択と最終表示の一致は0通りになった。これは合成試験であり、実際の画面や人の意思を測った結果ではない。
+
+[照合結果と修正案](notes.md)では、入力トークンと総トークンの違い、礼儀が余分に見える評価条件、利用者の選択を確認できる範囲を分けている。査読対象のPDFと表6は変更していない。

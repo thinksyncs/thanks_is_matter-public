@@ -3,7 +3,7 @@
 *When Can a Speaker Add “please” at No Extra Model Input Token Cost?*  
 **Akira Okutomi** · Research preprint and reproducibility materials · 31 December 2026
 
-[Paper (18-page PDF)](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [AI review and follow-up](paper/reviews/README.md) · [Experiments](EXPERIMENTS.md) · [日本語](README.ja.md)
+[Paper (18-page PDF)](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [Independent AI reviews and follow-up](paper/reviews/README.md) · [Experiments](EXPERIMENTS.md) · [日本語](README.ja.md)
 
 > The burden of optimization should fall on the machine, not on the human practice that gives the interaction meaning.
 
@@ -41,9 +41,11 @@ python3 -B check_history.py | diff -u data/history_audit.json -
 python3 -B paper/reviews/probe_49c51d0.py
 python3 -B paper/reviews/probe_carbon_high.py
 python3 -B paper/reviews/probe_final_commit.py
+python3 -B paper/reviews/probe_observation.py
+python3 -B paper/reviews/verify_packet.py
 ```
 
-The last command is a follow-up to the reviews, separate from Table 6. The [formal model](spec/README.md) has its own bounded checks. Open [the demo](courtesy-demo.html) locally to inspect the task and local fields without contacting a model.
+The final-history and observation tests are follow-ups separate from Table 6. The last command checks the reviewed files and the saved reports. The [formal model](spec/README.md) has its own bounded checks. Open [the demo](courtesy-demo.html) locally to inspect the task and local fields without contacting a model.
 
 ## Build the paper
 
@@ -56,4 +58,4 @@ node paper/build.mjs texlive-1.2.0.tgz paper/alphaxiv.tex out
 
 The [build script](paper/build.mjs) checks the package digest and runs pdfTeX twice. Use the default timestamp to compare the PDF with the [build record](paper/reviews/build-cbce2ff.json).
 
-This public snapshot contains the paper as reviewed, selected research artifacts and the available reviewer report. Development commit IDs in archived records describe provenance and are outside this repository’s history. The author’s statement and AI-use disclosure are on page 17. The AI review was commissioned by the author. No journal, conference or preprint service has issued a decision through this process.
+This public snapshot contains the paper as reviewed, selected research artifacts and two independent AI reports. Development commit IDs in archived records describe provenance and are outside this repository’s history. The author’s statement and AI-use disclosure are on page 17. The author commissioned these AI critiques. Both reviewers saw the same eight files. Carbon received additional critical questions, listed in the [method record](paper/reviews/method.json). No journal, conference or preprint service has issued a decision through this process.

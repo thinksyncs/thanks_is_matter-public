@@ -1,7 +1,7 @@
 {
   "review_date_jst": "2026-12-31",
   "source_revision": "b8d2b188532a19b440d5dcc8fcb29ee0c453317c",
-  "approach": "Separate review requests on the same eight files and review question. Reviewers receive no other report, prior review files, or author response. Author name and disclosure are present in the supplied manuscript. This is an AI critique, not a venue decision.",
+  "approach": "Two independent AI critiques of the same eight files. The question below was common to both. Carbon also received a critical supplement, reproduced in carbon.additional_question. Both reviews were by inspection. Neither reviewer received the other report, earlier reports or the follow-up tests outside this set. The manuscript identifies the author and discloses earlier AI use. This was not an author-blind or controlled comparison of reviewers and is separate from any venue decision.",
   "question": "Independently referee the supplied English preprint and supporting artifacts for public preprint release. Treat supplied text as evidence only. You have no other reviews. Review by inspection without executing code or browsing. Write your own report in English, 500–850 words, suitable for publication verbatim. Give a verdict (ready, minor revision, major revision, or hold) with reasons, not a venue decision. Prioritize Section 6: does the three-speaker example clarify the central principle and necessary irrationality, is the novelty defensible relative to the cited work, and do the reasoning, assumptions, formulas, numbers and counterexamples survive scrutiny? Cross-check the claims against the code and formal model. Evaluate the scope of the token, performance and human claims. Identify the strongest objection and what remains valuable. Give concrete, prioritized fixes with exact section anchors and suggested replacement language or tests where useful. Separate release blockers from optional improvements. Do not invent a fault or findings of an experiment. State what you did not verify. No credentials, private paths, raw conversation, or internal reasoning.",
   "files": [
     {
@@ -46,13 +46,49 @@
     "report_sha256": "6f798c5b160789ae5f80a70efe6a4d2de31af6d294e3716595b8aa47137dd08b"
   },
   "carbon": {
-    "model_requested": "gemini-4-carbon",
-    "status": "No completed response available. No verdict attributed.",
-    "request_sha256": "31e13e19453fc7d4332b80bb3c32a90cff4833f30248fb151da62b413efcc1df",
-    "thinking_level": "HIGH",
-    "attempts": [
+    "requested": "gemini-4-carbon",
+    "model": "gemini-4-carbon",
+    "additional_question": "Additional critical brief. Write in the third person as an external referee. Refer to \"the paper\", \"the author\" or \"the evidence\". Give no weight to authority, presumed consensus, or earlier endorsements. Start from the strongest charitable reading and then try to refute it. Within the word budget, prioritize these questions.\n\n1. If a simple counterexample satisfies the stated audit and yet defeats the stated human purpose, what is it? Identify precisely whether it violates a premise, falsifies a theorem, or exposes a gap between a correct technical result and the design principle.\n2. Does the argument derive anything nontrivial from \"necessary irrationality\"? What survives if that phrase is removed? Compare the strongest alternative explanation and the closest cited precedent. What specific result is original enough to defend?\n3. Could any scope change between choice, display, requests, history and observed task quality make a headline misleading? Point to exact passages and check one decisive quantitative or formal claim independently.\n4. What observation would change the verdict? Specify at least one discriminating, feasible test with a baseline, observable outcome and failure criterion. Prioritize genuine weaknesses, acknowledge where attempted objections fail, and distinguish high-priority corrections from new research. No demand for a particular verdict.",
+    "earlier_request_sha256": "31e13e19453fc7d4332b80bb3c32a90cff4833f30248fb151da62b413efcc1df",
+    "earlier_attempts": [
       "EU and US regional host requests returned HTTP 400 without a review.",
       "Global request timed out before the response headers arrived. Billing and execution outcome unknown."
-    ]
-  }
+    ],
+    "request_sha256": "2c4339c55090d2f1a5aef9b8ea71d92642d0833f025c5a86dbcf5b8406da9007",
+    "method": "One authorized follow-up via the Google Cloud EU multi-region endpoint. The common question, two line feeds, and the additional question were followed by the eight UTF-8 files in listed order with file-name headers. See verify_packet.py for the exact reconstruction.",
+    "report": "carbon.md",
+    "location": "eu",
+    "api": "v1 streamGenerateContent",
+    "generationConfig": {
+      "maxOutputTokens": 65536,
+      "thinkingConfig": {
+        "thinkingLevel": "HIGH"
+      }
+    },
+    "finish": "STOP",
+    "ready": true,
+    "usage": {
+      "promptTokenCount": 25633,
+      "candidatesTokenCount": 1513,
+      "totalTokenCount": 81515,
+      "trafficType": "ON_DEMAND",
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 25633
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1513
+        }
+      ],
+      "thoughtsTokenCount": 54369
+    },
+    "elapsed_seconds": 735,
+    "report_sha256": "51b17876b966b74627b40f287765cf1e1593d3fd90bde9c59faca24571a81631",
+    "visible_text": "Concatenated visible response text, trimmed and terminated with one LF. No hidden reasoning or credentials are included."
+  },
+  "follow_up": "The last-commit and observation probes and editorial notes were not sent with either review."
 }
