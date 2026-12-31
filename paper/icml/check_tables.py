@@ -11,6 +11,8 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "data"
 sys.path.insert(0, str(HERE.parents[1]))
 from expressions import cases, score
+from check_please import verify
+from check_results import check_generation
 
 SOURCE = (HERE / "paper.tex").read_text(encoding="utf-8")
 
@@ -65,6 +67,33 @@ def main():
 
     compare("inputs", summary)
     compare("qwen", detail)
+    earlier = []
+    models = (("qwen", "Qwen2.5-0.5B"), ("smol", "SmolLM2-135M"))
+    for kind, model in models:
+        result = verify(read(f"please_{kind}.json"))
+        label = "Only “please” and a space (12)" if kind == "qwen" else ""
+        counts = result["totals"]
+        cells = [f"{counts[2*j]}/{counts[2*j+1]}/{result['exact'][j]}" for j in (0, 1)]
+        earlier.append([label, model, *cells])
+    for kind, model in models:
+        counts = check_generation(kind)[0]
+        label = "Bilingual (24) plus dialogues" if kind == "qwen" else ""
+        earlier.append([label, model, *["/".join(map(str, row[1:4])) for row in counts[:2]]])
+    for unit, label, model in (("single", "Six separate requests", "Qwen3-1.7B"),
+                               ("batch", "One six-item batch", "Qwen3-4B-Instruct-2507")):
+        records = read(f"qwen3_{unit}.json")["records"]
+        cells = []
+        for arm in "AB":
+            calls = [r[arm] for r in records]
+            if unit == "single":
+                correct = sum(c[2].strip() == row[4]
+                              for c, row in zip(calls, cases(), strict=True))
+            else:
+                correct = sum(score(cases(), calls[0][2]))
+            cells.append(f"{sum(c[0] for c in calls)}/{sum(c[1] for c in calls)}/{correct}")
+        earlier.append([label, model, *cells])
+    compare("earlier", earlier)
+
     hosted = [read("hosted_six.json"), read("hosted_twelve.json")]
     hosted_rows = []
     for key, surface in (("chatgpt", "ChatGPT web"), ("vertex", "Gemini 3.5 Flash")):

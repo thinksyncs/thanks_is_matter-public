@@ -430,6 +430,13 @@ A different fault that reused the visible transcript as model
 history preserved all 81 displays but passed the request check
 only on the all-omission path.
 
+Could an auditor detect the rotation from population frequencies?
+Doubling the weight of paths that begin with omission raises
+the total variation distance between the two distributions from
+zero to one quarter. A discrepancy then becomes visible, but a
+distribution alone still cannot assign the correct words to
+an individual.
+
 Two controls in Table~\ref{tab:controls} test the observations
 themselves. An adapter given the script can display the correct
 answers without making a single call. Another adapter displays
@@ -564,14 +571,13 @@ a list of endings can cover a known variant, but it cannot reveal
 a preference that leaves no trace in the observations. An honest
 service must make clear whether a send addresses an application
 that delegates selected tasks or a model that receives the entire
-message. In the latter case verbatim delivery takes precedence
-when the two requirements conflict.
+message. A promise of verbatim delivery must take priority over savings.
 
 \paragraph{When a later question changes the task.}
 Suppose the model answers “X” and the application then responds to
 thanks with “You're welcome.” Both records can pass all checks
 for this exchange. Now the speaker asks “Quote your last reply.”
-From the model's perspective the answer is “X”. From the
+From the model's perspective the answer is the letter X. From the
 speaker's perspective the most recent reply came from the
 application. A service that promises recall of the visible
 conversation has to specify which history the question refers to.
@@ -598,6 +604,17 @@ delivery more often than a prespecified margin allows, the claim
 that the system absorbed the work fails even with perfect traces
 on supported inputs. Appendix~\ref{app:study} details a proposed
 study. We have no participant data.
+
+\paragraph{What counts as a loss of choice?}
+A writer who learns that “Thanks.” costs more may switch to
+“Thank you.” A second writer may already prefer the longer form.
+Their final messages, answers and token counts can be identical.
+Even our paired audit will accept both, because it compares each
+submission with what the application did after the send. This is
+why a study must also examine what happens before the send.
+An increase in editing time is one observable sign. Asking
+writers about their reasons can help distinguish a correction
+they wanted to make from one they felt forced to make.
 
 \paragraph{Limits of the cost measure.}
 The measured savings concern model input. Even matching counts
@@ -703,13 +720,11 @@ In a separate control, each of 12 messages appeared twice under identical observ
 
 \subsection{A Minimum Set of Joint References}
 
-These tests use a diagnostic interface with a scripted caller. At each of $n\geq 1$ turns a fixed body can appear
-alone, with one of two local closings, or with either closing transmitted literally. The two suffixes,
-including their separators, and the empty string are distinct. A common probe follows. The reference makes
-one successful call per turn, with a fixed reply for each turn including the probe.
-Save immutable records at every prefix. The first record is the ordered visible conversation. The second
-contains all attempted requests and the committed model history. Determine the expected records from the
-declarations, independently of the observed outputs.
+At each of $n\geq 1$ turns a script supplies a fixed task alone, with a local closing in English or Japanese,
+or with either closing sent literally. The suffixes (including separators) and the empty string are distinct.
+A common probe follows. Each turn, including the probe, has one successful call with a fixed reply for that turn.
+From the declarations alone, construct two immutable records at every prefix, the visible conversation and
+the pair of attempted requests and committed model history.
 
 \paragraph{Joint reference requirement (Proposition 3 of the detailed report).}
 A single selected set of paths must cover every intended record of each kind. On each selected path we
@@ -717,17 +732,16 @@ compare both records directly with the independent reference. The unique smalles
 $3^n$ paths that use only omission and literal delivery.
 
 \paragraph{Why the minimum is unique.}
-Each kind of record has $3^n$ possible values, indexed by ternary strings of blank, English or Japanese
-closings. Each path covers one of each kind, and the paths without local closings attain the lower bound.
-At equality each projection enumerates all ternary strings once. The two lists therefore have the same
-total number of nonblank positions. On each path the number attributed to the speaker minus the number
-delivered equals the number of local choices. This difference is nonnegative and sums to zero. Every
-selected path must consequently have no local choices. Separate sets for the two records need not be unique. Ordering the two sides by nonblank count gives the triangular matching criterion of \citet{godsil} (see also \citealp{barik}).
+Each record type takes $3^n$ values indexed by ternary strings (blank, English or Japanese).
+Each path covers one value of each type. Paths without local choices attain this bound. At equality each
+projection lists all ternary strings once, so the two lists have equal total numbers of nonblank positions.
+On each path the visible count exceeds the delivered count by the number of local choices. These nonnegative
+differences sum to zero. Hence no selected path has a local choice. Separate reference sets need not be unique.
+Ordering by nonblank count also gives a triangular matching \citep{godsil,barik}.
 
-For every remaining path change the first local closing to literal for the transcript comparison and to
-omission for the backend comparison. Each change preserves the intended record being compared and removes
-one local choice. Repeating the comparison leads to a directly checked path. Equality along each chain
-therefore suffices to check both records on all observed paths.
+For each remaining path, replace its first local closing by literal delivery to compare transcripts and by
+omission to compare backend records. Each link preserves the intended record on its side and removes one local
+choice. By transitivity, equality along each chain to a directly checked path suffices.
 
 \begin{table}[!ht]
 \caption{Four variable turns. Failures among 81 direct joint checks and 544 comparisons per record.
@@ -761,7 +775,12 @@ source on that run. Otherwise the same change to a returned answer and a display
 
 \subsection{Bounded State Checks}
 
-A Quint model compares a mediator and a reference over eight typed inputs, two replies, success or failure and the next completion bit. We checked committed histories, attempted requests, displayed inputs, completion, decisions and preservation of committed histories on failure. Quint 0.35.1 (JavaScript) found no violation in 47,680 transitions over 15,052 states through depth three or 1,000 simulations of up to 20 steps (seed 1). Suppressing pending input and committing a failed call were detected at depth one. Leaking a display marker was detected at depth two. These historical checks of the abstract specification exclude tokenization, language recognition and displayed reply text. We claim neither refinement nor liveness.
+Quint 0.35.1 (JavaScript) compared a mediator and reference over eight typed inputs, two replies, success or
+failure and a completion bit. Checks covered histories, attempts, displayed inputs, completion, decisions and
+rollback. No violation arose in 47,680 transitions over 15,052 states through depth three or 1,000 simulations
+of up to 20 steps (seed 1). Suppressing pending input and committing a failure were caught at depth one,
+leaking a display marker at depth two. These earlier checks exclude tokenization, recognition and displayed reply
+text. They establish neither refinement nor liveness.
 
 \clearpage
 \section{Earlier Model Experiments with Declared Boundaries}
