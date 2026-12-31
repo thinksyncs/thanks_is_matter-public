@@ -104,13 +104,16 @@ The distinction is practical. Writing “Thank you” can be part
 of what a speaker wants to do. Separating a closing from the task
 body, choosing a route and checking a preview are
 work introduced by the optimizer. An earlier interface of ours
-required precisely these operations. It made the correct route
-easy to test by asking the speaker to supply it.
+required precisely these operations. The route was easy to test because
+the person writing the message had already decided which
+words the model should receive.
 
+\begin{samepage}
 \emph{The burden of optimization should fall on the machine,
 even when it would be cheaper to change the speaker's habit.}
 This principle protects an opportunity to act. It places no
 obligation on anyone to be polite to a machine.
+\end{samepage}
 
 \subsection{Why Accurate Prediction Is Insufficient}
 
@@ -131,7 +134,7 @@ interface has spoken for A, changed B's language and erased C's
 thanks. C could obtain the desired display by selecting English.
 That workaround would make C compensate for the fault.
 
-\begin{table}[t]
+\begin{table}[!ht]
 \caption{Three separate sessions with the same task. The aggregate
 distribution survives a substitution that fails every speaker.
 Japanese is shown in transliteration.}
@@ -735,7 +738,7 @@ $3^n$ paths that use only omission and literal delivery.
 Each record type takes $3^n$ values indexed by ternary strings (blank, English or Japanese).
 Each path covers one value of each type. Paths without local choices attain this bound. At equality each
 projection lists all ternary strings once, so the two lists have equal total numbers of nonblank positions.
-On each path the visible count exceeds the delivered count by the number of local choices. These nonnegative
+On each path, the visible count minus the delivered count equals the number of local choices. These nonnegative
 differences sum to zero. Hence no selected path has a local choice. Separate reference sets need not be unique.
 Ordering by nonblank count also gives a triangular matching \citep{godsil,barik}.
 
