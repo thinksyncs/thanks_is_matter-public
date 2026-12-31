@@ -1,6 +1,6 @@
 # 「ありがとう」を言う自由と、必要な非合理性
 
-[英語論文（PDF）](paper/alphaxiv.pdf) ・ [第6節](paper/alphaxiv.tex#L784-L1221) ・ [独立査読と追試](paper/reviews/README.md) ・ [実験の再現方法](EXPERIMENTS.md) ・ [English](README.md)
+[英語論文（PDF）](paper/alphaxiv.pdf) ・ [第6節](paper/alphaxiv.tex#L784-L1221) ・ [改訂版の独立査読と追試](paper/reviews/round2/README.md) ・ [実験の再現方法](EXPERIMENTS.md) ・ [English](README.md)
 
 AIが感謝を必要としなくても、私には「ありがとう」と言う理由がある。
 
@@ -58,6 +58,10 @@ AIが感謝を必要としなくても、私には「ありがとう」と言う
 
 ## 独立査読
 
+[改訂版の独立査読](paper/reviews/round2/README.md#日本語の要約)では、Carbonは大幅修正、Astraは軽微な修正を勧告した。両者とも、命題3の前提のもとで証明が成り立つと評価した。81通りに絞れるのは、本人の発言とモデル側の記録を一緒に直接照合する基準となる経路だ。625通りすべてを実行する。査読の提案を受けて行った[追加試験](paper/reviews/round2/checks.md)では、送信先だけを記録前に入れ替えると、表示は全件正しくても624通りで本人の選択と送信内容が食い違った。
+
+### 初回の査読（旧18ページ版）
+
 [Gemini 4 Carbon](paper/reviews/carbon.md) と [GPT-6.3 Astra](paper/reviews/astra.md) は、いずれも軽微な修正を勧告した。Carbonには「必要な非合理性」という言葉を外した場合に何が残るかも問うた。[検証メモ](paper/reviews/notes.md)では、査読者の指摘を元データに照らし、選択を記録する前と最終表示の段階に生じる誤りを別々に検査した。
 
 ## 資料
@@ -67,4 +71,4 @@ AIが感謝を必要としなくても、私には「ありがとう」と言う
 - [Quintによる検証の範囲](spec/README.md)
 - [組版記録と検証値](paper/reviews/build-6dfb63e.json)
 
-CarbonとAstraが読んだのは[旧18ページ版](paper/reviews/reviewed/alphaxiv.pdf)の原稿と資料7点。改訂版の命題3と625通りの試験はその後に追加した。改訂版は21ページで、著者の結びの言葉とAI利用の開示は20ページにある。
+初回にCarbonとAstraが読んだのは[旧18ページ版](paper/reviews/reviewed/alphaxiv.pdf)の原稿と資料7点。改訂版の命題3と625通りの試験はその後に追加し、再査読の対象とした。改訂版は21ページで、著者の結びの言葉とAI利用の開示は20ページにある。

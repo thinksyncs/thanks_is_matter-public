@@ -1,0 +1,27 @@
+baseline {'display': 81, 'requests': 81, 'history': 81, 'all_three': 81}
+corrupt_last_commit {'display': 81, 'requests': 81, 'history': 0, 'all_three': 0}
+none internal passes 81 end-to-end passes 81
+before_record internal passes 81 end-to-end passes 0
+after_record internal passes 0 end-to-end passes 0
+render internal passes 81 end-to-end passes 0
+none {'paths': 625, 'internal_pass': 625, 'wording_pass': 625, 'original_backend_pass': 625, 'local_sent': 0, 'literal_withheld': 0, 'both': 0}
+before {'paths': 625, 'internal_pass': 625, 'wording_pass': 625, 'original_backend_pass': 1, 'local_sent': 544, 'literal_withheld': 544, 'both': 464}
+after {'paths': 625, 'internal_pass': 1, 'wording_pass': 625, 'original_backend_pass': 1, 'local_sent': 544, 'literal_withheld': 544, 'both': 464}
+echo (pairs, transcript failures, user failures, backend failures) (544, 544, 0, 0)
+triangular graph 1 paths 5 diagonal 3
+triangular graph 2 paths 25 diagonal 9
+triangular graph 3 paths 125 diagonal 27
+triangular graph 4 paths 625 diagonal 81
+none (0, 0, 0, 0)
+keep_all_local (80, 0, 0, 544)
+send_all (0, 0, 544, 544)
+hide_local (0, 544, 0, 544)
+after_literal (0, 0, 196, 284)
+unanchored (1, 0, 0, 81)
+pairs, full failures, user failures, backend failures, fixed-reply display ties (544, 544, 0, 0, 544)
+paths with a different backend when using suffix templates 544
+non-string body (None) in send_task: AttributeError
+paths, pooled pairs, pairs by adjacent position 9 25 [9, 9, 9]
+paths, pooled pairs, pairs by adjacent position 25 25 [25, 25, 25]
+starts with (3,1), pooled, by position, exhaustive 0 1 25
+[Decision(shown='Thanks.', prompt=None, local_reply="You're welcome."), Decision(shown='Thanks again.', prompt='Thanks again.', local_reply=None)]

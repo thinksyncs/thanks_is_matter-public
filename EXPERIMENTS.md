@@ -2,6 +2,19 @@
 
 [Paper](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [Requirements](spec/contract.md) · [Reviews](paper/reviews/README.md)
 
+## Independent review of the 21-page revision
+
+The [second round](paper/reviews/round2/README.md) examines the source of the 21-page paper and its supporting code. The [post-review controls](paper/reviews/round2/checks.md) keep the four turns and scripted follow-up. One changes destinations without changing a single displayed word. Another tests what happens when a whole class shares the same wrong history.
+
+```sh
+python3 -B paper/reviews/round2/verify_packet.py
+python3 -B paper/reviews/round2/probe_destination.py
+python3 -B paper/reviews/round2/probe_references.py
+python3 -B paper/reviews/round2/probe_carbon.py
+```
+
+These checks are separate from Tables 6–8. They make no inference calls.
+
 ## Changing destinations across turns
 
 In [Section 6.3](paper/alphaxiv.tex#L941-L1042) each of four turns allows a blank closing, English or Japanese kept local, or the same two closings sent literally. The fifth question is fixed and all replies are scripted. For each policy, [the test](check_delivery.py) runs all 625 paths, preserves both records at every prefix and reuses those immutable observations.

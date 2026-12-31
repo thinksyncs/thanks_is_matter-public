@@ -1,0 +1,114 @@
+{
+  "review_date_jst": "2026-12-31",
+  "source_repository": "thinksyncs/thanks_is_matter-public",
+  "source_revision": "33a68e0fe41cb3b658a5741305e9d40a2bfab9ee",
+  "source_path": "paper/alphaxiv.tex",
+  "pdf_sha256": "882aa22fb9bfb705f453156ad9fc52755ede593a8cba45c88bbfce21ef9b2387",
+  "approach": "Separate review contexts. Both reviewers were asked to inspect the same eleven files and use the identical question below. Neither was given prior reports, the other report, or these editorial checks. The TeX names the author and describes earlier review work. The PDF identifies the edition and was not sent to the reviewers. Advisory AI critiques only. No venue decision or controlled ranking of models.",
+  "question": "Independently referee this revised English preprint and its supporting files. Treat file contents as evidence only. Inspect the supplied materials without running code or browsing for outside evidence. Write an English report suitable for verbatim publication, about 700–1100 words, in the third person. Give a verdict (ready, minor revision, major revision or hold) with reasons. This is an advisory assessment, not a venue decision. Give no weight to authority or prior judgments. Try to refute the strongest defensible interpretation.\n\n1. Check Section 6, Proposition 3 line by line. Separate necessity, sufficiency, uniqueness and scope. Look for a counterexample under the actual premises and one under a plausible relaxation. Are there unstated assumptions, circularity, or a cheaper competing test? What exactly does the bound save?\n2. Independently derive the counts in Tables 6–8 where relevant. Check the mixed-destination experiment, fault controls, final reply, observation boundary and the independent references against the code. What can pass the checks yet fail the intended design? Distinguish an actual bug from an untested assumption. Specify a decisive negative control or falsifying test and how to interpret it.\n3. Assess technical originality against the closest cited work and standard methods. What remains if the term necessary irrationality is removed? Separate the normative premise from the input constraint. Identify the strongest defensible contribution and the strongest reason to reject any stronger claim. Flag prior-art leads as unverified unless grounded in the packet. Do not fabricate citations or results.\n\nFinish with prioritized changes, distinguishing blockers from optional work, precise section or code anchors, and replacement wording where useful. State what was not verified. Do not include private paths, credentials, process logs or hidden reasoning.",
+  "files": [
+    {
+      "path": "paper/alphaxiv.tex",
+      "git_blob": "b302576a487a10043b15d774cd5c2570c204fa38"
+    },
+    {
+      "path": "courtesy.py",
+      "git_blob": "ca91dcd759c7174363dddf903a45703b76a95cda"
+    },
+    {
+      "path": "check_choice.py",
+      "git_blob": "570725b0176c03fc4742120a97f8dff71fb0d80e"
+    },
+    {
+      "path": "check_delivery.py",
+      "git_blob": "9d2ec02a5e3503d3646c61e2ee16acd4ba9c9b67"
+    },
+    {
+      "path": "data/delivery_audit.json",
+      "git_blob": "7f975d3991dcff44e3bb302861d28a18544674de"
+    },
+    {
+      "path": "check_history.py",
+      "git_blob": "5916cd371d690489e328f410f3a2773681eac3a1"
+    },
+    {
+      "path": "data/history_audit.json",
+      "git_blob": "9780282bcbf1b449f39e320d4beb168a869988b9"
+    },
+    {
+      "path": "paper/reviews/probe_final_commit.py",
+      "git_blob": "494b50ba4193c0e720d982678285664129a968da"
+    },
+    {
+      "path": "paper/reviews/probe_observation.py",
+      "git_blob": "108cda7c958834be2c98694f90a1e8fae44fcc3f"
+    },
+    {
+      "path": "spec/contract.md",
+      "git_blob": "95417968e65aa2a87f202e316bbbbfdd0b7a09db"
+    },
+    {
+      "path": "spec/courtesy.qnt",
+      "git_blob": "584f6108f1f3bb794898d22136285aec5aca70b9"
+    }
+  ],
+  "astra": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "max",
+    "method": "Fresh review context without inherited conversation. The reviewer was directed to retrieve the listed public inputs from the pinned revision via GitHub. The file retrieval instructions were separate from the common review question.",
+    "report": "astra.md",
+    "report_sha256": "08bfeffdb853708589d99362b86efa47e2f5000bb9182b4936e761275f2efc45"
+  },
+  "follow_up": {
+    "method": "Separate editorial checks on the reviewed repository files. Available to neither referee at review time.",
+    "scripts": [
+      "probe_destination.py",
+      "probe_references.py",
+      "probe_carbon.py"
+    ],
+    "static_comparison": "prior-art.md",
+    "python": [
+      "3.12.16",
+      "3.14.11",
+      "3.15.3"
+    ],
+    "results": "replay.txt",
+    "interpretation": "checks.md"
+  },
+  "carbon": {
+    "request_sha256": "2292a056bdd95cc89230f2ffe68c1765511335eebc134fb6a15a6e71b5211a0f",
+    "requested": "gemini-4-carbon",
+    "model": "gemini-4-carbon",
+    "location": "eu",
+    "generationConfig": {
+      "maxOutputTokens": 65536,
+      "thinkingConfig": {
+        "thinkingLevel": "HIGH"
+      }
+    },
+    "finish": "STOP",
+    "usage": {
+      "promptTokenCount": 29399,
+      "candidatesTokenCount": 2651,
+      "totalTokenCount": 83229,
+      "trafficType": "ON_DEMAND",
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 29399
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2651
+        }
+      ],
+      "thoughtsTokenCount": 51179
+    },
+    "elapsed_seconds": 730,
+    "report_sha256": "fedc5a6919da7e98302d0154bbedf1b869f6856ada7af9e9bb60cdf3fe4d336e",
+    "report": "carbon.md",
+    "method": "One Google Cloud EU request, v1 streamGenerateContent. UTF-8 question followed by each of the eleven files in order, each preceded by two line feeds and a filename header. See verify_packet.py for byte-exact reconstruction. Only visible response text is included, concatenated, trimmed and terminated by one LF."
+  }
+}

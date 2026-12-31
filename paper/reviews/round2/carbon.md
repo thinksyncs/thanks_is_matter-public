@@ -1,0 +1,44 @@
+## Advisory Referee Report
+
+**Verdict: Major revision** (advisory assessment, not a venue decision).
+Although the synthetic fault audits and formal proofs are internally consistent, the manuscript overstates the savings and scope of Proposition 3, codes mixed-destination routing inside its test script rather than in `courtesy.Chat`, leaves critical adapter behaviors undocumented or fragile, and pairs string-identity tautologies and underpowered model runs with an unmeasured human-burden thesis.
+
+### 1. Section 6 and Proposition 3
+
+Proposition 3 analyzes $n$ turns over $\{0, L_1, L_2, T_1, T_2\}^n$ ($5^n$ paths) with turn-fixed bodies, separators, successful calls, and replies.
+- **Necessity and uniqueness:** Requiring one size-$3^n$ anchor set $S$ to cover all $3^n$ intended transcripts $D^*$ and all $3^n$ backend records $B^*$ forces both maps $p \mapsto w(p)$ (attributed) and $p \mapsto s(p)$ (delivered) to be bijections onto $\{0,1,2\}^n$, giving $\sum_{p\in S}(\|w(p)\|_0 - \|s(p)\|_0) = 0$. Since $\|w(p)\|_0 \ge \|s(p)\|_0$ pointwise with strict inequality on local choices, $S = \{0, T_1, T_2\}^n$ is the unique minimal joint anchor set.
+- **Sufficiency and scope:** Replacing the first local choice with literal delivery (for $D$) or omission (for $B$) preserves intended records and reduces local count by one, certifying all $5^n$ paths by induction for deterministic, successful, turn-fixed-reply calls.
+- **Unstated assumptions and circularity:** The theorem omits pairwise distinctness of the three closing strings (blank and two closings with separators), needed for $3^n$ distinct records, and assumes every turn calls the backend. Neither the proof nor `check_delivery.py:24` (`oracle`) is circular, though requiring a direct representative per intended record makes the $3^n$ bound immediate by pigeonhole.
+- **Counterexamples:** Under the intended premises, **no counterexample exists**. Under plausible relaxations, two hold: (i) *Decoupled anchors* ($S_D \ne S_B$): for $n=1$, $S_D=\{0,L_1,L_2\}$ and $S_B=\{0,T_1,T_2\}$ use $3^n$ checks per view yet include local anchors, refuting uniqueness. (ii) *Request-dependent replies*: when replies vary with prompt text (real LLMs or Section 4.1's length-dependent backend), literal path $q_D$ changes assistant replies in $D$, breaking $D(p)=D(q_D)$ on a faithful mediator.
+- **Savings and cheaper tests:** Proposition 3 saves **zero** runs ($5^n=625$) and **zero** record comparisons ($3^n + (5^n-3^n) = 5^n$ per view, matching $2\cdot 5^n=1{,}250$ direct checks), while raising memory from $O(1)$ streaming to $O(5^n)$ stored traces (`check_delivery.py:87`). It saves only $5^n-3^n=544$ oracle calls—which `check_delivery.py:82` computes anyway. Streaming `observe(p) == oracle(p)` from $3n$ turn strings uses $O(1)$ memory; for adjacent-turn faults like `after_literal`, 9 paths (a 2-way covering array) test all 25 adjacent pairs in 4 turns.
+
+### 2. Tables 6–8, Code Audit, and Negative Control
+
+Independent derivation confirms all counts in Tables 6–8:
+- **Table 6 (`check_delivery.py`):** Over $5^4=625$ paths ($3^4=81$ anchors, $544$ links/view), `keep_all_local` fails $81-1=80$ anchors, $0$ links (constant $B^*(0^4)$), and $625-81=544$ paths; `send_all` gives $(0,0,544,544)$; `hide_local` $(0,544,0,544)$. Under `after_literal`, 4 $(T_a,L_b)$ pairs across 3 adjacent slots overlap only at $(1,2)$ and $(3,4)$, giving $3\cdot 4\cdot 25 - 16 = 284$ wrong paths; backend links fail iff the *first* local turn $i^*\in\{2,3,4\}$ follows $T_1/T_2$, giving $4(25+15+9)=196$.
+- **Table 7 (`check_history.py`) & probes:** Across $3^4=81$ paths plus a 5th probe with replies `"1".."5"`, `declared` scores $(81,81,81,81,\text{Yes})$; `suppress`/`automatic` $(1,81,81,1,\text{No})$; `cycle` $(0,81,81,0,\text{Yes})$ (TV distances $0,0,1/4$ over 27 size-3 orbits); `reuse_display` $(81,1,1,1,\text{No})$; `no_call` $(81,0,0,0,\text{No})$; `stale` $(81,3,3,3,\text{No})$, since turn 1's reply is `"1"` ($p_0$ free) and turn 5 exposes turns 2–4 (9 pass `Requests` through turn 4). `probe_final_commit.py` gives $(81,81,0,0)$; retry checks span $81\times 5=405$ runs.
+- **Table 8 (`probe_observation.py`):** `none` $(81,81)$, `before_record` $(81,0)$, `after_record` $(0,0)$, `render` $(81,0)$.
+
+**Blind spots, bugs vs. untested assumptions:**
+`courtesy.Chat` lacks a destination parameter; `check_delivery.py:50-62` codes dispatch and `after_literal` inside `observe()`. Passing `check_delivery.py`'s `"\nThank you."` or `"とても助かりました。"` to `courtesy.project(..., mode="suffix")` misroutes all 544 local paths because `courtesy.py:33` forces literal delivery whenever `"\n"`, `"\r"`, or `` "`" `` appears (undocumented in Section 3.1; `_ACK`/`_SUFFIX` also omit Speaker C's `"ありがとうございました。"`). Because `Chat.display` omits destination tags, clients lacking previews, local/literal visual distinction (R9), non-sticky toggles, or exact whitespace splits (`"task "` + `"thanks"`) pass every check while failing the design.
+- *Actual bugs:* `courtesy.py:97` uses `assert` for reply integrity (stripped under `python -O`, unlike line 102); `courtesy.py:65` exposes mutable `display: list`; `courtesy.py:77` raises `AttributeError` rather than `TypeError` on non-string `body`; `probe_final_commit.py:4` mislabels Table 7 as "Table 6".
+- *Untested assumptions:* Caller boundary accuracy, speaker effort $(c_0, c_1)$, reply-dependent transcript comparison, and general task/cost parity.
+- *Decisive negative control:* Run `check_delivery.py` with Section 4.1's length-echoing backend (`f"{len(calls)}:{len(req[-1][1])}"`) and test whether `Chat.display` separates local from literal turns. `Declared choice` failing all 544 transcript links while `Chat.display` loses destination on all 544 local paths falsifies full-transcript link sufficiency and `Chat`-level R9 observability, requiring user-only transcript comparison and explicit display provenance.
+
+### 3. Originality and Claim Calibration
+
+Relative to cited courtesy tools (`geminicli` `/thanks`, `@ty`, `Promptsciously`, `spsd`), Barthe et al.'s noninterference, and Li et al.'s state abstraction, algorithmic novelty is modest (uncited UI prior art is unverified). Removing *necessary irrationality* leaves a ~105-line dual-list router, regex templates, 3-field concatenation (`send_parts`), elementary pigeonhole/congruence bounds, synthetic fault scripts, and deterministic tokenization checks.
+
+The **normative premise** (honoring voluntary authorship and attribution) is independent of the **input constraint** ($I_i^+ - I_i^- = 0$): literal delivery (`B`) preserves authorship without saving tokens, whereas silent stripping saves tokens without authorship; only their conjunction induces the dual-history contract. The **strongest defensible contribution** is the paired fault-audit methodology exposing multiset, stale-history, boundary, and mode-switch blind spots. The **strongest reason to reject stronger claims** is that `A == C` token parity in `send_task` holds tautologically by string identity (`P_task(p,x)=x`), whereas `B` vs. `C` altered 13/24 Qwen and 17/24 SmolLM2 answers, scored 0/12 (`SmolLM2`) and 1/6 (`Qwen3-1.7B`), used 2 shared-context batches ($N=18$) on hosted models where `C` exceeded `B` in Gemini Batch 2 total tokens (3,343 vs. 3,119), and leaves speaker effort $c_a$ unmeasured.
+
+### Prioritized Changes
+
+**Blockers:**
+1. **Section 6.3, Proposition 3:** State closing distinctness, joint-anchor dependence ($S_D=S_B$), user-only comparison under variable replies, and exact complexity. *Replacement wording:* "Suppose the three closing strings are pairwise distinct, every turn calls a turn-fixed-reply backend, and one anchor set $S$ checks both views. Then $S=\{0,T_1,T_2\}^n$ is the unique minimal joint anchor set, cutting oracle evaluations from $5^n$ to $3^n$ while keeping $5^n$ runs and $2\cdot 5^n$ comparisons."
+2. **`courtesy.py:65,77,97` & `check_delivery.py:50-62`:** Add a destination-explicit `Chat` method tested directly by `check_delivery.py`, store immutable display tuples (with optional destination tags), replace line 97's `assert` with `ValueError`, and type-check `body` in `send_task`.
+3. **Section 3.1 (`courtesy.py:33`) & Title/Abstract/Sections 1, 5:** Document `project()`'s `\n`/`\r`/backtick fallback; reframe `A == C` runs as serialization checks and narrow claims to post-declaration routing.
+
+**Optional:**
+4. **`probe_final_commit.py:4`, `_ACK`/`_SUFFIX`, Authorship note:** Change "Table 6" to "Table 7"; support `"ありがとうございました。"`; separate personal advocacy from technical conclusions.
+
+**Not verified:** Code/Quint execution, model weights/runs, hosted sessions, omitted repository files (`probe_49c51d0.py`, `probe_carbon_high.py`, drivers, HTML demo, raw logs), and external literature outside the packet.

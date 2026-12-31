@@ -3,7 +3,7 @@
 *When Can a Speaker Add “please” at No Extra Model Input Token Cost?*  
 **Akira Okutomi** · Research preprint and reproducibility materials · 31 December 2026
 
-[Paper (21-page PDF)](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [Independent AI reviews and follow-up](paper/reviews/README.md) · [Experiments](EXPERIMENTS.md) · [日本語](README.ja.md)
+[Paper (21-page PDF)](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [Independent reviews of this edition](paper/reviews/round2/README.md) · [Experiments](EXPERIMENTS.md) · [日本語](README.ja.md)
 
 > The burden of optimization should fall on the machine, not on the human practice that gives the interaction meaning.
 
@@ -54,7 +54,7 @@ python3 -B paper/reviews/probe_observation.py
 python3 -B paper/reviews/verify_packet.py
 ```
 
-Section 6.4 reports the last-reply and observation tests. Older probes refer to the current Table 7 as Table 6. The last command checks the reviewed files and the saved reports. The [formal model](spec/README.md) has its own bounded checks. Open [the demo](courtesy-demo.html) locally to inspect the task and local fields without contacting a model.
+Section 6.4 reports the last-reply and observation tests. Older probes refer to the current Table 7 as Table 6. The last command checks the archived first round. See the [second round](paper/reviews/round2/checks.md) for the new verification commands. The [formal model](spec/README.md) has its own bounded checks. Open [the demo](courtesy-demo.html) locally to inspect the task and local fields without contacting a model.
 
 ## Build the paper
 
@@ -67,4 +67,6 @@ node paper/build.mjs texlive-1.2.0.tgz paper/alphaxiv.tex out
 
 The [build script](paper/build.mjs) checks the package digest and runs pdfTeX twice. Use the default timestamp to compare the PDF with the [build record](paper/reviews/build-6dfb63e.json).
 
-The [archived 18-page edition](paper/reviews/reviewed/alphaxiv.pdf) corresponds to the TeX that Carbon and Astra read along with seven supporting files. The author commissioned the two AI critiques. Carbon received additional questions listed in the [method record](paper/reviews/method.json). Both reports predate Proposition 3 and the mixed-destination test. The revised paper includes the author's statement and AI disclosure on page 20. Development commit IDs in the build records identify sources outside this repository's history. No venue has issued a decision through these reviews.
+The [second round of independent AI reviews](paper/reviews/round2/README.md) examines the 21-page edition. Carbon recommended major revision and Astra recommended minor revision. Both accepted the proof under the stated coverage rule. A [follow-up test](paper/reviews/round2/checks.md) swapped destinations before recording. All 625 transcripts matched while 624 backend records disagreed with the original choice. A separate [literature check](paper/reviews/round2/prior-art.md) relates the uniqueness proof to an existing matching criterion.
+
+The [archived 18-page edition](paper/reviews/reviewed/alphaxiv.pdf) corresponds to the TeX that Carbon and Astra read along with seven supporting files. The author commissioned both rounds of AI critiques. In the first round, Carbon received additional questions listed in the [method record](paper/reviews/method.json). Both first-round reports predate Proposition 3 and the mixed-destination test. The revised paper includes the author's statement and AI disclosure on page 20. Development commit IDs in the build records identify sources outside this repository's history. No venue has issued a decision through these reviews.
