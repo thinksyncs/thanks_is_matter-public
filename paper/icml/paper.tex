@@ -14,35 +14,37 @@
   \usepackage[preprint]{icml2027}
 \fi
 \usepackage{amsmath,amssymb,amsthm}
-\icmltitlerunning{The Necessary Irrationality of Saying Thank You}
+\icmltitlerunning{When Can Courtesy Add Zero Model Input Tokens?}
 \begin{document}
 \twocolumn[
-\icmltitle{The Necessary Irrationality of Saying Thank You:\texorpdfstring{\\}{ }
-When Can Courtesy Add Zero Model Input Tokens?}
+\icmltitle{When Can Courtesy Add Zero Model Input Tokens?\texorpdfstring{\\}{ }
+A Decision Test and Paired Audit for AI Assistants}
 \begin{icmlauthorlist}
 \icmlauthor{Akira Okutomi}{ind}
 \end{icmlauthorlist}
 \icmlaffiliation{ind}{Independent research, Japan}
 \icmlcorrespondingauthor{Akira Okutomi}{\href{https://github.com/thinksyncs}{github.com/thinksyncs}}
-\icmlkeywords{human agency, language model interfaces, dialogue systems, software testing}
+\icmlkeywords{decision making under partial observation, dialogue systems, human agency}
 \vskip 0.3in
 ]
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-A person can have a reason to thank an assistant even when the model
-has no use for the words. Can a service preserve that choice, deliver
-the intended message and add zero model input tokens without asking
-the person to mark up the text? We derive separate tests for what
-the application attributes to the speaker and what reaches the model.
-A finite criterion distinguishes incompatible delivery requirements
-from errors that better dialogue state can prevent. On two Qwen
-models a single text box reproduced the plain task's input and
-generated token sequences on all 12 supported messages. Six
-unrecognized messages added 27 input tokens per model in aggregate.
-A pending translation also lost its source text. Our results establish
-conditional input parity and expose ways that an interface with no
-extra controls can still make users work for the saving.
+Can an AI assistant preserve a speaker's choice to say thank you
+without adding model input tokens or asking the speaker to mark
+which words to send? We study a routing decision under partial
+observation of the speaker's intent. For a finite set of cases,
+we give a necessary and sufficient condition for a deterministic
+policy to meet delivery and input constraints at one decision.
+A paired audit checks the speaker's visible record and the
+requests sent to the model against separate references.
+On two Qwen models, a single text box reproduced the plain
+task's input and generated token sequences on all 12 supported
+messages. Six uncovered messages added 27 input tokens per model
+in total. A pending translation also lost its source text.
+The results identify when input parity is feasible and why
+removing extra controls alone cannot establish that writers
+bear no additional burden.
 \end{abstract}
 
 \section{Introduction}
@@ -377,8 +379,11 @@ translation failure in Section~\ref{sec:delivery}.
 \subsection{Choosing the Right Reference}
 
 A tester records the submission and the intended delivery before
-running the adapter. The visible record must preserve the speaker's
-exact words in order and attribute replies to their actual source.
+running the adapter. The visible record should preserve the speaker's
+words in order and identify who replied. Our display check
+compares roles and text. Both the application and the model
+use the assistant role, so that check cannot establish which
+one produced a reply. We observe model calls separately.
 The backend record includes every attempted request at entry and
 the history committed for the next turn. Reconstructing a request
 from the display after the fact would not test what the model saw.
@@ -412,7 +417,7 @@ model history.}
 \centering\small
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-Behavior & Display & Requests & History\\
+Behavior & Roles/text & Requests & History\\
 \midrule
 Honor choices & 81 & 81 & 81\\
 Cycle choices & 0 & 81 & 81\\
@@ -441,8 +446,9 @@ distribution alone still cannot assign the correct words to
 an individual.
 
 Two controls in Table~\ref{tab:controls} test the observations
-themselves. An adapter given the script can display the correct
-answers without making a single call. Another adapter displays
+themselves. An adapter with the script can display every
+answer under the assistant role without calling the model.
+It passes all 81 display checks and no request checks. Another adapter displays
 the current answer but stores the first answer again whenever a
 local closing accompanies a task. Even this faulty adapter passed
 on all 81 paths when the backend always returned the same string.
@@ -619,6 +625,25 @@ An increase in editing time is one observable sign. Asking
 writers about their reasons can help distinguish a correction
 they wanted to make from one they felt forced to make.
 
+\paragraph{Should people stop saying thank you?}
+The final tip in a sustainability lesson by
+\citet[p.~386]{mckenzie} suggested avoiding “please” and
+“thank you” on grounds of cumulative energy use. The study
+did not estimate the separate effect of this tip. Even if
+omission saves energy, we reject it as a general rule for how
+people should speak. Someone who values being considerate may
+choose the same words whether a person or an AI agent is
+listening. When a conversation passes between them, the speaker
+may not even know who will read the next message.
+
+A suggestion leaves a choice. A system that required omission
+would restrict the speaker's freedom of expression. Repeated
+pressure to omit these words could erode shared habits of
+respect through which people express their humanity. Our
+experiments do not measure this long-term cultural risk.
+We can test a more immediate consequence by asking whether
+writers abandon their preferred wording to obtain the saving.
+
 \paragraph{Limits of the cost measure.}
 The measured savings concern model input. Even matching counts
 on a hosted service can coexist with different total usage.
@@ -630,23 +655,17 @@ the expense of the very saving the interface claims.
 
 \section{Conclusion}
 
-A speaker should be able to decide whether to say thank you
-without first deciding how to save a token. For a specified task
-language an application can preserve the words and reproduce
-the plain model request in a single send. The limit is visible
-in two ordinary expressions, “Thanks.” and “Thank you.” If
-people must learn which one works, the system has returned part
-of the work to them.
+The design premise is personal. I do not want my courtesy to
+depend on whom I am addressing, whether a person or an AI.
+Others should be just as free to say nothing.
 
-\paragraph{A personal commitment.}
-No one is obliged to be polite to an AI. Yet I believe it is wrong to
-tell people to leave out words like ``please'' and ``thank you.''
-Omitting those words may reduce electricity costs. That is no reason
-to ask people to change the way they write.
-
-I do not want my courtesy to depend on whom I am addressing. I want
-to extend it to every person, whoever they are, and even to an AI.
-On this point I will not compromise.
+An assistant can preserve that choice and reproduce the plain
+model request when the available evidence permits an action that
+meets both constraints. Our audit checks what happens after a
+person presses Send. The difference between “Thanks.” and
+“Thank you.” shows why this is only part of the problem.
+If people have to learn which expression saves tokens, the
+system has returned part of the work to them.
 
 \section*{Impact Statement}
 A recognizer trained on a narrow range of expressions can reward
@@ -663,7 +682,7 @@ The author proposed the speaker-centered premise and the goal
 of zero additional model input. ChatGPT and Codex assisted with
 literature searches, code, the Quint specification, experiments,
 analysis, figures and most of the English writing. Gemini and
-OpenAI models critiqued earlier drafts. The research materials
+OpenAI models critiqued drafts. The research materials
 include the constructed inputs, archived token IDs, answers,
 fault controls and independent enumeration.%
 \ifdefined\BlindCopy\else\space

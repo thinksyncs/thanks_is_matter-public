@@ -1,0 +1,54 @@
+name: Rebuild and test the arXiv source archive
+on:
+  push:
+    branches: [build/arxiv-368e545]
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Recheck the finite test, controls, archived results and tables
+        run: |
+          set -eo pipefail
+          python3 -B -m unittest
+          python3 -B paper/reviews/round4/verify_packet.py
+          python3 -B check_icml.py | diff -u data/icml_audit.json -
+          node check_local.mjs
+          node check_natural_demo.mjs
+          python3 -B check_natural.py | diff -u data/natural_audit.json -
+          python3 -B check_delivery.py | diff -u data/delivery_audit.json -
+          python3 -B check_natural_results.py
+          python3 -B check_history.py | diff -u data/history_audit.json -
+          python3 -B check_hosted.py
+          python3 -B check_qwen3.py
+          python3 -B check_please.py
+          python3 -B check_results.py
+          python3 -B paper/icml/check_tables.py
+      - name: Install TeX and Poppler
+        run: |
+          sudo apt-get update -qq > "$RUNNER_TEMP/update.log"
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y -qq texlive-latex-extra texlive-fonts-recommended texlive-pictures poppler-utils > "$RUNNER_TEMP/setup.log"
+          pdflatex --version | head -2
+      - name: Build, unpack and compile the upload with no BibTeX or shell escape
+        run: |
+          bash paper/icml/package-arxiv.sh "$RUNNER_TEMP/out"
+      - name: Collect proof and build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arxiv-check
+          path: |
+            ${{ runner.temp }}/out/paper.pdf
+            ${{ runner.temp }}/out/paper.bbl
+            ${{ runner.temp }}/out/paper.log
+            ${{ runner.temp }}/out/paper.txt
+            ${{ runner.temp }}/out/anonymous.log
+            ${{ runner.temp }}/out/*.tar.gz
+            ${{ runner.temp }}/out/verify/paper.log
+            ${{ runner.temp }}/out/verify/paper.txt
+            ${{ runner.temp }}/out/checksums
