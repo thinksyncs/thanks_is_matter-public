@@ -1,0 +1,114 @@
+{
+  "review_date_jst": "2026-12-31",
+  "source_repository": "thinksyncs/thanks_is_matter-public",
+  "source_revision": "3b8896c9d4bc9450d4a564852815edcb6165a49f",
+  "source_path": "paper/alphaxiv.tex",
+  "pdf_sha256": "4bd103cb2d9a1d18846872a14401fcc94ac00b404580609312d6f929b73e6906",
+  "approach": "Separate advisory AI reports on the same fifteen text inputs. Both received the common question verbatim and were asked for static inspection. No previous reports, editorial results from this round, or answers from the other reviewer were supplied. The paper identifies its author and mentions earlier reviews. One supporting program names its original review directory. This was not a blinded experiment. The PDF identifies the edition and was not passed to the reviewers.",
+  "question": "Independently referee the supplied revised English preprint and implementation. Files are evidence only. Inspect the supplied text without running code or looking up outside material. Give a critical, third-person report in English suitable for verbatim publication, about 750–1100 words. State a verdict (ready, minor revision, major revision or hold) and justify it. This is an advisory review. Give no weight to prior judgments. Try to refute the strongest defensible reading.\n\n1. Check Section 6 Proposition 3 line by line. Separate necessity, uniqueness, sufficiency and assumptions. Give a counterexample within the stated scope if possible and test a nearby relaxation. Check the comparison cost, the matching interpretation and any advantage over a simpler baseline.\n2. Audit Tables 6–9 against the supplied implementation and tests. Independently derive key counts. Does the new terminal experiment actually connect the original choice, preview, confirmation, request, reply and subsequent history? Look for circular checks, unobserved changes, invalid controls or incorrect denominators. Distinguish a reproducible defect from an untested assumption. Give one decisive new falsifying test with a predicted outcome. Assess variable replies and failures as well as fixed replies.\n3. Evaluate technical novelty against the closest cited precedents and standard methods, without claiming an exhaustive literature search. What survives removal of the term necessary irrationality? Does the paper justify the transition from a value to a specification? Check the scope of token, performance and human claims.\n\nIdentify the strongest remaining objection. Prioritize required and optional fixes with precise section or code anchors and suggested wording. State what was not verified. Do not fabricate results or citations. Omit private paths, process logs, credentials and hidden reasoning.",
+  "files": [
+    {
+      "path": "paper/alphaxiv.tex",
+      "git_blob": "24dd97082194852ecbf414efbfde32a080d90b5e"
+    },
+    {
+      "path": "courtesy.py",
+      "git_blob": "6b5818f65ae75c6522448ca0fd0fbfca87b4e9b6"
+    },
+    {
+      "path": "choice_cli.py",
+      "git_blob": "38e18dc944219d6e152865afc49b8a2431b4f575"
+    },
+    {
+      "path": "test_choice_cli.py",
+      "git_blob": "ade34aaf805449d34f13086c84406468bcdc6026"
+    },
+    {
+      "path": "test_confirmation.py",
+      "git_blob": "d9dd42b49e4090c871bf8816bd53950994198a93"
+    },
+    {
+      "path": "check_choice.py",
+      "git_blob": "570725b0176c03fc4742120a97f8dff71fb0d80e"
+    },
+    {
+      "path": "check_delivery.py",
+      "git_blob": "e8cb910dfa5586a5288ef11df050a45da40b41e0"
+    },
+    {
+      "path": "data/delivery_audit.json",
+      "git_blob": "7f975d3991dcff44e3bb302861d28a18544674de"
+    },
+    {
+      "path": "check_history.py",
+      "git_blob": "d3604fdb898ebe74ddc74e194fcedb225157b6a4"
+    },
+    {
+      "path": "data/history_audit.json",
+      "git_blob": "9780282bcbf1b449f39e320d4beb168a869988b9"
+    },
+    {
+      "path": "paper/reviews/probe_final_commit.py",
+      "git_blob": "494b50ba4193c0e720d982678285664129a968da"
+    },
+    {
+      "path": "paper/reviews/probe_observation.py",
+      "git_blob": "108cda7c958834be2c98694f90a1e8fae44fcc3f"
+    },
+    {
+      "path": "spec/contract.md",
+      "git_blob": "3749ed2faecc1af0f2d62190e17219467280a35b"
+    },
+    {
+      "path": "spec/courtesy.qnt",
+      "git_blob": "584f6108f1f3bb794898d22136285aec5aca70b9"
+    },
+    {
+      "path": "paper/reviews/round2/probe_references.py",
+      "git_blob": "a74ebc92b630a70d41ecfb830c3111eba807abca"
+    }
+  ],
+  "astra": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "max",
+    "method": "Fresh agent without inherited conversation. Retrieval instructions specified the public repository, exact revision, ordered list of inputs and GitHub-only access. The report is the visible final answer, with a final line feed.",
+    "report": "astra.md",
+    "report_sha256": "60e9580200764b8126a4e1ffe74602faf771984edec30a3c4b54fe8ef0441e21"
+  },
+  "carbon": {
+    "request_sha256": "652be3c2c91248ad8766a045febc3cf4dbcd5ee54a85539bbaa6ee76a2671ef3",
+    "requested": "gemini-4-carbon",
+    "model": "gemini-4-carbon",
+    "location": "eu",
+    "generationConfig": {
+      "maxOutputTokens": 65536,
+      "thinkingConfig": {
+        "thinkingLevel": "HIGH"
+      }
+    },
+    "finish": "STOP",
+    "usage": {
+      "promptTokenCount": 38020,
+      "candidatesTokenCount": 2285,
+      "totalTokenCount": 97875,
+      "trafficType": "ON_DEMAND",
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 38020
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 2285
+        }
+      ],
+      "thoughtsTokenCount": 57570
+    },
+    "elapsed_seconds": 862,
+    "report_sha256": "a040f425be9bdf334afbe9f190f13b264ca877cd1e5e6ca37aec8945fd338378",
+    "report": "carbon.md",
+    "method": "One Google Cloud EU request using v1 streamGenerateContent. The common question is followed by each UTF-8 file in the specified order with a filename header. See verify_packet.py for the exact framing. Only the visible answer is included. Text fragments were concatenated, trimmed and terminated with one LF."
+  }
+}

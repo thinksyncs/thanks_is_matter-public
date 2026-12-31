@@ -4,7 +4,7 @@
 
 **The new test starts at the speaker's choice.** Imagine two people who type exactly the same “Thank you.” One wants the model to receive it. The other selects local display, but a faulty client changes that selection before preparing the preview. From the preview onward their records can be identical. Even a perfect record of what the client sent cannot tell us which person chose to send it.
 
-The two [independent reports](round2/README.md) concern the archived 21-page version. Carbon recommended major revision and Astra recommended minor revision. This note records the changes made in response. Neither reviewer has assessed the 24-page edition.
+The two [independent reports](round2/README.md) concern the archived 21-page version. Carbon recommended major revision and Astra recommended minor revision. This note records the changes made in response. Both reviewers subsequently assessed the [24-page edition in a third round](round3/README.md).
 
 ## The choice and its cost
 

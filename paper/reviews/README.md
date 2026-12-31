@@ -1,5 +1,7 @@
 # Independent AI reviews
 
+**[Round 3 · 24-page preprint](round3/README.md)** · [Carbon](round3/carbon.md) · [Astra](round3/astra.md) · [Checks and qualifications](round3/checks.md)
+
 [Response and new tests in the 24-page edition](revision.md) · [Current PDF](../alphaxiv.pdf)
 
 **[Round 2 · 21-page revision](round2/README.md)** · [Carbon](round2/carbon.md) · [Astra](round2/astra.md) · [Follow-up tests](round2/checks.md) · [Technical precedents](round2/prior-art.md)

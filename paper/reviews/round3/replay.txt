@@ -1,0 +1,42 @@
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.185s
+
+OK
+baseline {'display': 81, 'requests': 81, 'history': 81, 'all_three': 81}
+corrupt_last_commit {'display': 81, 'requests': 81, 'history': 0, 'all_three': 0}
+none internal passes 81 end-to-end passes 81
+before_record internal passes 81 end-to-end passes 0
+after_record internal passes 0 end-to-end passes 0
+render internal passes 81 end-to-end passes 0
+triangular graph 1 paths 5 diagonal 3
+triangular graph 2 paths 25 diagonal 9
+triangular graph 3 paths 125 diagonal 27
+triangular graph 4 paths 625 diagonal 81
+none (0, 0, 0, 0)
+keep_all_local (80, 0, 0, 544)
+send_all (0, 0, 544, 544)
+hide_local (0, 544, 0, 544)
+after_literal (0, 0, 196, 284)
+unanchored (1, 0, 0, 81)
+Table 6 and controls match data/history_audit.json
+TV at the same weights: 1/4
+TV after changing the faithful population: 0
+Cycle paths matching their declared displays: 0/81
+Two local fields preserved. Symmetric field placement was indistinguishable.
+TV identity and zero-distance criterion verified for 1000 weight vectors
+Chat {'pass': 405}
+CommitOnError {'changed history on error': 405}
+Chat old variable-reply test PASS paths 625 first mismatches {}
+LoseCallNumber old variable-reply test PASS paths 625 first mismatches {'history': 1, 'request': 2, 'return': 1, 'transcript': 1}
+extra line False (paths, published checks passed, exact dialogue passed) (625, 625, 625)
+extra line True (paths, published checks passed, exact dialogue passed) (625, 625, 0)
+Chat wrong paths by field {}
+FlipBeforePreview wrong paths by field {'history': 624, 'preview': 624, 'receipt': 624, 'request': 624}
+FlipReceiptOnly wrong paths by field {'receipt': 624}
+published receipt assertion rejected 624 of 625
+TimeoutError propagated no commit
+TypeError propagated no commit
+ValueError back to task prompt no commit
+edit + Enter local -> literal new prompt and preview shown
+Verified 15 review inputs, Carbon request text, edition PDF and both reports.
