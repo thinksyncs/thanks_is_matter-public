@@ -1,0 +1,61 @@
+name: Build the expanded ICML-format paper
+on:
+  push:
+    branches: [build/icml-89c2899]
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Recheck the experiments and the finite enumeration
+        run: |
+          set -eo pipefail
+          python3 -B paper/reviews/round4/verify_packet.py
+          python3 -B paper/reviews/round3/verify_packet.py
+          python3 -B -m unittest
+          python3 -B check_icml.py | diff -u data/icml_audit.json -
+          node check_local.mjs
+          node check_natural_demo.mjs
+          python3 -B check_natural.py | diff -u data/natural_audit.json -
+          python3 -B check_delivery.py | diff -u data/delivery_audit.json -
+          python3 -B check_natural_results.py
+          python3 -B check_history.py | diff -u data/history_audit.json -
+          python3 -B paper/reviews/round2/probe_references.py
+          python3 -B check_hosted.py
+          python3 -B check_qwen3.py
+          python3 -B check_please.py
+          python3 -B check_results.py
+      - name: Install TeX and Poppler
+        run: |
+          sudo apt-get update -qq > "$RUNNER_TEMP/update.log"
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y -qq texlive-latex-extra texlive-fonts-recommended texlive-pictures poppler-utils > "$RUNNER_TEMP/setup.log"
+          pdflatex --version | head -2
+      - name: Build and inspect preprint and blind proof
+        run: |
+          set -euo pipefail
+          bash paper/icml/build.sh "$RUNNER_TEMP/out"
+          cd "$RUNNER_TEMP/out"
+          sha256sum paper.tex refs.bib icml2027.sty icml2027.bst
+          for n in paper anonymous; do
+            pdffonts "$n.pdf"
+            pdftotext -layout "$n.pdf" "$n.txt"
+            pdfinfo "$n.pdf" | grep -E 'Pages|size|Author|Title'
+            python3 -c "import sys;print([(i+1,len(p),p.strip().splitlines()[1][:71] if len(p.strip().splitlines())>1 else '', 'Impact Statement' in p, 'References' in p) for i,p in enumerate(open(sys.argv[1]).read().split(chr(12))) if p.strip()])" "$n.txt"
+          done
+          if grep -Ei 'Okutomi|thinksyncs' anonymous.txt; then exit 2; fi
+          if grep -Ei 'AUTHORERR|Undefined control sequence|Missing character|Overfull|undefined references' paper.txt anonymous.txt paper.log anonymous.log; then echo "Check logs before release"; fi
+          python3 - <<'PY'
+          pages = open('paper.txt').read().rstrip('\f').split('\f')
+          for i,page in enumerate(pages):
+              rows = [x.strip() for x in page.strip().splitlines() if x.strip()]
+              print("QA-PAGE",i+1, len(rows),len(page),rows[1][:130], rows[-2][:130])
+          PY
+          pdftoppm -scale-to 690 -jpeg -jpegopt quality=76 paper.pdf sheet
+          for n in sheet-*.jpg; do base64 -w 2048 "$n" | awk -v name="$n" '{print name "part" NR "=" $0}'; done
+          echo "PDF blob $(git hash-object paper.pdf)"
+          base64 -w 2048 paper.pdf | awk '{print "PDFpart" NR "=" $0}'
