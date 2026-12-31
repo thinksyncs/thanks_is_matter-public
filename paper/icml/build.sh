@@ -18,6 +18,9 @@ build() {
   bibtex "$name" > "$name.biblog" || { cat "$name.biblog"; return 1; }
   pdflatex "${options[@]}" "$source" > "$name.pass2"
   pdflatex "${options[@]}" "$source" > "$name.pass3"
+  if grep -q 'Label(s) may have changed' "$name.log"; then
+    pdflatex "${options[@]}" "$source" > "$name.pass4"
+  fi
   grep -A2 -E 'Warning|Overfull|Underfull|Missing character|Output written' "$name.log" || true
   grep 'Warning' "$name.biblog" || true
   sha256sum "$name.pdf"

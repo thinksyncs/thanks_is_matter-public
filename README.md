@@ -3,9 +3,11 @@
 *When Can Courtesy Add Zero Model Input Tokens?*  
 **Akira Okutomi** · Research preprint and reproducibility materials · 31 December 2026
 
-**[ICML 2027 preprint · 6 pages](paper/icml/paper.pdf)** · [LaTeX and build instructions](paper/icml/README.md) · [Review of the 27-page edition and new controls](paper/reviews/round4/README.md)
+**[ICML 2027 format · 6 pages of main text · 11 pages total](paper/icml/paper.pdf)** · [LaTeX and build instructions](paper/icml/README.md) · [Review of the 27-page edition and new controls](paper/reviews/round4/README.md)
 
-The main text ends on page 4 and the appendices start on page 5. The short version keeps the speaker's reason for writing and asks what can be guaranteed with a single message. It separates request identity, equal token counts and caps. A pending translation and a one-word change expose two ways a system can leave work to its users. No participant study has established that writing became easier. Section and table numbers below refer to the detailed report.
+A person may choose the effort of saying thanks. Learning which closing saves tokens is work the interface creates. Section 2 derives design requirements from this distinction. Sections 4 and 5 give a feasibility criterion and a paired audit of what the speaker wrote and what reached the model. Section 6 counts successes and fallbacks together. Section 7 asks what the audit misses before the person presses Send.
+
+References are on page 7. Appendices A–E occupy pages 8–11 and include a proposed study of human effort. No participant data have been collected. The [earlier six-page preprint](paper/icml/archive/six-page.pdf) remains available. Section and table numbers below refer to the detailed report.
 
 [Detailed report (27-page PDF)](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [Reviews of the previous 24-page edition](paper/reviews/round3/README.md) · [Experiments](EXPERIMENTS.md) · [日本語](README.ja.md)
 

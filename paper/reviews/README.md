@@ -1,10 +1,10 @@
 # Independent AI reviews
 
-**[Round 4 · 27-page preprint](round4/README.md)** · [Astra](round4/astra.md) · [Method and status](round4/method.json) · [Subsequent short paper](../icml/paper.pdf)
+**[Round 4 · 27-page preprint](round4/README.md)** · [Astra](round4/astra.md) · [Method and status](round4/method.json) · [Six-page version](../icml/archive/six-page.pdf) · [Current preprint](../icml/paper.pdf)
 
 **[Detailed 27-page paper](../alphaxiv.pdf)** · [Response to the third round](round3/README.md#changes-in-the-27-page-edition) · [Whole-message experiments](../../NATURAL.md) · [Build record](build-7e66926.json)
 
-The reports below concern earlier editions. See round 4 for the scope of the new review and the additional controls. The short paper has not received a venue decision.
+The reports below concern earlier editions. See round 4 for the scope of the new review and the additional controls. Neither ICML-format revision is the subject of these reports. No venue decision is implied.
 
 **[Round 3 · 24-page preprint](round3/README.md)** · [Carbon](round3/carbon.md) · [Astra](round3/astra.md) · [Checks and qualifications](round3/checks.md)
 

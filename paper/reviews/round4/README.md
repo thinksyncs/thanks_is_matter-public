@@ -1,6 +1,6 @@
 # Round 4 · Can people really write as usual?
 
-[27-page manuscript](../../alphaxiv.pdf) · [Original §6.2](../../alphaxiv.tex#L884-L958) · [Question and source identifiers](method.json) · [Astra report](astra.md) · [ICML-format revision](../../icml/paper.pdf)
+[27-page manuscript](../../alphaxiv.pdf) · [Original §6.2](../../alphaxiv.tex#L884-L958) · [Question and source identifiers](method.json) · [Astra report](astra.md) · [Six-page revision](../../icml/archive/six-page.pdf) · [Later 11-page preprint](../../icml/paper.pdf)
 
 The subject of this review is the public [27-page edition at 92d1a57](https://github.com/thinksyncs/thanks_is_matter-public/tree/92d1a576d2474348d3ff500fb57c26fedc9307c6). The shorter paper incorporates editorial changes and additional tests. No reviewer was asked to approve that new paper. These are author-commissioned AI critiques. No conference decision is involved.
 

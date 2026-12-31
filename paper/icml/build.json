@@ -3,20 +3,20 @@
   "public_repository": "thinksyncs/thanks_is_matter-public",
   "long_report_commit": "92d1a576d2474348d3ff500fb57c26fedc9307c6",
   "build": {
-    "revision": "d96589cb15512ccd23af0d09891d62bc345a582e",
-    "workflow": "https://github.com/thinksyncs/thanks_is_matter-public/actions/runs/52935445728"
+    "revision": "141074f17521fd14a65c288b8bdd57dc93817557",
+    "workflow": "https://github.com/thinksyncs/thanks_is_matter-public/actions/runs/52950310427"
   },
   "verification": {
-    "revision": "05fd946de03f44a40079990042e1fe95677b15dd",
-    "workflow": "https://github.com/thinksyncs/thanks_is_matter-public/actions/runs/52935616156"
+    "revision": "44d4b3fcc91c3aae6a4fd637b519e1c0f0fddc6d",
+    "workflow": "https://github.com/thinksyncs/thanks_is_matter-public/actions/runs/52950501121"
   },
   "document": {
-    "main_ends": 4,
-    "references_start": 4,
-    "appendix_starts": 5,
-    "pages": 6,
-    "git_blob": "66d9251f14109523653efba37fae5b3d365c58db",
-    "sha256": "cd6751545e5ebef41e5c299ee51972a4ae60204a8b350476afe9ae3e663a1e62"
+    "main_ends": 6,
+    "references_start": 7,
+    "appendix_starts": 8,
+    "pages": 11,
+    "git_blob": "d26a618c8c194a93ea7b3367310fd538cae4eff7",
+    "sha256": "b7200e625b4b28753c62ee0a2c206a42bbacba780f089c15471a206a7c003f7c"
   },
   "environment": {
     "runner": "ubuntu-24.04",
@@ -26,16 +26,17 @@
     "kit_sha256": "c0e73471172b87e63511fb402efa7aa705fe485942c206648d670304a63d8f31"
   },
   "sha256": {
-    "paper.pdf": "cd6751545e5ebef41e5c299ee51972a4ae60204a8b350476afe9ae3e663a1e62",
-    "anonymous.pdf": "5ab07cd00b2cd6af98560bfe1a65f6533992d4614f3228788234384d169a564f",
-    "paper.tex": "14fa2d15612c346c2766ae9d9a4f031db1db5af6809954bf83f45cb9343f4782",
-    "refs.bib": "c836e87cf62cae6094d9bce03ac3dc9bcfbe6a76d787e6d1d937af40e79f23b7",
+    "paper.pdf": "b7200e625b4b28753c62ee0a2c206a42bbacba780f089c15471a206a7c003f7c",
+    "anonymous.pdf": "0fd0f939b93e42a4889982509660163d8b4cbff6c51375c20fd68fc96b61834a",
+    "paper.tex": "09e19a4d620c84f611e6dad973e398bc955b12412c63d5234922d07912280fee",
+    "refs.bib": "1da988d21c68c140443b85c3db5c6ec7ecbc356334e186160fd1cb5b3d980578",
     "icml2027.sty": "ae6767d55ac414ed7dcfa51d6c2cd14e4a29ca19f02e9d300e60549639905844",
     "icml2027.bst": "0ec3d5eb9b02efb7e0b44a32f3775882f42a743d0bdc618f34e6936309b98764"
   },
   "notes": [
     "The anonymous layout proof was built for inspection only.",
     "The original ICML style emits an empty hyperref anchor warning. Underfull page boxes are nonfatal. The release checks reject overfull boxes, missing characters and unresolved references.",
-    "The workflow reruns the finite enumeration and scripted controls, checks archived Qwen IDs and scores, and verifies review input and report digests. No new hosted inference, human experiment or Quint exploration is claimed."
-  ]
+    "The workflow reruns 35 tests, the finite enumeration and scripted controls. It checks the six numerical tables against archived data and recomputed diagnostics. No new inference, Quint run or participant study was performed."
+  ],
+  "previous_icml_commit": "89c2899c3eae5a0e148bfece9cfb6f67a47a1fdd"
 }
