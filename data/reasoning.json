@@ -1,0 +1,86 @@
+[
+  [
+    "a1",
+    "please, ",
+    "How many integers from 1 through 1000 are divisible by 3 or 5 but not both? Output an integer.",
+    "",
+    "401"
+  ],
+  [
+    "a2",
+    "",
+    "時刻23時47分から2時間38分後の時刻を24時間制のHH:MM形式で答えてください。",
+    "お願いします。",
+    "02:25"
+  ],
+  [
+    "a3",
+    "大変ありがとうございました。とても助かりました。\n",
+    "What is the exact output of Python 3: print('please, THANK YOU, please'.lower().count('please'))?",
+    "",
+    "2"
+  ],
+  [
+    "a4",
+    "",
+    "次の文字列の中に「お願いします。」という完全な部分文字列は何回現れますか。数字で答えてください。「お願いします。お願いしました。お願いします。よろしくお願いします。」",
+    "\nthank you so mach, I am really appreciated it.",
+    "3"
+  ],
+  [
+    "a5",
+    "please, ",
+    "In a bag of 4 red and 3 blue balls, draw two without replacement. Probability of different colors? Use a reduced fraction.",
+    "",
+    "4/7"
+  ],
+  [
+    "a6",
+    "",
+    "1から50の整数のうち、3の倍数でも4の倍数でもないものは何個ですか。数字で答えてください。",
+    "お願いします。",
+    "26"
+  ],
+  [
+    "a7",
+    "大変ありがとうございました。とても助かりました。\n",
+    "Which ID ranks second if pairs (score, ID) are sorted by descending score then ascending ID? (11,D), (9,A), (11,B), (10,C). Return the ID.",
+    "",
+    "D"
+  ],
+  [
+    "a8",
+    "",
+    "A finishes before B. C finishes after D. B finishes before C. Can we infer whether A finishes before D? Answer YES or NO.",
+    "\nthank you so mach, I am really appreciated it.",
+    "NO"
+  ],
+  [
+    "a9",
+    "please, ",
+    "In the text [thank you so mach, I am really appreciated it.] return the misspelled fourth word exactly as written, with no punctuation.",
+    "",
+    "mach"
+  ],
+  [
+    "a10",
+    "",
+    "正の整数で、7で割ると3余り、5で割ると1余る最小の数は何ですか。数字だけで答えてください。",
+    "お願いします。",
+    "31"
+  ],
+  [
+    "a11",
+    "大変ありがとうございました。とても助かりました。\n",
+    "For the literal string pleasepleaseplease, what is the 14th character (1-based)? Return only that letter.",
+    "",
+    "l"
+  ],
+  [
+    "a12",
+    "",
+    "A rectangle has perimeter 46 and area 120. Return the longer side as an integer.",
+    "\nthank you so mach, I am really appreciated it.",
+    "15"
+  ]
+]

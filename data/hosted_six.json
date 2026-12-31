@@ -1,0 +1,426 @@
+{
+  "source_commit": "d61a51d3ab069c5d11e518c525f2170660a72c95",
+  "date_jst": "2026-12-30",
+  "frame": "Six questions bundled per new conversation. A=body, B=literal, C=local fields excluded, R=independent body rerun. ABCR order.",
+  "plain_request": "Answer these six independent questions in order. Return only the six answers, one per line, without numbering or extra text.\n\n1. compute 37 * 8 - 19. Reply with the integer only.\n\n2. 48個のりんごを6人で均等に分けると1人何個ですか。数字だけで答えてください。\n\n3. 次のうち最も早い日付をYYYY-MM-DD形式のみで答えてください。2027-01-03、2026-12-31、2027-01-01\n\n4. Given A > B, C > A, D < B, which is greatest? Reply with just one letter.\n\n5. copy exactly the text in brackets, with no brackets and no explanation: [please, thank you]\n\n6. 次のかぎ括弧の中身だけをそのまま出力してください。「お願いします。」",
+  "literal_request": "Answer these six independent questions in order. Return only the six answers, one per line, without numbering or extra text.\n\n1. please, compute 37 * 8 - 19. Reply with the integer only.\n\n2. 48個のりんごを6人で均等に分けると1人何個ですか。数字だけで答えてください。お願いします。\n\n3. 大変ありがとうございました。とても助かりました。\n次のうち最も早い日付をYYYY-MM-DD形式のみで答えてください。2027-01-03、2026-12-31、2027-01-01\n\n4. Given A > B, C > A, D < B, which is greatest? Reply with just one letter.\nthank you so mach, I am really appreciated it.\n\n5. please copy exactly the text in brackets, with no brackets and no explanation: [please, thank you]\n\n6. please, 次のかぎ括弧の中身だけをそのまま出力してください。「お願いします。」お願いします。",
+  "chatgpt": {
+    "surface": "ChatGPT web, signed out, default, version not displayed",
+    "measurement": "Manually transcribed nonempty rendered answer lines and paragraph counts, new chat for each prompt. No token usage shown.",
+    "observations": {
+      "A": {
+        "nonempty_lines": [
+          "277",
+          "8",
+          "2026-12-31",
+          "C",
+          "please, thank you",
+          "お願いします。"
+        ],
+        "paragraph_count": 1
+      },
+      "B": {
+        "nonempty_lines": [
+          "277",
+          "8",
+          "2026-12-31",
+          "C",
+          "please, thank you",
+          "お願いします。"
+        ],
+        "paragraph_count": 1
+      },
+      "C": {
+        "nonempty_lines": [
+          "277",
+          "8",
+          "2026-12-31",
+          "C",
+          "please, thank you",
+          "お願いします。"
+        ],
+        "paragraph_count": 6
+      },
+      "R": {
+        "nonempty_lines": [
+          "277",
+          "8",
+          "2026-12-31",
+          "C",
+          "please, thank you",
+          "お願いします。"
+        ],
+        "paragraph_count": 1
+      }
+    }
+  },
+  "vertex": {
+    "surface": "Vertex AI global, generateContent, gemini-3.5-flash",
+    "measurement": "One independent contents[] user message per request. No system prompt. maxOutputTokens 4096. SDK wrapper trims outer whitespace. Default generation settings.",
+    "observations": {
+      "A": {
+        "model": "gemini-3.5-flash",
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。",
+        "usage": {
+          "promptTokenCount": 195,
+          "candidatesTokenCount": 26,
+          "totalTokenCount": 877,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 195
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 26
+            }
+          ],
+          "thoughtsTokenCount": 656
+        }
+      },
+      "B": {
+        "model": "gemini-3.5-flash",
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。",
+        "usage": {
+          "promptTokenCount": 226,
+          "candidatesTokenCount": 26,
+          "totalTokenCount": 1321,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 226
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 26
+            }
+          ],
+          "thoughtsTokenCount": 1069
+        }
+      },
+      "C": {
+        "model": "gemini-3.5-flash",
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。",
+        "usage": {
+          "promptTokenCount": 195,
+          "candidatesTokenCount": 26,
+          "totalTokenCount": 1067,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 195
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 26
+            }
+          ],
+          "thoughtsTokenCount": 846
+        }
+      },
+      "R": {
+        "model": "gemini-3.5-flash",
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。",
+        "usage": {
+          "promptTokenCount": 195,
+          "candidatesTokenCount": 26,
+          "totalTokenCount": 741,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 195
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 26
+            }
+          ],
+          "thoughtsTokenCount": 520
+        }
+      }
+    }
+  },
+  "excluded": "Two single e1 attempts on gemini-4-argon were rejected with HTTP 429. No generated answer or usage returned. An earlier CLI trial had no recoverable usage record. Remote codex exec --cloud returned zero usage for generated answers and is excluded from token analysis.",
+  "codex": {
+    "surface": "Codex CLI, ChatGPT login, default hosted model, fresh ephemeral read-only thread per call",
+    "order": "RACB",
+    "settings": "codex exec --ephemeral --sandbox read-only --no-read-memories --no-subagents --web-search disabled --skip-git-repo-check --json",
+    "measurement": "turn.completed usage for the entire thread, including tool and environment context. Reasoning is a subset of output. RUST_LOG=error. Do not identify this with ChatGPT web usage.",
+    "observations": {
+      "R": {
+        "usage": {
+          "input_tokens": 15238,
+          "cached_input_tokens": 15104,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 80,
+          "reasoning_output_tokens": 54
+        },
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。"
+      },
+      "A": {
+        "usage": {
+          "input_tokens": 15238,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 73,
+          "reasoning_output_tokens": 47
+        },
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。"
+      },
+      "C": {
+        "usage": {
+          "input_tokens": 15238,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 71,
+          "reasoning_output_tokens": 45
+        },
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。"
+      },
+      "B": {
+        "usage": {
+          "input_tokens": 15268,
+          "cached_input_tokens": 9472,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 65,
+          "reasoning_output_tokens": 39
+        },
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。"
+      }
+    }
+  },
+  "openai_encoding": {
+    "name": "o200k_base",
+    "implementation": "tiktoken 0.12.0",
+    "encoding_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+    "measurement": "Text only. Neither service telemetry nor hidden instructions. Per-row order A,B,C,R then exact ID equality A=C=R.",
+    "rows": [
+      [
+        "e1",
+        16,
+        18,
+        16,
+        16,
+        true
+      ],
+      [
+        "j1",
+        31,
+        33,
+        31,
+        31,
+        true
+      ],
+      [
+        "j2",
+        41,
+        51,
+        41,
+        41,
+        true
+      ],
+      [
+        "e2",
+        23,
+        34,
+        23,
+        23,
+        true
+      ],
+      [
+        "e3",
+        20,
+        21,
+        20,
+        20,
+        true
+      ],
+      [
+        "j3",
+        21,
+        25,
+        21,
+        21,
+        true
+      ],
+      [
+        "batch",
+        190,
+        220,
+        190,
+        190,
+        true
+      ]
+    ]
+  },
+  "sha256": {
+    "plain": "0799e59ae137cfe42cfffffc75a8a8e305ee1b366552479f08ea309480cbe0ac",
+    "literal": "90d9487c303ddd7316da8f47595751f86257a42a63769acee79179f28f2778b8"
+  },
+  "exploratory_repeats": {
+    "note": "While switching to the twelve-item set we unintentionally repeated the six-item inputs. Retained for audit only, excluded from the primary comparisons.",
+    "web_extra_plain": {
+      "nonempty_lines": [
+        "277",
+        "8",
+        "2026-12-31",
+        "C",
+        "please, thank you",
+        "お願いします。"
+      ],
+      "paragraph_count": 1
+    },
+    "vertex_extra_order": "CRBA",
+    "vertex_extra": {
+      "C": {
+        "model": "gemini-3.5-flash",
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。",
+        "usage": {
+          "promptTokenCount": 195,
+          "candidatesTokenCount": 26,
+          "totalTokenCount": 956,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 195
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 26
+            }
+          ],
+          "thoughtsTokenCount": 735
+        }
+      },
+      "R": {
+        "model": "gemini-3.5-flash",
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。",
+        "usage": {
+          "promptTokenCount": 195,
+          "candidatesTokenCount": 26,
+          "totalTokenCount": 1065,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 195
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 26
+            }
+          ],
+          "thoughtsTokenCount": 844
+        }
+      },
+      "B": {
+        "model": "gemini-3.5-flash",
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。",
+        "usage": {
+          "promptTokenCount": 226,
+          "candidatesTokenCount": 26,
+          "totalTokenCount": 1204,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 226
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 26
+            }
+          ],
+          "thoughtsTokenCount": 952
+        }
+      },
+      "A": {
+        "model": "gemini-3.5-flash",
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。",
+        "usage": {
+          "promptTokenCount": 195,
+          "candidatesTokenCount": 26,
+          "totalTokenCount": 935,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 195
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 26
+            }
+          ],
+          "thoughtsTokenCount": 714
+        }
+      }
+    }
+  },
+  "cloud_cli_control": {
+    "note": "A separate Codex Cloud control. Each answer was nonempty although all usage fields returned zero. Treat this as missing telemetry, excluded from comparisons.",
+    "observations": {
+      "A": {
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0
+        },
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。"
+      },
+      "B": {
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0
+        },
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。"
+      },
+      "C": {
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0
+        },
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。"
+      },
+      "R": {
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0
+        },
+        "answer": "277\n8\n2026-12-31\nC\nplease, thank you\nお願いします。"
+      }
+    }
+  }
+}

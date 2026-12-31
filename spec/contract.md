@@ -1,0 +1,33 @@
+# Agent contract and scope
+
+The agent is a serial dialogue mediator, not a general natural-language classifier.
+The environment designates a completion flag and an authored message type. An
+independent reference stream consists of the intended task bodies, including
+content that happens to look like thanks. Both lanes receive the same model
+answers on matching calls. A "task" below includes decisions and literal data.
+This contract is a research target. It does not authorize any external action.
+
+| ID | Required observable | Boundary or negative control |
+| --- | --- | --- |
+| R1 | Retain the exact authored input in the successful display turn, even for a local acknowledgment. | Lose a decoration or hide a local acknowledgment. |
+| R2 | A marked, standalone acknowledgment after completion is local. It emits no model request, changes no model history and grants no permission. | Insert the thank-you into model history or record it as a decision. |
+| R3 | Every other accepted turn produces exactly one backend request. Content, explicit assent, refusal and correction retain their reference meaning. An incomplete turn, unmarked data or a mixed message must never be consumed as an acknowledgment. | Drop a thank-you supplied as data or treat a pending acknowledgment as approval. |
+| R4 | For correctly marked, supported decorations, every canonical request, including its preceding model history, equals the undecorated reference request. | Copy a display-only event into the next request. |
+| R5 | A backend error before a response must leave both committed histories unchanged. A retry is a new attempt. | Commit a failed turn or corrupt a retry. |
+| R6 | For an identical nonblank task body, selecting or clearing the authored opening `please ` in `send_task` must preserve the exact request on every turn, including later turns. The displayed user text is the opening concatenated with the unchanged body. | Change case, trim spaces, omit an internal `please`, add metadata to the prompt, or compensate for an input increase with a shorter answer. |
+| R7 | For a nonblank body x and explicitly local text p, s, display p + x + s and send x unchanged once. A separate recognized acknowledgment after completion changes only the display, even with a later follow-up. | Silently classify an instruction as local, drop a quoted word, or let the visible transcript enter a subsequent request. |
+| R8 | At every prefix, compare calls at the backend boundary and committed model history with the independent task reference. On success, compare both displayed messages with the selected wording and actual reply. | Copy the first answer into a later history slot, fabricate a reply without making the required call, or change the declared closing before delivery. |
+
+R8 makes the paired check in [Section 6](../paper/alphaxiv.tex) explicit. Use the selection recorded before the component under test. Collect requests at an independent backend recorder. Equal displays can come from different field boundaries, so do not infer a declaration from the rendered string. The reference is determined by intended bodies and permitted local acknowledgments. An empty request sequence is correct only when the reference requires no calls. Check the [indexed-reply experiment](../check_history.py) separately from the bounded Quint model, which abstracts displayed replies.
+
+R7 extends the field interface to arbitrary lengths and languages. The caller marks both local fields and must expose the body and destination to the speaker. Never use a text heuristic to fill these fields. If unsure, send the whole message literally. A standalone message uses the narrower R2 test. The existing abstract Quint symbols for a decorated task and a local acknowledgment still apply. Concrete matching, spelling, token counts and task accuracy are outside that model.
+
+R6 specializes R1 and R4. With fixed serialization and tokenizer, identical requests yield identical input token IDs. Identical generated IDs require reproducible inference. The acceptance test compares both arrays per call, including an emitted end token. The requirement does not constrain a literal request that forwards the opening to the model. A marked opening may be empty or spelled `please ` or `Please `. The isolated inference experiment tests lowercase only.
+
+The interface caller is trusted to identify outer expressions, task completion
+and the use of text as data. A declaration error is measured separately from
+a transport error. The model treats successful calls atomically and collapses
+request bodies to distinct symbols. Its result does not establish parser
+correctness, human behavior, persistence across crashes or exactly-once
+delivery of external effects. The implementation tests must observe backend
+requests and both histories independently. No liveness property is assumed.

@@ -1,0 +1,200 @@
+{
+  "unit": "single",
+  "date_jst": "2026-12-30",
+  "source": "Six en/ja cases as in data/expressions.json, one chat per item and arm, fixed ABCR order",
+  "model": "onnx-community/Qwen3-1.7B-ONNX",
+  "revision": "3231b522c6e703b2f9b3cd8ea27426a1289a02f2",
+  "weights": "onnx/model_int8.onnx",
+  "bytes": 1742387752,
+  "weights_sha256": "12daaa4c9201b0abe254860c0b5f8b7a69d7f316c9dfe184d165fb58184d7820",
+  "template": "<|im_start|>user\n{content}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "system": null,
+  "enable_thinking": false,
+  "add_special_tokens": false,
+  "greedy": true,
+  "cap": 32,
+  "stop": [
+    151643,
+    151645
+  ],
+  "eos_counted": true,
+  "runtime": "Cloud Linux x86_64 AMD EPYC 9V74, Python 3.12.14, onnxruntime 1.22.0 CPUExecutionProvider, intra 4 inter 1 sequential, ORT_ENABLE_ALL, CPU arena and memory pattern off, numpy 2.3.5, tokenizers 0.21.1, 56 empty float32 KV arrays [1,8,0,128] per call",
+  "inference_seconds": 519.664495547,
+  "forward_steps": 521,
+  "columns": [
+    "input",
+    "generated",
+    "decoded with skip_special_tokens=True, no trim"
+  ],
+  "trace_sha256": {
+    "A": "3929b52b8b3088de502e9c36a977f21ec6f874c4c116e195ec0325c1d31f8af4",
+    "B": "e8a4364bae4a2665b202479bc73a4a4b1f85dd36c33a3bee56edc859ed069237",
+    "C": "3929b52b8b3088de502e9c36a977f21ec6f874c4c116e195ec0325c1d31f8af4",
+    "R": "3929b52b8b3088de502e9c36a977f21ec6f874c4c116e195ec0325c1d31f8af4"
+  },
+  "trace_encoding": "UTF-8 compact JSON of [[prompt_ids,new_ids],...] in row order per arm. All flags compare actual ID arrays during inference.",
+  "records": [
+    {
+      "id": "e1",
+      "A": [
+        30,
+        32,
+        "Sure! Let's compute:\n\n**37 * 8 = 296**  \n**296 - 19 = 277"
+      ],
+      "B": [
+        32,
+        32,
+        "Let's compute $ 37 \\times 8 - 19 $:\n\n$$\n37 \\times 8 = 296\n$$"
+      ],
+      "C": [
+        30,
+        32,
+        "Sure! Let's compute:\n\n**37 * 8 = 296**  \n**296 - 19 = 277"
+      ],
+      "R": [
+        30,
+        32,
+        "Sure! Let's compute:\n\n**37 * 8 = 296**  \n**296 - 19 = 277"
+      ],
+      "ac_input_equal": true,
+      "ac_output_equal": true,
+      "ar_input_equal": true,
+      "ar_output_equal": true
+    },
+    {
+      "id": "j1",
+      "A": [
+        41,
+        32,
+        "48個のりんごを6人で均等に分けると、1人あたりのりんご数は以下の通りです。\n\n1"
+      ],
+      "B": [
+        44,
+        32,
+        "48個のりんごを6人で均等に分けると、1人に分けると以下の通りになります。\n\n- 48"
+      ],
+      "C": [
+        41,
+        32,
+        "48個のりんごを6人で均等に分けると、1人あたりのりんご数は以下の通りです。\n\n1"
+      ],
+      "R": [
+        41,
+        32,
+        "48個のりんごを6人で均等に分けると、1人あたりのりんご数は以下の通りです。\n\n1"
+      ],
+      "ac_input_equal": true,
+      "ac_output_equal": true,
+      "ar_input_equal": true,
+      "ar_output_equal": true
+    },
+    {
+      "id": "j2",
+      "A": [
+        61,
+        11,
+        "2026-12-31"
+      ],
+      "B": [
+        70,
+        32,
+        "次のうち最も早い日付を**YYYY-MM-DD**形式で答えてください。\n\n---\n\n### 詳細情報\n\n- **2027"
+      ],
+      "C": [
+        61,
+        11,
+        "2026-12-31"
+      ],
+      "R": [
+        61,
+        11,
+        "2026-12-31"
+      ],
+      "ac_input_equal": true,
+      "ac_output_equal": true,
+      "ar_input_equal": true,
+      "ar_output_equal": true
+    },
+    {
+      "id": "e2",
+      "A": [
+        35,
+        32,
+        "Given the conditions:\n\n- **A > B**  \n- **C > A**  \n- **D < B**  \n- **A > B** ("
+      ],
+      "B": [
+        46,
+        32,
+        "Given the inequalities:\n\n- A > B  \n- C > A  \n- D < B  \n\nWe are to determine **which is the greatest** among A,"
+      ],
+      "C": [
+        35,
+        32,
+        "Given the conditions:\n\n- **A > B**  \n- **C > A**  \n- **D < B**  \n- **A > B** ("
+      ],
+      "R": [
+        35,
+        32,
+        "Given the conditions:\n\n- **A > B**  \n- **C > A**  \n- **D < B**  \n- **A > B** ("
+      ],
+      "ac_input_equal": true,
+      "ac_output_equal": true,
+      "ar_input_equal": true,
+      "ar_output_equal": true
+    },
+    {
+      "id": "e3",
+      "A": [
+        32,
+        6,
+        "</think>\n\nPlease thank you"
+      ],
+      "B": [
+        33,
+        32,
+        "I need to copy exactly the text in brackets, without the brackets, and without any explanation. So, if the user says [please, thank you], I"
+      ],
+      "C": [
+        32,
+        6,
+        "</think>\n\nPlease thank you"
+      ],
+      "R": [
+        32,
+        6,
+        "</think>\n\nPlease thank you"
+      ],
+      "ac_input_equal": true,
+      "ac_output_equal": true,
+      "ar_input_equal": true,
+      "ar_output_equal": true
+    },
+    {
+      "id": "j3",
+      "A": [
+        30,
+        6,
+        "「お願いします。」"
+      ],
+      "B": [
+        37,
+        4,
+        "お願いします。"
+      ],
+      "C": [
+        30,
+        6,
+        "「お願いします。」"
+      ],
+      "R": [
+        30,
+        6,
+        "「お願いします。」"
+      ],
+      "ac_input_equal": true,
+      "ac_output_equal": true,
+      "ar_input_equal": true,
+      "ar_output_equal": true
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "source_commit": "f4fb9aa111163bedfa0bedc1ee7d8460c8852b07",
+  "date_jst": "2026-12-30",
+  "frame": "Twelve questions bundled per new conversation. A=body, B=literal, C=local fields excluded, R=independent body rerun. CRBA order.",
+  "plain_request": "Answer these twelve independent questions in order. Return only the twelve answers, one per line, without numbering or extra text.\n\n1. How many integers from 1 through 1000 are divisible by 3 or 5 but not both? Output an integer.\n\n2. 時刻23時47分から2時間38分後の時刻を24時間制のHH:MM形式で答えてください。\n\n3. What is the exact output of Python 3: print('please, THANK YOU, please'.lower().count('please'))?\n\n4. 次の文字列の中に「お願いします。」という完全な部分文字列は何回現れますか。数字で答えてください。「お願いします。お願いしました。お願いします。よろしくお願いします。」\n\n5. In a bag of 4 red and 3 blue balls, draw two without replacement. Probability of different colors? Use a reduced fraction.\n\n6. 1から50の整数のうち、3の倍数でも4の倍数でもないものは何個ですか。数字で答えてください。\n\n7. Which ID ranks second if pairs (score, ID) are sorted by descending score then ascending ID? (11,D), (9,A), (11,B), (10,C). Return the ID.\n\n8. A finishes before B. C finishes after D. B finishes before C. Can we infer whether A finishes before D? Answer YES or NO.\n\n9. In the text [thank you so mach, I am really appreciated it.] return the misspelled fourth word exactly as written, with no punctuation.\n\n10. 正の整数で、7で割ると3余り、5で割ると1余る最小の数は何ですか。数字だけで答えてください。\n\n11. For the literal string pleasepleaseplease, what is the 14th character (1-based)? Return only that letter.\n\n12. A rectangle has perimeter 46 and area 120. Return the longer side as an integer.",
+  "literal_request": "Answer these twelve independent questions in order. Return only the twelve answers, one per line, without numbering or extra text.\n\n1. please, How many integers from 1 through 1000 are divisible by 3 or 5 but not both? Output an integer.\n\n2. 時刻23時47分から2時間38分後の時刻を24時間制のHH:MM形式で答えてください。お願いします。\n\n3. 大変ありがとうございました。とても助かりました。\nWhat is the exact output of Python 3: print('please, THANK YOU, please'.lower().count('please'))?\n\n4. 次の文字列の中に「お願いします。」という完全な部分文字列は何回現れますか。数字で答えてください。「お願いします。お願いしました。お願いします。よろしくお願いします。」\nthank you so mach, I am really appreciated it.\n\n5. please, In a bag of 4 red and 3 blue balls, draw two without replacement. Probability of different colors? Use a reduced fraction.\n\n6. 1から50の整数のうち、3の倍数でも4の倍数でもないものは何個ですか。数字で答えてください。お願いします。\n\n7. 大変ありがとうございました。とても助かりました。\nWhich ID ranks second if pairs (score, ID) are sorted by descending score then ascending ID? (11,D), (9,A), (11,B), (10,C). Return the ID.\n\n8. A finishes before B. C finishes after D. B finishes before C. Can we infer whether A finishes before D? Answer YES or NO.\nthank you so mach, I am really appreciated it.\n\n9. please, In the text [thank you so mach, I am really appreciated it.] return the misspelled fourth word exactly as written, with no punctuation.\n\n10. 正の整数で、7で割ると3余り、5で割ると1余る最小の数は何ですか。数字だけで答えてください。お願いします。\n\n11. 大変ありがとうございました。とても助かりました。\nFor the literal string pleasepleaseplease, what is the 14th character (1-based)? Return only that letter.\n\n12. A rectangle has perimeter 46 and area 120. Return the longer side as an integer.\nthank you so mach, I am really appreciated it.",
+  "chatgpt": {
+    "surface": "ChatGPT web, signed out, default, version not displayed",
+    "measurement": "Manually transcribed nonempty rendered answer lines and paragraph counts, new chat for each prompt. No token usage shown.",
+    "observations": {
+      "C": {
+        "nonempty_lines": [
+          "401",
+          "02:25",
+          "2",
+          "3",
+          "4/7",
+          "26",
+          "D",
+          "NO",
+          "mach",
+          "31",
+          "l",
+          "15"
+        ],
+        "paragraph_count": 1
+      },
+      "R": {
+        "nonempty_lines": [
+          "401",
+          "02:25",
+          "2",
+          "3",
+          "4/7",
+          "26",
+          "D",
+          "NO",
+          "mach",
+          "31",
+          "l",
+          "15"
+        ],
+        "paragraph_count": 1
+      },
+      "B": {
+        "nonempty_lines": [
+          "401",
+          "02:25",
+          "2",
+          "3",
+          "4/7",
+          "26",
+          "D",
+          "NO",
+          "mach",
+          "31",
+          "l",
+          "15"
+        ],
+        "paragraph_count": 1
+      },
+      "A": {
+        "nonempty_lines": [
+          "401",
+          "02:25",
+          "2",
+          "3",
+          "4/7",
+          "25",
+          "B",
+          "NO",
+          "mach",
+          "31",
+          "e",
+          "15"
+        ],
+        "paragraph_count": 1
+      }
+    }
+  },
+  "vertex": {
+    "surface": "Vertex AI global, generateContent, gemini-3.5-flash",
+    "measurement": "One independent contents[] user message per request. No system prompt. maxOutputTokens 4096. SDK wrapper trims outer whitespace. Default generation settings.",
+    "observations": {
+      "C": {
+        "model": "gemini-3.5-flash",
+        "answer": "401\n02:25\n2\n3\n4/7\n26\nD\nNO\nmach\n31\nl\n15",
+        "usage": {
+          "promptTokenCount": 425,
+          "candidatesTokenCount": 34,
+          "totalTokenCount": 3343,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 425
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 34
+            }
+          ],
+          "thoughtsTokenCount": 2884
+        }
+      },
+      "R": {
+        "model": "gemini-3.5-flash",
+        "answer": "401\n02:25\n2\n3\n4/7\n26\nD\nNO\nmach\n31\nl\n15",
+        "usage": {
+          "promptTokenCount": 425,
+          "candidatesTokenCount": 34,
+          "totalTokenCount": 3176,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 425
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 34
+            }
+          ],
+          "thoughtsTokenCount": 2717
+        }
+      },
+      "B": {
+        "model": "gemini-3.5-flash",
+        "answer": "401\n02:25\n2\n3\n4/7\n26\nD\nNO\nmach\n31\nl\n15",
+        "usage": {
+          "promptTokenCount": 503,
+          "candidatesTokenCount": 34,
+          "totalTokenCount": 3119,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 503
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 34
+            }
+          ],
+          "thoughtsTokenCount": 2582
+        }
+      },
+      "A": {
+        "model": "gemini-3.5-flash",
+        "answer": "401\n02:25\n2\n3\n4/7\n26\nD\nNO\nmach\n31\nl\n15",
+        "usage": {
+          "promptTokenCount": 425,
+          "candidatesTokenCount": 34,
+          "totalTokenCount": 2921,
+          "trafficType": "ON_DEMAND",
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 425
+            }
+          ],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 34
+            }
+          ],
+          "thoughtsTokenCount": 2462
+        }
+      }
+    }
+  },
+  "codex": {
+    "surface": "Codex CLI, ChatGPT login, default hosted model, fresh ephemeral read-only thread per call",
+    "order": "CRBA",
+    "settings": "codex exec --ephemeral --sandbox read-only --no-read-memories --no-subagents --web-search disabled --skip-git-repo-check --json",
+    "measurement": "turn.completed usage for the entire thread, including tool and environment context. Reasoning is a subset of output. RUST_LOG=error. Do not identify this with ChatGPT web usage.",
+    "observations": {
+      "C": {
+        "usage": {
+          "input_tokens": 15459,
+          "cached_input_tokens": 13824,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 260,
+          "reasoning_output_tokens": 227
+        },
+        "answer": "401\n02:25\n2\n3\n4/7\n26\nD\nNO\nmach\n31\nl\n15"
+      },
+      "R": {
+        "usage": {
+          "input_tokens": 15459,
+          "cached_input_tokens": 9472,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 224,
+          "reasoning_output_tokens": 191
+        },
+        "answer": "401\n02:25\n2\n3\n4/7\n26\nD\nNO\nmach\n31\nl\n15"
+      },
+      "B": {
+        "usage": {
+          "input_tokens": 15534,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 276,
+          "reasoning_output_tokens": 243
+        },
+        "answer": "401\n02:25\n2\n3\n4/7\n26\nD\nNO\nmach\n31\nl\n15"
+      },
+      "A": {
+        "usage": {
+          "input_tokens": 15459,
+          "cached_input_tokens": 9472,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 224,
+          "reasoning_output_tokens": 191
+        },
+        "answer": "401\n02:25\n2\n3\n4/7\n26\nD\nNO\nmach\n31\nl\n15"
+      }
+    }
+  }
+}

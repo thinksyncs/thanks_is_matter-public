@@ -1,0 +1,80 @@
+{
+  "tool": "@informalsystems/quint",
+  "version": "0.35.1",
+  "node": "24.22.3",
+  "antlr4ts": "0.5.0-alpha.4",
+  "method": "JavaScript API. Evaluator.test and Evaluator.simulate. Breadth-first schedule by check.cjs with the official evaluator computing transitions, state and invariant.",
+  "type_and_effect_errors": 0,
+  "controls": "passed",
+  "simulation": {
+    "seed": 1,
+    "samples": 1000,
+    "steps": 20,
+    "violations": 0,
+    "execution_errors": 0
+  },
+  "enumeration": {
+    "bound": 3,
+    "branching": 64,
+    "states_including_root": 15052,
+    "transitions": 47680,
+    "violations": 0
+  },
+  "witness_columns": [
+    "input",
+    "ok",
+    "finish",
+    "answer"
+  ],
+  "mutants": [
+    {
+      "name": "badPending",
+      "shortest": [
+        [
+          5,
+          false,
+          false,
+          10
+        ]
+      ],
+      "simulation_depth": 8
+    },
+    {
+      "name": "badCommit",
+      "shortest": [
+        [
+          0,
+          false,
+          false,
+          10
+        ]
+      ],
+      "simulation_depth": 1
+    },
+    {
+      "name": "badHistory",
+      "shortest": [
+        [
+          0,
+          true,
+          false,
+          10
+        ],
+        [
+          0,
+          false,
+          false,
+          10
+        ]
+      ],
+      "simulation_depth": 5
+    }
+  ],
+  "unverified": [
+    "unbounded model checking",
+    "progress",
+    "crashes",
+    "full implementation refinement",
+    "recognition from raw text"
+  ]
+}

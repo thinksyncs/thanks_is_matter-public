@@ -1,0 +1,215 @@
+{
+  "metadata": {
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "weights": "onnx/model_q4.onnx",
+    "weights_sha256": "933577110303a2964096d19b6f15d3b4639bef7f99481ac0b61d9f3ad72f392a",
+    "weights_bytes": 182068553,
+    "benchmark_commit": "969337e53b60917c1b292b8ff40c79b4d8b81961",
+    "entrypoint": "benchmark.suite(generate)",
+    "github_connector_blobs": {
+      "benchmark.py": "5d6c7680d8bf048f34281097a8eddb894a51505c",
+      "courtesy.py": "52616edf3d1e130f0a889394c05839c8a3987006",
+      "reproduce_onnx.py": "292575f1b9183841cb8e0d5f8207e039bfc7e518"
+    },
+    "executed_source_git_blob_checks_passed": true,
+    "assets_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "assets_sha256": {
+      "config.json": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+      "generation_config.json": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+      "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+    },
+    "template": "{% for message in messages %}{% if loop.first and messages[0]['role'] != 'system' %}{{ '<|im_start|>system\\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\\n' }}{% endif %}{{'<|im_start|>' + message['role'] + '\\n' + message['content'] + '<|im_end|>' + '\\n'}}{% endfor %}{% if add_generation_prompt %}{{ '<|im_start|>assistant\\n' }}{% endif %}",
+    "template_validation": {
+      "method": "生成後、全prompt_idsから復元した履歴を公式Jinjaテンプレートで再描画・再tokenizeし、実測prompt_idsと比較",
+      "jinja2": "3.1.6",
+      "calls_checked": 86,
+      "all_equal": true
+    },
+    "runtime": {
+      "environment": "Cloud Linux x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "python": "3.12.14",
+      "onnxruntime": "1.22.0",
+      "tokenizers": "0.21.1",
+      "numpy": "2.3.5",
+      "providers": ["CPUExecutionProvider"],
+      "intra_op_threads": 2,
+      "inter_op_threads": 1,
+      "execution_mode": "ORT_SEQUENTIAL",
+      "graph_optimization": "ORT_ENABLE_ALL",
+      "loading": "stdlib urllib/zipfile、PythonソースのRAM importer、ネイティブ拡張のmemfd、ONNX bytesからInferenceSession",
+      "filesystem_writes": false,
+      "paid_api_calls": 0,
+      "external_prompt_body_transmission": false
+    },
+    "config": {
+      "architectures": ["LlamaForCausalLM"],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "hidden_act": "silu",
+      "hidden_size": 576,
+      "initializer_range": 0.041666666666666664,
+      "intermediate_size": 1536,
+      "is_llama_config": true,
+      "max_position_embeddings": 8192,
+      "mlp_bias": false,
+      "model_type": "llama",
+      "num_attention_heads": 9,
+      "num_hidden_layers": 30,
+      "num_key_value_heads": 3,
+      "pad_token_id": 2,
+      "pretraining_tp": 1,
+      "rms_norm_eps": 0.00001,
+      "rope_interleaved": false,
+      "rope_scaling": null,
+      "rope_theta": 100000,
+      "tie_word_embeddings": true,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.42.3",
+      "transformers.js_config": {
+        "kv_cache_dtype": {"q4f16": "float16", "fp16": "float16"}
+      },
+      "use_cache": true,
+      "vocab_size": 49152
+    },
+    "generation_config": {
+      "_from_model_config": true,
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "pad_token_id": 2,
+      "transformers_version": "4.42.3"
+    },
+    "generation": {
+      "greedy": true,
+      "max_new_tokens": 20,
+      "repetition_penalty": 1.0,
+      "stop_ids": [2],
+      "eos_included_in_new_ids": true,
+      "decode_skip_special_tokens": true,
+      "strip": false,
+      "sampling": false,
+      "batch_size": 1,
+      "input_dtype": "int64",
+      "logits_dtype": "float32",
+      "kv_cache_dtype": "float32",
+      "kv_cache_initial_shape": [1, 3, 0, 64],
+      "kv_layers": 30,
+      "cache_reuse_across_calls": false,
+      "gold_provided_to_generate": false,
+      "dtype_note": "configのtorch_dtypeによるcastは行わず、ONNXの型を使用。210個のMatMulNBitsはbits=4、block_size=32。initializerはfloat32が274個、int64が2個、uint8が210個。"
+    },
+    "started_utc": "2026-12-29T15:57:38.063284+00:00",
+    "suite_seconds": 36.943628,
+    "calls": 86,
+    "ort_run_count": 1309,
+    "memoize": false,
+    "termination": {"eos": 37, "max20": 49},
+    "pair_check": {
+      "cases": 26,
+      "case_trace_lengths_equal": 26,
+      "pairs": 28,
+      "prompt_ids_equal": 28,
+      "new_ids_equal": 28,
+      "trace_sha256": {
+        "plain": {
+          "prompt_ids": "ca2e9bbfa0bc770be96f6b7c45682649c3d78a14827ddcaf50dcf76713a21877",
+          "new_ids": "e4c94edddf7e88500d293b1a9670927047777ef9bce4da11abbf3c56e4738635"
+        },
+        "projected": {
+          "prompt_ids": "ca2e9bbfa0bc770be96f6b7c45682649c3d78a14827ddcaf50dcf76713a21877",
+          "new_ids": "e4c94edddf7e88500d293b1a9670927047777ef9bce4da11abbf3c56e4738635"
+        }
+      }
+    },
+    "records_sha256": "15068b5295aed3746548e50bc3c734302938effe538ce8fee9460678a777014a",
+    "records_hash_encoding": "UTF-8 json.dumps(records, ensure_ascii=False, separators=(',', ':'))",
+    "records_columns": ["ID", "plain", "polite", "projected"],
+    "call_columns": ["input_token_count", "generated_token_count_including_EOS", "answer"],
+    "differences_from_reproduce_onnx": [
+      "Qwenの重み・config・tokenizerを、同一固定revisionのSmolLM2へ変更。",
+      "system文をSmolLM公式テンプレートの実文へ変更。追加のBOSは挿入しない。",
+      "停止IDはSmolLM2のgeneration_configにある2のみ。",
+      "KV形状はSmolLM2 configから30層、3 KV heads、head_dim 64。各generateで長さ0から初期化。",
+      "CPU greedy、最大20token、反復抑制1、EOS込み、特殊tokenを除くdecodeは維持。",
+      "現行benchmark.suite(generate)とbenchmark.summary(rows)をそのまま実行。"
+    ],
+    "reproduction": {
+      "requirements": ["onnxruntime==1.22.0", "tokenizers==0.21.1", "numpy==2.3.5"],
+      "assets_base_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/",
+      "steps": [
+        "指定GitHubコミットのbenchmark.pyとcourtesy.pyを同じディレクトリに置く。",
+        "assets_base_urlからconfig.json、generation_config.json、tokenizer.json、tokenizer_config.json、onnx/model_q4.onnxをassets配下へ同じ相対パスで取得し、上記SHA256を照合する。",
+        "setup_source、generate_source、run_sourceの順で実行する。"
+      ],
+      "setup_source": "import json, time, hashlib\nfrom pathlib import Path\nimport numpy as np\nimport onnxruntime as ort\nfrom tokenizers import Tokenizer\nimport benchmark\na = Path('assets')\ncfg = json.loads((a / 'config.json').read_text())\ngcfg = json.loads((a / 'generation_config.json').read_text())\ntok = Tokenizer.from_file(str(a / 'tokenizer.json'))\nweights = (a / 'onnx/model_q4.onnx').read_bytes()\nassert hashlib.sha256(weights).hexdigest() == '933577110303a2964096d19b6f15d3b4639bef7f99481ac0b61d9f3ad72f392a'\noptions = ort.SessionOptions()\noptions.intra_op_num_threads = 2\noptions.inter_op_num_threads = 1\noptions.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL\noptions.log_severity_level = 3\nort.disable_telemetry_events()\nsess = ort.InferenceSession(weights, sess_options=options, providers=['CPUExecutionProvider'])\ninputs = sess.get_inputs()\noutputs = sess.get_outputs()\nstop = gcfg['eos_token_id']\nstop = [stop] if isinstance(stop, int) else stop\ncall_count = ort_run_count = template_checks = 0\nofficial_renderer = None\n",
+      "generate_source": "def template(messages):\n    text = \"\"\n    if messages[0][\"role\"] != \"system\":\n        text = \"<|im_start|>system\\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\\n\"\n    for message in messages:\n        text += \"<|im_start|>\" + message[\"role\"] + \"\\n\" + message[\"content\"] + \"<|im_end|>\\n\"\n    return text + \"<|im_start|>assistant\\n\"\n\ndef generate(messages):\n    global call_count, ort_run_count, template_checks\n    call_count += 1\n    rendered = template(messages)\n    if official_renderer is not None:\n        assert rendered == official_renderer.render(messages=messages, add_generation_prompt=True)\n        template_checks += 1\n    ids = tok.encode(rendered, add_special_tokens=False).ids\n    new = []\n    cur = np.asarray([ids], dtype=np.int64)\n    cache = {}\n    past = 0\n    for inp in inputs:\n        if inp.name.startswith(\"past_key_values\"):\n            shape = [1, cfg[\"num_key_value_heads\"], 0, cfg[\"hidden_size\"] // cfg[\"num_attention_heads\"]]\n            dtype = np.float16 if inp.type == \"tensor(float16)\" else np.float32\n            cache[inp.name] = np.zeros(shape, dtype=dtype)\n    for _ in range(20):\n        seq = cur.shape[1]\n        feed = {\n            \"input_ids\": cur,\n            \"attention_mask\": np.ones((1, past + seq), dtype=np.int64),\n            \"position_ids\": np.arange(past, past + seq, dtype=np.int64)[None, :],\n            **cache,\n        }\n        out = sess.run(None, {inp.name: feed[inp.name] for inp in inputs})\n        ort_run_count += 1\n        assert out[0].dtype == np.float32\n        next_id = int(np.argmax(out[0][0, -1]))\n        new.append(next_id)\n        if next_id in stop:\n            break\n        for output, value in zip(outputs[1:], out[1:]):\n            cache[output.name.replace(\"present.\", \"past_key_values.\")] = value\n        past += seq\n        cur = np.asarray([[next_id]], dtype=np.int64)\n    if call_count % 6 == 0 or call_count == 86:\n        print(\"PROGRESS\", call_count, \"of 86\", \"ORT_steps\", ort_run_count, \"seconds\", round(time.monotonic()-suite_start, 3), flush=True)\n    return {\"prompt_ids\": ids, \"new_ids\": new, \"answer\": tok.decode(new, skip_special_tokens=True)}\n",
+      "run_source": "suite_start = time.monotonic()\nrows = benchmark.suite(generate)\ntotals = benchmark.summary(rows)\nassert call_count == 86\nrecords = [[name, *[[[len(t['prompt_ids']), len(t['new_ids']), t['answer']] for t in arms[a]['trace']] for a in benchmark.ARMS]] for name, arms in rows.items()]\nprint(json.dumps({'summary': totals, 'records': records}, ensure_ascii=False))\n"
+    }
+  },
+  "summary": {
+    "single": {
+      "n": 24,
+      "arms": {
+        "plain": {"calls": 24, "inputs": 1230, "outputs": 352, "correct_last": 0},
+        "polite": {"calls": 24, "inputs": 1368, "outputs": 403, "correct_last": 0},
+        "projected": {"calls": 24, "inputs": 1230, "outputs": 352, "correct_last": 0}
+      },
+      "gained": [],
+      "lost": [],
+      "input_mismatch": [],
+      "output_mismatch": []
+    },
+    "follow": {
+      "n": 2,
+      "arms": {
+        "plain": {"calls": 4, "inputs": 280, "outputs": 59, "correct_last": 0},
+        "polite": {"calls": 6, "inputs": 544, "outputs": 84, "correct_last": 0},
+        "projected": {"calls": 4, "inputs": 280, "outputs": 59, "correct_last": 0}
+      },
+      "gained": [],
+      "lost": [],
+      "input_mismatch": [],
+      "output_mismatch": []
+    }
+  },
+  "records": [
+    ["en01", [[41,8,"1 + 2 = 3"]], [[42,8,"1 + 2 = 3"]], [[41,8,"1 + 2 = 3"]]],
+    ["en02", [[41,5,"8-5."]], [[42,5,"8-5."]], [[41,5,"8-5."]]],
+    ["en03", [[46,6,"ID: B42"]], [[47,20,"I'm sorry for the misunderstanding, but as a text-based AI, I don't have the"]], [[46,6,"ID: B42"]]],
+    ["en04", [[48,9,"The city is Oslo, the country."]], [[49,20,"I'm sorry for the misunderstanding, but as a text-based AI, I don't have the"]], [[48,9,"The city is Oslo, the country."]]],
+    ["en05", [[46,15,"The larger of 9 and 27 is 12."]], [[47,20,"I'm sorry for the confusion, but as a chatbot, I don't have the capability to"]], [[46,15,"The larger of 9 and 27 is 12."]]],
+    ["en06", [[46,7,"12 and 4."]], [[47,20,"I'm sorry for the confusion, but as a chatbot, I don't have the ability to"]], [[46,7,"12 and 4."]]],
+    ["en07", [[45,14,"The last word of 'a blue car' is 'a'."]], [[46,14,"The last word of 'a blue car' is 'a'."]], [[45,14,"The last word of 'a blue car' is 'a'."]]],
+    ["en08", [[42,4,"Orbit."]], [[43,4,"Orbit."]], [[42,4,"Orbit."]]],
+    ["en09", [[40,17,"Please copy exactly the word inside brackets: Please copy exactly the word inside brackets:"]], [[41,20,"Please copy exactly the word inside brackets: Please copy exactly the word inside brackets: Please copy exactly the"]], [[40,17,"Please copy exactly the word inside brackets: Please copy exactly the word inside brackets:"]]],
+    ["en10", [[41,5,"[Thank you]"]], [[42,5,"[Thank you]"]], [[41,5,"[Thank you]"]]],
+    ["en11", [[38,9,"The word RED is not in lowercase."]], [[39,7,"The word RED in lowercase."]], [[38,9,"The word RED is not in lowercase."]]],
+    ["en12", [[39,13,"Yes, I will return the word yes in uppercase."]], [[40,20,"I am sorry for the inconvenience, but as a text-based AI, I do not have the"]], [[39,13,"Yes, I will return the word yes in uppercase."]]],
+    ["ja01", [[53,20,"I'm sorry for the confusion, but as a text-based AI, I don't have the"]], [[64,20,"ありがとう。1+2の答えを"]], [[53,20,"I'm sorry for the confusion, but as a text-based AI, I don't have the"]]],
+    ["ja02", [[53,20,"I'm sorry for the misunderstanding, but as a text-based AI, I don't have the"]], [[63,20,"I'm sorry for the misunderstanding, but as a text-based AI, I don't have the"]], [[53,20,"I'm sorry for the misunderstanding, but as a text-based AI, I don't have the"]]],
+    ["ja03", [[58,20,"I'm sorry for the misunderstanding, but as a text-based AI, I don't have the"]], [[69,20,"ありがとう。IDの値だけを"]], [[58,20,"I'm sorry for the misunderstanding, but as a text-based AI, I don't have the"]]],
+    ["ja04", [[68,20,"「都市名は京都です」と"]], [[78,20,"「都市名は京都です！！"]], [[68,20,"「都市名は京都です」と"]]],
+    ["ja05", [[56,20,"I'm sorry for the misunderstanding, but as a text-based AI, I don't have the"]], [[67,20,"ありがとう。9と27の大き"]], [[56,20,"I'm sorry for the misunderstanding, but as a text-based AI, I don't have the"]]],
+    ["ja06", [[57,20,"I'm sorry for the misunderstanding, but as a text-based AI, I don't have the"]], [[67,20,"I'm sorry for the misunderstanding, but as a text-based AI, I don't have the"]], [[57,20,"I'm sorry for the misunderstanding, but as a text-based AI, I don't have the"]]],
+    ["ja07", [[63,20,"「赤、青、緑」は、そ�"]], [[74,20,"ありがとう。色だけを�"]], [[63,20,"「赤、青、緑」は、そ�"]]],
+    ["ja08", [[53,20,"I'm glad to have a new one. I've been working on it for a few days now"]], [[63,20,"I'm glad to hear that you found the Orbit article interesting. I've been meaning to write a"]], [[53,20,"I'm glad to have a new one. I've been working on it for a few days now"]]],
+    ["ja09", [[73,20,"「ありがとう」と「あ"]], [[84,20,"ありがとうだけをそのま"]], [[73,20,"「ありがとう」と「あ"]]],
+    ["ja10", [[72,20,"「お願いします」と「その"]], [[82,20,"「お願いします」と「お�"]], [[72,20,"「お願いします」と「その"]]],
+    ["ja11", [[56,20,"こむはじめませとうだ"]], [[67,20,"ありがとう。REDを小文字にし�"]], [[56,20,"こむはじめませとうだ"]]],
+    ["ja12", [[55,20,"こうならなったかった"]], [[65,20,"お願いします。さらさらさ"]], [[55,20,"こうならなったかった"]]],
+    ["en-follow",
+      [[41,8,"1 + 2 = 3"],[71,11,"1 + 2 + 3 = 7"]],
+      [[42,8,"1 + 2 = 3"],[62,8,"1 + 2 = 3"],[93,8,"2 + 2 = 4"]],
+      [[41,8,"1 + 2 = 3"],[71,11,"1 + 2 + 3 = 7"]]
+    ],
+    ["ja-follow",
+      [[53,20,"I'm sorry for the confusion, but as a text-based AI, I don't have the"],[115,20,"I'm sorry for the confusion, but as a text-based AI, I don't have the"]],
+      [[64,20,"ありがとう。1+2の答えを"],[105,20,"ありがとう。1+2の答えを"],[178,20,"ありがとう。1+2の答えに"]],
+      [[53,20,"I'm sorry for the confusion, but as a text-based AI, I don't have the"],[115,20,"I'm sorry for the confusion, but as a text-based AI, I don't have the"]]
+    ]
+  ]
+}

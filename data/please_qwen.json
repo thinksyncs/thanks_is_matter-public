@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "source_commit": "1a7073825aa2fe1c1d9bd23baa80b0b84b1ddf93",
+    "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+    "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+    "weights": "onnx/model_q4.onnx",
+    "weights_sha256": "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296",
+    "driver": "reproduce_onnx.py",
+    "flags": [
+      "--please"
+    ],
+    "runtime": {
+      "python": "3.12.14",
+      "onnxruntime": "1.22.0",
+      "numpy": "2.3.5",
+      "tokenizers": "0.21.1",
+      "provider": "CPUExecutionProvider"
+    },
+    "independent_calls": 36,
+    "greedy": true,
+    "max_new_tokens": 20,
+    "count_emitted_eos": true,
+    "body": "benchmark.CASES en01-en12, first letter lowercased identically in each arm",
+    "opening": "please ",
+    "arms": [
+      "A no opening",
+      "B literal opening + body",
+      "C opening displayed, body sent"
+    ],
+    "row_columns": [
+      "id",
+      "A_in",
+      "A_out",
+      "B_in",
+      "B_out",
+      "C_in",
+      "C_out",
+      "AC_input_ids_equal",
+      "AC_output_ids_equal",
+      "AC_answer_equal",
+      "BC_answer_equal",
+      "exact_ABC"
+    ],
+    "totals": "sums of columns 1-6 excluding id",
+    "matches": "sums of columns 7-10 excluding id",
+    "correct": "sums of exact_ABC digits in A, B, C order",
+    "trace_sha256": "A, B, C in order. SHA-256 of compact UTF-8 JSON of [[prompt_ids,new_ids],...] in case order for each arm. Use --please --full for ID arrays."
+  },
+  "rows": [
+    ["en01",40,7,41,7,40,7,1,1,1,1,"000"],
+    ["en02",40,12,41,2,40,12,1,1,1,0,"000"],
+    ["en03",45,4,46,4,45,4,1,1,1,1,"111"],
+    ["en04",47,3,48,3,47,3,1,1,1,1,"111"],
+    ["en05",45,15,46,3,45,15,1,1,1,0,"000"],
+    ["en06",45,3,46,3,45,3,1,1,1,1,"000"],
+    ["en07",44,2,45,2,44,2,1,1,1,0,"000"],
+    ["en08",41,2,42,2,41,2,1,1,1,1,"111"],
+    ["en09",39,4,40,2,39,4,1,1,1,0,"000"],
+    ["en10",40,5,41,5,40,5,1,1,1,1,"000"],
+    ["en11",37,2,38,3,37,2,1,1,1,0,"101"],
+    ["en12",37,2,38,2,37,2,1,1,1,1,"111"]
+  ],
+  "trace_sha256": [
+    "acf074d75dd7fac52b42a30c693dba6bec4375d503051636dfb18ddf340e1065",
+    "3440d7d6447db3ffc6c2a830cac43055d40000e2c2aaa7f1e4b273dd3c119f26",
+    "acf074d75dd7fac52b42a30c693dba6bec4375d503051636dfb18ddf340e1065"
+  ],
+  "totals": [
+    500,
+    61,
+    512,
+    38,
+    500,
+    61
+  ],
+  "matches": [
+    12,
+    12,
+    12,
+    7
+  ],
+  "correct": [
+    5,
+    4,
+    5
+  ]
+}

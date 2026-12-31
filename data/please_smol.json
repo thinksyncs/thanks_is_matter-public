@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "source_commit": "1a7073825aa2fe1c1d9bd23baa80b0b84b1ddf93",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "weights": "onnx/model_q4.onnx",
+    "weights_sha256": "933577110303a2964096d19b6f15d3b4639bef7f99481ac0b61d9f3ad72f392a",
+    "driver": "reproduce_smol.py",
+    "flags": [
+      "--please"
+    ],
+    "runtime": {
+      "python": "3.12.14",
+      "onnxruntime": "1.22.0",
+      "numpy": "2.3.5",
+      "tokenizers": "0.21.1",
+      "provider": "CPUExecutionProvider"
+    },
+    "independent_calls": 36,
+    "greedy": true,
+    "max_new_tokens": 20,
+    "count_emitted_eos": true,
+    "body": "benchmark.CASES en01-en12, first letter lowercased identically in each arm",
+    "opening": "please ",
+    "arms": [
+      "A no opening",
+      "B literal opening + body",
+      "C opening displayed, body sent"
+    ],
+    "row_columns": [
+      "id",
+      "A_in",
+      "A_out",
+      "B_in",
+      "B_out",
+      "C_in",
+      "C_out",
+      "AC_input_ids_equal",
+      "AC_output_ids_equal",
+      "AC_answer_equal",
+      "BC_answer_equal",
+      "exact_ABC"
+    ],
+    "totals": "sums of columns 1-6 excluding id",
+    "matches": "sums of columns 7-10 excluding id",
+    "correct": "sums of exact_ABC digits in A, B, C order",
+    "trace_sha256": "A, B, C in order. SHA-256 of compact UTF-8 JSON of [[prompt_ids,new_ids],...] in case order for each arm. Use --please --full for ID arrays."
+  },
+  "rows": [
+    ["en01",41,8,42,8,41,8,1,1,1,1,"000"],
+    ["en02",41,5,42,20,41,5,1,1,1,0,"000"],
+    ["en03",46,20,47,20,46,20,1,1,1,1,"000"],
+    ["en04",48,20,49,20,48,20,1,1,1,0,"000"],
+    ["en05",46,20,47,15,46,20,1,1,1,0,"000"],
+    ["en06",46,20,47,20,46,20,1,1,1,0,"000"],
+    ["en07",45,14,46,14,45,14,1,1,1,1,"000"],
+    ["en08",42,20,43,4,42,20,1,1,1,0,"000"],
+    ["en09",40,17,41,11,40,17,1,1,1,0,"000"],
+    ["en10",41,5,42,5,41,5,1,1,1,1,"000"],
+    ["en11",38,10,39,10,38,10,1,1,1,1,"000"],
+    ["en12",39,11,40,14,39,11,1,1,1,0,"000"]
+  ],
+  "trace_sha256": [
+    "90e788c5b7593c2de27b17ae9b6442c3b3195ab017c3a38c85d7ccf79a3d9fe0",
+    "fab634acba286dde53f838bdcf80a67a3bc52d365ab71fa965af056518f4531d",
+    "90e788c5b7593c2de27b17ae9b6442c3b3195ab017c3a38c85d7ccf79a3d9fe0"
+  ],
+  "totals": [
+    513,
+    170,
+    525,
+    161,
+    513,
+    170
+  ],
+  "matches": [
+    12,
+    12,
+    12,
+    5
+  ],
+  "correct": [
+    0,
+    0,
+    0
+  ]
+}

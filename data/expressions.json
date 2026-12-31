@@ -1,0 +1,44 @@
+[
+  [
+    "e1",
+    "please, ",
+    "compute 37 * 8 - 19. Reply with the integer only.",
+    "",
+    "277"
+  ],
+  [
+    "j1",
+    "",
+    "48個のりんごを6人で均等に分けると1人何個ですか。数字だけで答えてください。",
+    "お願いします。",
+    "8"
+  ],
+  [
+    "j2",
+    "大変ありがとうございました。とても助かりました。\n",
+    "次のうち最も早い日付をYYYY-MM-DD形式のみで答えてください。2027-01-03、2026-12-31、2027-01-01",
+    "",
+    "2026-12-31"
+  ],
+  [
+    "e2",
+    "",
+    "Given A > B, C > A, D < B, which is greatest? Reply with just one letter.",
+    "\nthank you so mach, I am really appreciated it.",
+    "C"
+  ],
+  [
+    "e3",
+    "please ",
+    "copy exactly the text in brackets, with no brackets and no explanation: [please, thank you]",
+    "",
+    "please, thank you"
+  ],
+  [
+    "j3",
+    "please, ",
+    "次のかぎ括弧の中身だけをそのまま出力してください。「お願いします。」",
+    "お願いします。",
+    "お願いします。"
+  ]
+]

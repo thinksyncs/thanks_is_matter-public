@@ -1,0 +1,85 @@
+{
+  "paths_per_policy": 81,
+  "tasks_including_follow_up": 5,
+  "indexed": {
+    "declared": {
+      "display": 81,
+      "requests": 81,
+      "history": 81,
+      "all_three": 81,
+      "current_body": 81,
+      "same_unpaired_multiset": true
+    },
+    "suppress": {
+      "display": 1,
+      "requests": 81,
+      "history": 81,
+      "all_three": 1,
+      "current_body": 81,
+      "same_unpaired_multiset": false
+    },
+    "automatic": {
+      "display": 1,
+      "requests": 81,
+      "history": 81,
+      "all_three": 1,
+      "current_body": 81,
+      "same_unpaired_multiset": false
+    },
+    "cycle": {
+      "display": 0,
+      "requests": 81,
+      "history": 81,
+      "all_three": 0,
+      "current_body": 81,
+      "same_unpaired_multiset": true
+    },
+    "reuse_display": {
+      "display": 81,
+      "requests": 1,
+      "history": 1,
+      "all_three": 1,
+      "current_body": 81,
+      "same_unpaired_multiset": false
+    },
+    "no_call": {
+      "display": 81,
+      "requests": 0,
+      "history": 0,
+      "all_three": 0,
+      "current_body": 0,
+      "same_unpaired_multiset": false
+    },
+    "stale": {
+      "display": 81,
+      "requests": 3,
+      "history": 3,
+      "all_three": 3,
+      "current_body": 81,
+      "same_unpaired_multiset": false
+    }
+  },
+  "constant": {
+    "declared": {
+      "display": 81,
+      "requests": 81,
+      "history": 81,
+      "all_three": 81,
+      "current_body": 81,
+      "same_unpaired_multiset": true
+    },
+    "stale": {
+      "display": 81,
+      "requests": 81,
+      "history": 81,
+      "all_three": 81,
+      "current_body": 81,
+      "same_unpaired_multiset": true
+    }
+  },
+  "cycle_total_variation": {
+    "uniform": "0",
+    "one_orbit": "0",
+    "skew": "1/4"
+  }
+}

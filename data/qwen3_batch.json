@@ -1,0 +1,100 @@
+{
+  "unit": "batch",
+  "date_jst": "2026-12-30",
+  "source_commit": "d61a51d3ab069c5d11e518c525f2170660a72c95",
+  "model": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+  "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+  "weights": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "weights_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "template_source": "Qwen/Qwen3-4B-Instruct-2507 @ cdbee75f17c01a7cc42f958dc650907174af0554 (official template rather than embedded GGUF template)",
+  "template": "<|im_start|>user\n{body}<|im_end|>\n<|im_start|>assistant\n",
+  "system": null,
+  "greedy": true,
+  "cap": 128,
+  "eos_counted": true,
+  "eos_observed": 151645,
+  "runtime": "Cloud Linux x86_64, Python 3.12.14, llama-cpp-python 0.3.38 (llama.cpp f5e6915c28f10330885fcb9243a93ae98d3115ab), n_threads=4, n_ctx=1024, n_batch=512, n_gpu_layers=0, flash_attn=False, fresh context per arm, llama_memory_clear(data=true), argmax with no penalties",
+  "warning": "Control type adjustment for token 128247 </s>. All four runs ended with token 151645.",
+  "order": "ABCR",
+  "sha256": {
+    "plain": "0799e59ae137cfe42cfffffc75a8a8e305ee1b366552479f08ea309480cbe0ac",
+    "literal": "90d9487c303ddd7316da8f47595751f86257a42a63769acee79179f28f2778b8"
+  },
+  "body_lengths": [
+    200,
+    229,
+    200,
+    200
+  ],
+  "seconds": [
+    13.549,
+    16.4936,
+    16.1345,
+    13.1626
+  ],
+  "columns": [
+    "input including template",
+    "generated including EOS",
+    "answer"
+  ],
+  "all_output_ids_equal": true,
+  "output_ids": [
+    17,
+    24,
+    16,
+    198,
+    23,
+    198,
+    17,
+    15,
+    17,
+    21,
+    12,
+    16,
+    17,
+    12,
+    18,
+    16,
+    198,
+    34,
+    198,
+    30021,
+    11,
+    9702,
+    498,
+    198,
+    132002,
+    77334,
+    1773,
+    151645
+  ],
+  "records": [
+    {
+      "id": "batch",
+      "A": [
+        208,
+        28,
+        "291\n8\n2026-12-31\nC\nplease, thank you\nお願いします。"
+      ],
+      "B": [
+        237,
+        28,
+        "291\n8\n2026-12-31\nC\nplease, thank you\nお願いします。"
+      ],
+      "C": [
+        208,
+        28,
+        "291\n8\n2026-12-31\nC\nplease, thank you\nお願いします。"
+      ],
+      "R": [
+        208,
+        28,
+        "291\n8\n2026-12-31\nC\nplease, thank you\nお願いします。"
+      ],
+      "ac_input_equal": true,
+      "ac_output_equal": true,
+      "ar_input_equal": true,
+      "ar_output_equal": true
+    }
+  ]
+}

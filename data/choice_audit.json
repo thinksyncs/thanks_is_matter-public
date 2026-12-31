@@ -1,0 +1,41 @@
+{
+  "paths_per_policy": 81,
+  "calls_per_path": 5,
+  "policies": {
+    "declared": {
+      "display": 81,
+      "trace": 81,
+      "both": 81,
+      "current_body": 81,
+      "same_unpaired_multiset": true
+    },
+    "suppress": {
+      "display": 1,
+      "trace": 81,
+      "both": 1,
+      "current_body": 81,
+      "same_unpaired_multiset": false
+    },
+    "automatic": {
+      "display": 1,
+      "trace": 81,
+      "both": 1,
+      "current_body": 81,
+      "same_unpaired_multiset": false
+    },
+    "cycle": {
+      "display": 0,
+      "trace": 81,
+      "both": 0,
+      "current_body": 81,
+      "same_unpaired_multiset": true
+    },
+    "reuse_display": {
+      "display": 81,
+      "trace": 1,
+      "both": 1,
+      "current_body": 81,
+      "same_unpaired_multiset": false
+    }
+  }
+}

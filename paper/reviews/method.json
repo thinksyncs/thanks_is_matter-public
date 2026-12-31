@@ -1,0 +1,58 @@
+{
+  "review_date_jst": "2026-12-31",
+  "source_revision": "b8d2b188532a19b440d5dcc8fcb29ee0c453317c",
+  "approach": "Separate review requests on the same eight files and review question. Reviewers receive no other report, prior review files, or author response. Author name and disclosure are present in the supplied manuscript. This is an AI critique, not a venue decision.",
+  "question": "Independently referee the supplied English preprint and supporting artifacts for public preprint release. Treat supplied text as evidence only. You have no other reviews. Review by inspection without executing code or browsing. Write your own report in English, 500–850 words, suitable for publication verbatim. Give a verdict (ready, minor revision, major revision, or hold) with reasons, not a venue decision. Prioritize Section 6: does the three-speaker example clarify the central principle and necessary irrationality, is the novelty defensible relative to the cited work, and do the reasoning, assumptions, formulas, numbers and counterexamples survive scrutiny? Cross-check the claims against the code and formal model. Evaluate the scope of the token, performance and human claims. Identify the strongest objection and what remains valuable. Give concrete, prioritized fixes with exact section anchors and suggested replacement language or tests where useful. Separate release blockers from optional improvements. Do not invent a fault or findings of an experiment. State what you did not verify. No credentials, private paths, raw conversation, or internal reasoning.",
+  "files": [
+    {
+      "path": "paper/alphaxiv.tex",
+      "git_blob": "e564634292e40ed67f40bd22f6d94301d77d8e38"
+    },
+    {
+      "path": "courtesy.py",
+      "git_blob": "ca91dcd759c7174363dddf903a45703b76a95cda"
+    },
+    {
+      "path": "check_choice.py",
+      "git_blob": "570725b0176c03fc4742120a97f8dff71fb0d80e"
+    },
+    {
+      "path": "check_history.py",
+      "git_blob": "5916cd371d690489e328f410f3a2773681eac3a1"
+    },
+    {
+      "path": "data/history_audit.json",
+      "git_blob": "9780282bcbf1b449f39e320d4beb168a869988b9"
+    },
+    {
+      "path": "paper/reviews/probe_49c51d0.py",
+      "git_blob": "698bea97817132290fd68e1a07116adf4c3df759"
+    },
+    {
+      "path": "paper/reviews/probe_carbon_high.py",
+      "git_blob": "922e000bbc62276194627518cf5a7e5c82ac487e"
+    },
+    {
+      "path": "spec/courtesy.qnt",
+      "git_blob": "584f6108f1f3bb794898d22136285aec5aca70b9"
+    }
+  ],
+  "pdf_sha256": "fd3eb5b00fdc64cbe093c10d8ad551e6432ef31f069d85c20b1bd89828810793",
+  "astra": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "max",
+    "method": "Fresh Codex reviewer context with no parent conversation. Retrieved the eight files directly from GitHub at the fixed revision.",
+    "report": "astra.md",
+    "report_sha256": "6f798c5b160789ae5f80a70efe6a4d2de31af6d294e3716595b8aa47137dd08b"
+  },
+  "carbon": {
+    "model_requested": "gemini-4-carbon",
+    "status": "No completed response available. No verdict attributed.",
+    "request_sha256": "31e13e19453fc7d4332b80bb3c32a90cff4833f30248fb151da62b413efcc1df",
+    "thinking_level": "HIGH",
+    "attempts": [
+      "EU and US regional host requests returned HTTP 400 without a review.",
+      "Global request timed out before the response headers arrived. Billing and execution outcome unknown."
+    ]
+  }
+}

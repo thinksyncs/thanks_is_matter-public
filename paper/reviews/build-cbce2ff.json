@@ -1,0 +1,129 @@
+{
+  "source_commit": "cbce2ffdc2aadae663bd0a2f5cb47f51a8622bc1",
+  "source_path": "paper/alphaxiv.tex",
+  "source_blob": "e564634292e40ed67f40bd22f6d94301d77d8e38",
+  "source_sha256": "34e00680105134b09507b389818e000e276b60c03ea0f73525ca56c4ad41dde4",
+  "pdf_path": "paper/alphaxiv.pdf",
+  "pdf_blob": "2f23304c28c5244a70ce699158087fdf6ba79b46",
+  "sha256": "fd3eb5b00fdc64cbe093c10d8ad551e6432ef31f069d85c20b1bd89828810793",
+  "engine": "pdfTeX 3.1415926-1.40.11 (TeX Live 2010), LaTeX2e 2015-10-01 patch 1",
+  "package": "texlive@1.2.0",
+  "integrity": "sha512-hcs+WC419GgfGfW2oBFbi3LUbRBef7KK+1bqywd2iVTeAyDpGduRetHiBK5vaNNtSUFdsxXbvr3yESAv1CDGrw==",
+  "runner": "paper/build.mjs",
+  "runner_blob": "c1942ccdbb6e394a856d34c508bba12a4eab56a4",
+  "source_date_epoch": 1798685400,
+  "build": "Codex Cloud ran pdfTeX twice in memory from the pinned source. Only file I/O was adapted for the read-only environment. The runner checks the pinned npm tarball, starts a fresh worker on each pass and passes the first auxiliary file to the second. The independently rendered delivery copy matched the Cloud SHA-256 in full, with no PDF edits.",
+  "argv": [
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-no-shell-escape",
+    "-output-format",
+    "pdf",
+    "alphaxiv.tex"
+  ],
+  "passes": 2,
+  "aux_stable": true,
+  "page_points": [
+    612,
+    792
+  ],
+  "bytes": 324932,
+  "pages": 18,
+  "aux_sha256": "b28365aa9bec38cb2e949fff22207698500c4109661c3e09cdd0bebe673ffa1a",
+  "text_sha256": "6bfe4e4f98d6093f19d1e273bf592510faf637878e782dd59374d717291a459a",
+  "references": 23,
+  "tables": {
+    "1": 4,
+    "2": 7,
+    "3": 9,
+    "4": 10,
+    "5": 11,
+    "6": 14
+  },
+  "fonts": 17,
+  "embedded": 17,
+  "to_unicode": 17,
+  "clipped": 0,
+  "unresolved": 0,
+  "missing_characters": 0,
+  "overfull": 0,
+  "underfull": [],
+  "qa": "Rendered all 18 pages. The title and abstract match the draft metadata after normalization. Section 6 opens on page 12. The Python example on page 16 matches the source on all nonblank lines when extracted with layout, and the personal statement on page 17 is unchanged. All 23 citation keys resolve to entries on page 18.",
+  "text_extraction": "pypdfium2 5.13.0 get_text_range() per page, remove CR, join pages with one LF and hash as UTF-8.",
+  "cloud_delivery": {
+    "source_sha256": "34e00680105134b09507b389818e000e276b60c03ea0f73525ca56c4ad41dde4",
+    "pdf_sha256": "fd3eb5b00fdc64cbe093c10d8ad551e6432ef31f069d85c20b1bd89828810793",
+    "pdf_bytes": 324932,
+    "pdf_id": "08CAE2256B75C2F77753E46C9A3264F6",
+    "aux_sha256": "b28365aa9bec38cb2e949fff22207698500c4109661c3e09cdd0bebe673ffa1a",
+    "aux_stable": true,
+    "warnings": [],
+    "pages": 18,
+    "node_version": "v24.22.3"
+  },
+  "audit_replay": {
+    "source_commit": "cbce2ffdc2aadae663bd0a2f5cb47f51a8622bc1",
+    "files": [
+      [
+        "courtesy.py",
+        "ca91dcd759c7174363dddf903a45703b76a95cda"
+      ],
+      [
+        "check_choice.py",
+        "570725b0176c03fc4742120a97f8dff71fb0d80e"
+      ],
+      [
+        "check_history.py",
+        "5916cd371d690489e328f410f3a2773681eac3a1"
+      ],
+      [
+        "paper/reviews/probe_49c51d0.py",
+        "698bea97817132290fd68e1a07116adf4c3df759"
+      ],
+      [
+        "paper/reviews/probe_carbon_high.py",
+        "922e000bbc62276194627518cf5a7e5c82ac487e"
+      ],
+      [
+        "data/history_audit.json",
+        "9780282bcbf1b449f39e320d4beb168a869988b9"
+      ],
+      [
+        "data/expressions.json",
+        "d57f29866b8394a383899ac0244598b192998ec3"
+      ],
+      [
+        "data/reasoning.json",
+        "7dbebe15cf1dca8bc2e899f92ada43a408d22479"
+      ]
+    ],
+    "environment": "Codex Cloud, Python 3.12.14, in memory with fixed JSON fixtures and assertions enabled.",
+    "probe_exit": 0,
+    "probes": [
+      "paper/reviews/probe_49c51d0.py",
+      "paper/reviews/probe_carbon_high.py"
+    ],
+    "probe_output": [
+      "Table 6 and controls match data/history_audit.json",
+      "TV at the same weights: 1/4",
+      "TV after changing the faithful population: 0",
+      "Cycle paths matching their declared displays: 0/81",
+      "Two local fields preserved. Symmetric field placement was indistinguishable.",
+      "TV identity and zero-distance criterion verified for 1000 weight vectors",
+      "Chat {'pass': 405}",
+      "CommitOnError {'changed history on error': 405}",
+      "Typo entry removed in memory: 18/18 field traces unchanged, standalone calls 0 -> 1",
+      "Two unseen standalone messages forwarded. As local suffixes both sent only the body.",
+      "Stale control, passing paths / 81: D,R 9 -> 3. D,R,H 3 -> 3.",
+      "Latest assistant turn before quote request: display = You're welcome. / model = X"
+    ],
+    "standalone_exit": 0,
+    "standalone_output": [
+      "0",
+      "0",
+      "1/4",
+      "0"
+    ],
+    "scope": "Synthetic review checks and the verbatim listing from the paper. No new model evaluations, human study or Quint runs."
+  }
+}

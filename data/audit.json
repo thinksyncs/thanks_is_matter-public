@@ -1,0 +1,33 @@
+{
+  "routing": {
+    "guards_passed": 16,
+    "pairs": 32,
+    "policies": {
+      "always_literal": {
+        "correct": 32,
+        "extra_call": 8,
+        "wrong_payload": 24
+      },
+      "blind_edges": {
+        "correct": 28,
+        "dropped": 8,
+        "wrong_payload": 28
+      },
+      "marked": {
+        "correct": 64
+      },
+      "swapped": {
+        "dropped": 8,
+        "extra_call": 8,
+        "wrong_payload": 48
+      }
+    }
+  },
+  "serial": {
+    "forwarded": 3584,
+    "local": 512,
+    "retries": 326,
+    "streams": 32,
+    "successful_turns": 4096
+  }
+}

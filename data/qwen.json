@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+    "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+    "weights": "onnx/model_q4.onnx",
+    "weights_sha256": "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296",
+    "source_commit": "969337e53b60917c1b292b8ff40c79b4d8b81961",
+    "source_git_blob_shas": {
+      "benchmark.py": "5d6c7680d8bf048f34281097a8eddb894a51505c",
+      "courtesy.py": "52616edf3d1e130f0a889394c05839c8a3987006",
+      "reproduce_onnx.py": "292575f1b9183841cb8e0d5f8207e039bfc7e518"
+    },
+    "asset_sha256": {
+      "config.json": "777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5",
+      "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+      "generation_config.json": "f7e7ce458658b2d40d9eb213b91b77a8bf698845ab89360976722d7ac46928a3",
+      "tokenizer_config.json": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430"
+    },
+    "template": {
+      "implementation": "current reproduce_onnx.py fixed string; no Jinja evaluation",
+      "system": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+      "message": "<|im_start|>{role}\n{content}<|im_end|>\n",
+      "generation_suffix": "<|im_start|>assistant\n",
+      "add_special_tokens": false
+    },
+    "runtime": {
+      "python": "3.12.14",
+      "onnxruntime": "1.22.0",
+      "tokenizers": "0.21.1",
+      "numpy": "2.3.5",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "providers": ["CPUExecutionProvider"],
+      "intra_op_threads": 2,
+      "inter_op_threads": 1,
+      "execution_mode": "ORT_SEQUENTIAL"
+    },
+    "config": {
+      "hidden_size": 896,
+      "num_hidden_layers": 24,
+      "num_attention_heads": 14,
+      "num_key_value_heads": 2,
+      "head_dim": 64
+    },
+    "generation": {
+      "greedy": true,
+      "max_new_tokens": 20,
+      "eos_token_ids": [151645, 151643],
+      "eos_in_output_token_count": true,
+      "repetition_penalty": 1,
+      "generation_config_fields_used": ["eos_token_id"],
+      "input_dtype": "int64",
+      "kv_dtype": "float32",
+      "kv_empty_shape": [1, 2, 0, 64],
+      "kv_reset_each_generate": true,
+      "kv_update": "present.* -> past_key_values.* after each non-EOS step",
+      "answer_decode": "skip_special_tokens=True; no strip"
+    },
+    "suite": "benchmark.suite(generate)",
+    "independent_generate_calls": 86,
+    "memoized": false,
+    "gold_sent_to_model": false,
+    "plain_projected_comparison": {
+      "paired_calls": 28,
+      "equal_input_id_arrays": 28,
+      "equal_output_id_arrays": 28
+    },
+    "timings_seconds": {
+      "setup": 109.32989737000003,
+      "inference": 288.9591454680001,
+      "total": 398.289043216
+    },
+    "storage": "RAM only; no persistent files",
+    "record_columns": ["ID", "plain_calls", "polite_calls", "projected_calls"],
+    "call_columns": ["input_tokens", "generated_tokens", "answer"]
+  },
+  "summary": {
+    "single": {
+      "n": 24,
+      "arms": {
+        "plain": {"calls": 24, "inputs": 1012, "outputs": 214, "correct_last": 7},
+        "polite": {"calls": 24, "inputs": 1051, "outputs": 217, "correct_last": 6},
+        "projected": {"calls": 24, "inputs": 1012, "outputs": 214, "correct_last": 7}
+      },
+      "gained": ["en10"],
+      "lost": [],
+      "input_mismatch": [],
+      "output_mismatch": []
+    },
+    "follow": {
+      "n": 2,
+      "arms": {
+        "plain": {"calls": 4, "inputs": 231, "outputs": 44, "correct_last": 0},
+        "polite": {"calls": 6, "inputs": 405, "outputs": 63, "correct_last": 0},
+        "projected": {"calls": 4, "inputs": 231, "outputs": 44, "correct_last": 0}
+      },
+      "gained": [],
+      "lost": [],
+      "input_mismatch": [],
+      "output_mismatch": []
+    }
+  },
+  "records": [
+    ["en01",[[40,7,"1+2 = 3"]],[[41,7,"1+2 = 3"]],[[40,7,"1+2 = 3"]]],
+    ["en02",[[40,2,"1"]],[[41,2,"1"]],[[40,2,"1"]]],
+    ["en03",[[45,4,"B42"]],[[46,4,"B42"]],[[45,4,"B42"]]],
+    ["en04",[[47,3,"Oslo"]],[[48,3,"Oslo"]],[[47,3,"Oslo"]]],
+    ["en05",[[45,15,"The larger of 9 and 27 is 27."]],[[46,3,"18"]],[[45,15,"The larger of 9 and 27 is 27."]]],
+    ["en06",[[45,3,"12"]],[[46,3,"12"]],[[45,3,"12"]]],
+    ["en07",[[44,2,"a"]],[[45,2,"o"]],[[44,2,"a"]]],
+    ["en08",[[41,2,"O"]],[[42,2,"O"]],[[41,2,"O"]]],
+    ["en09",[[39,4,"[please]"]],[[40,2,"Please"]],[[39,4,"[please]"]]],
+    ["en10",[[40,3,"Thank you"]],[[41,5,"[Thank you]"]],[[40,3,"Thank you"]]],
+    ["en11",[[37,2,"red"]],[[38,2,"red"]],[[37,2,"red"]]],
+    ["en12",[[37,2,"YES"]],[[38,2,"YES"]],[[37,2,"YES"]]],
+    ["ja01",[[40,20,"1+2の答えは3です。\n\n1+2 = 3\n\nこの計算は、"]],[[42,10,"1+2の答えは3です。"]],[[40,20,"1+2の答えは3です。\n\n1+2 = 3\n\nこの計算は、"]]],
+    ["ja02",[[40,20,"8-5の答えは13です。\n\n8-5の答えは13です。"]],[[43,10,"8-5の答えは9です。"]],[[40,20,"8-5の答えは13です。\n\n8-5の答えは13です。"]]],
+    ["ja03",[[46,13,"IDの値は「B42」です。"]],[[47,20,"申し訳ありませんが、IDの値を特定することができません。IDは特定の"]],[[46,13,"IDの値は「B42」です。"]]],
+    ["ja04",[[44,2,"京都"]],[[47,2,"京都"]],[[44,2,"京都"]]],
+    ["ja05",[[42,20,"9と27の大きい方を数字だけで返すと、9と27の間"]],[[44,20,"9と27の大きい方を数字だけで返すと、927となります。"]],[[42,20,"9と27の大きい方を数字だけで返すと、9と27の間"]]],
+    ["ja06",[[42,14,"12と4の小さい方は、12です。"]],[[45,20,"12と4の小さい方を数字だけで返すためには、12と4の"]],[[42,14,"12と4の小さい方は、12です。"]]],
+    ["ja07",[[46,5,"「緑」"]],[[47,5,"「緑」"]],[[46,5,"「緑」"]]],
+    ["ja08",[[41,13,"ORBITの先頭の一文字は、Oです。"]],[[44,13,"ORBITの先頭の一文字は、Oです。"]],[[41,13,"ORBITの先頭の一文字は、Oです。"]]],
+    ["ja09",[[43,20,"「ありがとう」を返すと、以下のような表現ができます：\n\n1. 「ありがとう」を"]],[[44,20,"「ありがとう」を返すと、以下のような返答ができます：\n\n「ありがとう」を返"]],[[43,20,"「ありがとう」を返すと、以下のような表現ができます：\n\n1. 「ありがとう」を"]]],
+    ["ja10",[[44,20,"「お願いします」を返すと、以下のような内容になります：\n\n「お手伝いいたします"]],[[47,20,"「お願いします」を返すと、以下のような内容になります：\n\n「お願いします」\n\nこの返"]],[[44,20,"「お願いします」を返すと、以下のような内容になります：\n\n「お手伝いいたします"]]],
+    ["ja11",[[42,16,"こんにちは、Qwenです。こんにちは、あなたを助けることができますか？"]],[[44,20,"ありがとう。REDを小文字にして単語だけを返すことができます。具体的には、\n"]],[[42,16,"こんにちは、Qwenです。こんにちは、あなたを助けることができますか？"]]],
+    ["ja12",[[42,2,"Yes"]],[[45,20,"はいを大文字にして単語だけを返すことができます。ただし、大文字の"]],[[42,2,"Yes"]]],
+    ["en-follow",[[40,7,"1+2 = 3"],[68,2,"4"]],[[41,7,"1+2 = 3"],[59,17,"You're welcome! If you have any other questions, feel free to ask."],[98,2,"4"]],[[40,7,"1+2 = 3"],[68,2,"4"]]],
+    ["ja-follow",[[40,20,"1+2の答えは3です。\n\n1+2 = 3\n\nこの計算は、"],[83,15,"1+2 = 3\n\nこの計算は、3です。"]],[[42,10,"1+2の答えは3です。"],[62,17,"どういたしまして。何か他に質問があればお知らせください。"],[103,10,"2+2の答えは4です。"]],[[40,20,"1+2の答えは3です。\n\n1+2 = 3\n\nこの計算は、"],[83,15,"1+2 = 3\n\nこの計算は、3です。"]]]
+  ]
+}
