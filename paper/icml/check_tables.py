@@ -78,7 +78,7 @@ def main():
     for kind, model in models:
         counts = check_generation(kind)[0]
         label = "Bilingual (24) plus dialogues" if kind == "qwen" else ""
-        earlier.append([label, model, *["/".join(map(str, row[1:4])) for row in counts[:2]]])
+        earlier.append([label, model, *[f"{row[1]:,}/{row[2]}/{row[3]}" for row in counts[:2]]])
     for unit, label, model in (("single", "Six separate requests", "Qwen3-1.7B"),
                                ("batch", "One six-item batch", "Qwen3-4B-Instruct-2507")):
         records = read(f"qwen3_{unit}.json")["records"]
