@@ -37,9 +37,11 @@ model input tokens or asking them to mark which words to send?
 We study routing under partial observation of the speaker's
 intent. For a finite set of cases, we characterize when a
 deterministic policy can meet delivery and input constraints
-at one decision. Giving the policy perfect case information
-makes 8,898 of 115,488 infeasible synthetic specifications
-feasible. The rest remain impossible under the same constraints.
+at one decision. We tested 37,044 sets of constraints under
+five observation patterns each, including one that distinguished
+all cases. Of the 185,220 combinations, 115,488 admitted no
+policy. Giving the policy full information made 8,898 of these
+feasible without changing the constraints.
 A paired audit checks what the speaker sees and what the model
 receives. On two Qwen models, routed and plain requests produced
 identical input and output token sequences on 12/12 supported items.
@@ -625,8 +627,8 @@ They cannot validate the single text box.
 
 \section{Conclusion}
 
-I want to extend the same courtesy to anyone I address,
-including an AI. Others should be equally free to say nothing.
+Speakers should be free to extend the same courtesy to a
+person or an AI agent, and equally free to say nothing.
 Our test decides whether a policy can meet fixed delivery and
 input constraints at one decision. The audit checks what happens
 after Send. If people have to learn whether “Thanks.” or
