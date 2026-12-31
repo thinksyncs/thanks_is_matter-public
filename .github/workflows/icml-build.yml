@@ -30,6 +30,7 @@ jobs:
           python3 -B check_qwen3.py
           python3 -B check_please.py
           python3 -B check_results.py
+          python3 -B paper/icml/check_tables.py
       - name: Install TeX and Poppler
         run: |
           sudo apt-get update -qq > "$RUNNER_TEMP/update.log"

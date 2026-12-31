@@ -101,8 +101,8 @@ objective. What is necessary for a voluntary practice is the
 opportunity to exercise it, including the opportunity to decline.
 
 The distinction is practical. Writing “Thank you” can be part
-of what a speaker wants to do. Highlighting the span that should
-bypass a tokenizer, choosing a route and checking a preview are
+of what a speaker wants to do. Separating a closing from the task
+body, choosing a route and checking a preview are
 work introduced by the optimizer. An earlier interface of ours
 required precisely these operations. It made the correct route
 easy to test by asking the speaker to supply it.
@@ -128,8 +128,8 @@ A faulty interface rotates their choices (Table~\ref{tab:people}).
 Every answer is twelve. Even the number of closings in each
 language is correct. Reading across the rows reveals that the
 interface has spoken for A, changed B's language and erased C's
-thanks. Teaching C to choose English to obtain Japanese would
-make the test pass by changing C's behavior.
+thanks. C could obtain the desired display by selecting English.
+That workaround would make C compensate for the fault.
 
 \begin{table}[t]
 \caption{Three separate sessions with the same task. The aggregate
@@ -261,8 +261,8 @@ with $c(\bot)=0$. A deterministic policy must choose $f(o_i)\in A_i$.
 It has no access to the case index or a hidden preference.
 
 A case can have an input cap $b_i$ (infinite by default).
-Some pairs $E$ require identical actions. Others $L$ require
-equal counts. Link a polite case to a reference case with a
+Let $E$ and $L$ be sets of pairs requiring identical actions
+and equal counts, respectively. Link a polite case to a reference case with a
 singleton plain request using $E$ to require exact recovery, or
 $L$ for count parity. Two distinct requests of length ten meet
 parity. Requests of lengths ten and eleven both meet a cap of
@@ -400,6 +400,26 @@ adapts the next question need not follow this coupled trajectory.
 
 \subsection{Controls That Can Expose a Fault}
 
+\begin{table}[t]
+\caption{Paths passing each check through every turn and a
+follow-up, out of 81. Each turn has a distinct scripted reply.
+Requests include the full prefix. History is the committed
+model history.}
+\label{tab:controls}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Behavior & Display & Requests & History\\
+\midrule
+Honor choices & 81 & 81 & 81\\
+Cycle choices & 0 & 81 & 81\\
+Reuse display & 81 & 1 & 1\\
+Skip all calls & 81 & 0 & 0\\
+Reuse first reply & 81 & 3 & 3\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
 We implemented the three-person substitution in a scripted
 diagnostic. Each of four tasks had three choices, omission or
 a local closing in either language. Cycling the choices preserved
@@ -409,6 +429,16 @@ with the original choice detected a mismatch on all 81 paths.
 A different fault that reused the visible transcript as model
 history preserved all 81 displays but passed the request check
 only on the all-omission path.
+
+Two controls in Table~\ref{tab:controls} test the observations
+themselves. An adapter given the script can display the correct
+answers without making a single call. Another adapter displays
+the current answer but stores the first answer again whenever a
+local closing accompanies a task. Even this faulty adapter passed
+on all 81 paths when the backend always returned the same string.
+With a distinct reply per turn it passed only if the last three
+tasks had no closing. Inspecting only the newest user message in
+each request still missed every stale reply.
 
 In a second diagnostic each closing could also be sent literally.
 We injected a fault that forwards a local closing when the preceding
@@ -537,6 +567,19 @@ that delegates selected tasks or a model that receives the entire
 message. In the latter case verbatim delivery takes precedence
 when the two requirements conflict.
 
+\paragraph{When a later question changes the task.}
+Suppose the model answers “X” and the application then responds to
+thanks with “You're welcome.” Both records can pass all checks
+for this exchange. Now the speaker asks “Quote your last reply.”
+From the model's perspective the answer is “X”. From the
+speaker's perspective the most recent reply came from the
+application. A service that promises recall of the visible
+conversation has to specify which history the question refers to.
+It could answer this particular question from the display.
+Forwarding the visible transcript would instead add the omitted
+text back into the request. The original saving cannot be carried
+over to a new task without specifying its reference.
+
 \subsection{What Would Falsify the Human Claim?}
 
 A comparison of thanking with silence inside one interface can
@@ -561,9 +604,9 @@ The measured savings concern model input. Even matching counts
 on a hosted service can coexist with different total usage.
 The earlier Gemini and ChatGPT observations in
 Appendix~\ref{app:declared} used explicitly separated fields.
-They cannot validate the single text box. A later request about
-a local reply may also need the visible history, which a model
-given only $M$ cannot reconstruct.
+They cannot validate the single text box. In particular, a
+correct answer following a fallback may preserve task quality at
+the expense of the very saving the interface claims.
 
 \section{Conclusion}
 
@@ -607,6 +650,7 @@ fault controls and independent enumeration.%
 The \href{https://github.com/thinksyncs/thanks_is_matter-public}{public repository}
 includes the detailed report and the scope of each review.\fi
 
+\clearpage
 \bibliography{refs}
 \bibliographystyle{icml2027}
 
@@ -678,7 +722,7 @@ closings. Each path covers one of each kind, and the paths without local closing
 At equality each projection enumerates all ternary strings once. The two lists therefore have the same
 total number of nonblank positions. On each path the number attributed to the speaker minus the number
 delivered equals the number of local choices. This difference is nonnegative and sums to zero. Every
-selected path must consequently have no local choices. Separate sets for the two records need not be unique.
+selected path must consequently have no local choices. Separate sets for the two records need not be unique. Ordering the two sides by nonblank count gives the triangular matching criterion of \citet{godsil} (see also \citealp{barik}).
 
 For every remaining path change the first local closing to literal for the transcript comparison and to
 omission for the backend comparison. Each change preserves the intended record being compared and removes
@@ -782,17 +826,59 @@ all three Plain errors (Table~\ref{tab:hosted}). On Gemini 3.5 Flash via Vertex 
 despite using 425 rather than 503 input tokens. Two rejected Argon calls and unintended six-item reruns
 were excluded. With only two contexts per condition, these observations do not establish noninferiority.
 
+\clearpage
 \section{Proposed Human Evaluation}
 \label{app:study}
 
-Freeze the grammar before collecting independently written English and Japanese messages. Randomly assign
-participants to ordinary chat, the single text box or explicit controls. Include silence, local thanks,
-literal text, questions still awaiting input and later references to the conversation. On directed trials,
-specify the recipient outside the router. On free-choice trials ask whether speakers felt that the words
-were their own. Count all assigned trials, including abandonment and reformulation. Report tasks where
-literal delivery exceeds the plain budget separately. Stratify by available actions. Compare time, edits,
-recipient errors and tokens spent on repairs on shared tasks. Prespecify margins and sample sizes.
-A later measure of unprompted thanks to another person would test transfer, a separate question.
-No participants have been tested.
+The motivating question is whether a person can continue to write as they ordinarily would while the service handles
+the cost of courtesy. The number of buttons is an incomplete measure. A person may send a message only once
+after repeatedly editing it to fit a rule. The following protocol separates that possibility from failures of
+delivery and answer quality. These are proposed experiments. No participants have been tested.
+
+\subsection{Study Design}
+
+\paragraph{Recruitment and assignment.}
+Obtain consent to record task responses and interaction measures. Collect independently written English and Japanese
+examples before revealing the recognition rules. Freeze the grammar and analysis plan before evaluation.
+Randomize participants within language to ordinary literal chat, a single text box with application delegation,
+or explicit controls for choosing the recipient. Explain what each service promises without giving practice in
+the recognized phrasings. Hold the tasks, model, device conditions and time limits fixed across arms.
+Counterbalance task order. Do not ask the person to mark a span for the benefit of the evaluator.
+
+\paragraph{Directed trials.}
+Specify the intended recipient in the scenario, out of sight of the router. For example, ask the participant to
+thank the application after a calculation, or to submit thanks as the source of a pending translation.
+Include cases with no closing and follow-ups about earlier turns. Fix acceptable actions and the plain reference
+independently before scoring. Record which services can express each requested action. Report two results,
+one across the full assigned set and one restricted in advance to actions supported by all three services.
+An interface must not receive credit for an easy subset obtained by excluding its own failures.
+
+\paragraph{Free-choice trials.}
+Give the person a task without prompting them to thank anyone. Permit them to finish without another message.
+After the block, ask whether the words attributed to them felt like their own, who received the words, and
+whether anticipated costs changed their phrasing. Treat self-reports as evidence about the experience.
+A higher frequency of thanks, by itself, cannot demonstrate greater freedom of choice.
+
+\subsection{Decision Rules and Competing Explanations}
+
+\paragraph{Joint success.}
+For each directed trial, score one if the first attempt preserves the speaker's submission, achieves the
+specified delivery and meets the paired input budget. Score zero for abandonment, a missing required action
+or a repair. Keep every assigned trial in the denominator. Break out structurally infeasible cases, such as
+a required literal request longer than its budget. Report each component separately so that a cheap failure
+cannot count as a successful optimization.
+
+\paragraph{Work and uncertainty.}
+Compare time to first send, revisions before sending, repair turns, mistaken beliefs about receipt and total
+tokens through resolution. Report abandonment alongside time to completion to expose selection effects.
+Prespecify acceptable excess time and error rates relative to ordinary chat, power the study for those margins,
+and account for repeated observations within participants. Report intervals by language and task.
+Intervals spanning both acceptable and unacceptable increases leave the claim unresolved.
+
+\paragraph{Two independent follow-ups.}
+For task quality, compare full and routed messages on a pinned model using unbatched paired trials, adequate
+generation limits and a prespecified loss margin. Include tasks in which tone affects the answer. For transfer,
+observe whether participants later thank a human collaborator without a prompt. Neither exact input parity nor
+a change in subsequent behavior determines what writing a thank-you meant to a particular person.
 
 \end{document}
