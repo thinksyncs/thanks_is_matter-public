@@ -17,7 +17,7 @@ GPT-6.3 Astra (fresh context) and Gemini 4 Carbon (Vertex AI, EU, HIGH) received
 
 ## Changes after the two reports
 
-- The title and abstract now lead with the decision problem. Section 2 retains necessary irrationality as a design premise. Section 8 keeps a brief first-person statement and ends with a limitation of the audit.
+- The title and abstract now lead with the decision problem. Section 2 retains necessary irrationality as a design premise. At this stage, Section 8 kept a short personal statement and ended with a limitation of the audit.
 - Section 4 asks when extra state could resolve a conflict. In Section 6 and Appendix B, distinguishing every case restores feasibility in 8,898 of the 115,488 initially infeasible specifications. All delivery constraints, equality links and budgets remain fixed. The [enumeration](../../../check_observations.py) and [results](../../../data/observation_audit.json) let readers reproduce the distinction.
 - Table 2 checks visible roles and text. The no-call control knows the script and can produce the expected assistant messages. Separately logged backend calls expose the discrepancy.
 - Section 7 identifies one tip in a multi-part lesson. The authors of that study proposed no ban. This paper rejects making omission a general rule and treats long-term cultural harm as an untested possibility.
@@ -25,8 +25,14 @@ GPT-6.3 Astra (fresh context) and Gemini 4 Carbon (Vertex AI, EU, HIGH) received
 
 ## Follow-up and remaining uncertainty
 
-A fresh GPT-6.3 Astra instance checked [revision 7a32371](https://github.com/thinksyncs/thanks_is_matter-public/tree/7a323711fdd8780ab5a620eec2305a8103b50e9b) and the observation checks without seeing the reports. It judged the revised decision problem suitable for cs.AI. Its two wording suggestions were applied to the abstract and conclusion. Gemini did not assess the new enumeration or the final wording. Its original hold remains on record. The [classification](https://arxiv.org/category_taxonomy) remains debatable because the auditing method is also relevant to software engineering and the interface to human-computer interaction.
+A fresh GPT-6.3 Astra instance checked [revision 7a32371](https://github.com/thinksyncs/thanks_is_matter-public/tree/7a323711fdd8780ab5a620eec2305a8103b50e9b) and the observation checks without seeing the reports. It judged the revised decision problem suitable for cs.AI. Its two wording suggestions were applied to the abstract and conclusion.
+
+### Carbon follow-up and submission copy
+
+Gemini 4 Carbon HIGH independently assessed the [11-page preprint at 089842e](https://github.com/thinksyncs/thanks_is_matter-public/tree/089842e854170fac8c961a127c9925ccbb79191f/paper/icml) with the finite enumeration and its results. It received no earlier verdicts. It considered the paper original research suitable for a preprint and recommended cs.HC as the primary category. It questioned whether cs.AI would be retained. The author chose cs.AI alone for the decision problem under partial observation. arXiv determines the final classification.
+
+The current copy incorporates two editorial changes after that assessment. The abstract counts each of 37,044 constraint settings under five observation patterns, including full information. The same setting can therefore contribute several combinations. The conclusion frames equal courtesy and silence as choices the interface should protect. Neither model assessed these last two edits. The [submission details](../../icml/ARXIV.md) reproduce the updated abstract.
 
 ## 日本語の要約
 
-同じ原稿への独立した模擬審査で、Astra は原著性を認め、Gemini 4 Carbon は保留とした。両モデルとも当初は cs.SE を有力視した。改訂では、識別できる情報を増やした場合にどの失敗を解消できるかを全列挙で調べ、表示検査の限界と、節電を理由に礼儀表現の省略を強いることへの反論を明確にした。別の Astra セッションは追加集計を再現し、改訂稿を cs.AI に適合すると評価した。Gemini による改訂後の再判定はない。いずれも arXiv の判定や学会の査読ではない。
+初稿の模擬審査で Astra は原著性を認め、Gemini 4 Carbon は保留とした。追加検証後、別の Astra は cs.AI に適合すると評価した。Carbon も改訂稿を原著研究と認めたが、主カテゴリには cs.HC を推奨した。今回の投稿準備では部分観測下の意思決定を研究対象として cs.AI 単独を選んだ。Carbon の指摘を受け、要旨に集計の単位を明記し、結論では礼儀を示す自由と何も言わない自由を設計要件として表現した。これらは AI による模擬審査であり、arXiv の判定や学会の査読ではない。

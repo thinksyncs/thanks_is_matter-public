@@ -32,5 +32,29 @@
       "check_icml.py",
       "data/observation_audit.json"
     ]
+  },
+  "carbon_follow_up": {
+    "model": "gemini-4-carbon",
+    "location": "global",
+    "generationConfig": {
+      "maxOutputTokens": 65536,
+      "thinkingConfig": {
+        "thinkingLevel": "HIGH"
+      }
+    },
+    "finish": "STOP",
+    "request_sha256": "c127cac4d9cf141411bab66d4ba0846913cb79aa522b6b7385223be0cb7cb8bd",
+    "source": "089842e854170fac8c961a127c9925ccbb79191f",
+    "materials": [
+      "paper/icml/paper.tex",
+      "paper/icml/refs.bib",
+      "check_icml.py",
+      "check_observations.py",
+      "data/observation_audit.json",
+      "data/icml_audit.json"
+    ],
+    "prior_reports_supplied": false,
+    "manuscript_sha256": "3281b163c965a4bdd1fdf551475ef671a92b7a327c5bea1720ace3b79c280774",
+    "scope": "Review of the previous preprint and observation audit, before the two editorial changes."
   }
 }

@@ -14,7 +14,7 @@ Akira Okutomi
 
 ## Abstract
 
-Can an AI assistant let people say thank you without adding model input tokens or asking them to mark which words to send? We study routing under partial observation of the speaker's intent. For a finite set of cases, we characterize when a deterministic policy can meet delivery and input constraints at one decision. Giving the policy perfect case information makes 8,898 of 115,488 infeasible synthetic specifications feasible. The rest remain impossible under the same constraints. A paired audit checks what the speaker sees and what the model receives. On two Qwen models, routed and plain requests produced identical input and output token sequences on 12/12 supported items. Six uncovered messages added 27 input tokens per model in total. A separate translation test lost the source text. Even without extra controls, writers may have an incentive to change their wording.
+Can an AI assistant let people say thank you without adding model input tokens or asking them to mark which words to send? We study routing under partial observation of the speaker's intent. For a finite set of cases, we characterize when a deterministic policy can meet delivery and input constraints at one decision. We tested 37,044 sets of constraints under five observation patterns each, including one that distinguished all cases. Of the 185,220 combinations, 115,488 admitted no policy. Giving the policy full information made 8,898 of these feasible without changing the constraints. A paired audit checks what the speaker sees and what the model receives. On two Qwen models, routed and plain requests produced identical input and output token sequences on 12/12 supported items. Six uncovered messages added 27 input tokens per model in total. A separate translation test lost the source text. Even without extra controls, writers may have an incentive to change their wording.
 
 ## Comments
 
@@ -22,7 +22,12 @@ Can an AI assistant let people say thank you without adding model input tokens o
 
 ## Classification
 
-Proposed primary category **cs.AI** (Artificial Intelligence). The research question concerns the existence of a dialogue policy under partial observation, including what further information could resolve an incompatible decision. The paper also contributes an audit of software behavior. The [independent reports](../reviews/arxiv/README.md) explain the alternative classifications. No cross-list is proposed.
+| Field | Selection |
+| --- | --- |
+| Primary category | **cs.AI** (Artificial Intelligence) |
+| Cross-list | **None**. Leave all secondary categories blank. |
+
+The paper asks whether a dialogue policy can satisfy delivery and input constraints when the assistant observes only part of the speaker's intent. The [review record](../reviews/arxiv/README.md) documents the classification discussion.
 
 Leave journal reference, external DOI and report number empty unless they actually apply. This is an independent preprint. The ICML template implies no submission or acceptance.
 
