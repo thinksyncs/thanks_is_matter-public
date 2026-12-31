@@ -18,6 +18,7 @@ jobs:
           python3 -B -m unittest
           python3 -B paper/reviews/round4/verify_packet.py
           python3 -B check_icml.py | diff -u data/icml_audit.json -
+          python3 -B check_observations.py | diff -u data/observation_audit.json -
           node check_local.mjs
           node check_natural_demo.mjs
           python3 -B check_natural.py | diff -u data/natural_audit.json -

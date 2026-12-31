@@ -1,3 +1,4 @@
+\pdfoutput=1
 \documentclass{article}
 \usepackage{microtype,graphicx,booktabs}
 \usepackage{xurl}
@@ -14,10 +15,11 @@
   \usepackage[preprint]{icml2027}
 \fi
 \usepackage{amsmath,amssymb,amsthm}
+\hypersetup{pdfsubject={Research preprint on decision making under partial observation}}
 \icmltitlerunning{When Can Courtesy Add Zero Model Input Tokens?}
 \begin{document}
 \twocolumn[
-\icmltitle{When Can Courtesy Add Zero Model Input Tokens?\texorpdfstring{\\}{ }
+\icmltitle{When Can Courtesy Add Zero Model Input Tokens?\texorpdfstring{\\}{}
 A Decision Test and Paired Audit for AI Assistants}
 \begin{icmlauthorlist}
 \icmlauthor{Akira Okutomi}{ind}
@@ -30,30 +32,29 @@ A Decision Test and Paired Audit for AI Assistants}
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Can an AI assistant preserve a speaker's choice to say thank you
-without adding model input tokens or asking the speaker to mark
-which words to send? We study a routing decision under partial
-observation of the speaker's intent. For a finite set of cases,
-we give a necessary and sufficient condition for a deterministic
-policy to meet delivery and input constraints at one decision.
-A paired audit checks the speaker's visible record and the
-requests sent to the model against separate references.
-On two Qwen models, a single text box reproduced the plain
-task's input and generated token sequences on all 12 supported
-messages. Six uncovered messages added 27 input tokens per model
-in total. A pending translation also lost its source text.
-The results identify when input parity is feasible and why
-removing extra controls alone cannot establish that writers
-bear no additional burden.
+Can an AI assistant let people say thank you without adding
+model input tokens or asking them to mark which words to send?
+We study routing under partial observation of the speaker's
+intent. For a finite set of cases, we characterize when a
+deterministic policy can meet delivery and input constraints
+at one decision. Giving the policy perfect case information
+makes 8,898 of 115,488 infeasible synthetic specifications
+feasible. The rest remain impossible under the same constraints.
+A paired audit checks what the speaker sees and what the model
+receives. On two Qwen models, the routed input and generated
+tokens matched the plain task on all 12 supported messages.
+Six uncovered messages added 27 input tokens per model in total.
+A separate translation test lost the source text. Even an
+interface with no extra controls can make people adapt their wording.
 \end{abstract}
 
 \section{Introduction}
 
 A person receives a helpful answer and types “Thank you.”
-The answer is already on the screen. The task is complete. The
-person knows the recipient is a machine and expects nothing more.
-Why type the words? One answer is that this is how they want to end
-an exchange in which someone helped them.
+The task is complete. The person knows the recipient is a
+machine and expects nothing more. Why type the words?
+This may simply be how they want to end an exchange in
+which someone helped them.
 
 Now consider two messages in our prototype.
 \begin{quote}
@@ -79,14 +80,12 @@ to the model should stay fixed. A transcript comparison alone
 misses a leak into the model history. A token comparison alone
 misses a system that writes the closing for the speaker.
 
-We make three contributions. First, we identify when the information
-available at one decision permits a deterministic policy to meet
-delivery and token constraints together. Second, we give a paired
-audit of the two histories and demonstrate errors that survive
-aggregate checks. Third, we evaluate a single text box using
-constructed English and Japanese messages, including expressions
-that defeat the implementation. No study of human effort has yet
-been conducted.
+We derive a decision test and use it to separate failures
+that more information could resolve from those it cannot.
+We then audit both histories and expose faults that aggregate
+checks miss. Finally, we evaluate a single text box on
+constructed English and Japanese messages. We have no human
+effort data.
 
 \section{Necessary Irrationality as a Design Principle}
 \label{sec:principle}
@@ -102,13 +101,10 @@ choose it. The apparent irrationality belongs to the narrow
 objective. What is necessary for a voluntary practice is the
 opportunity to exercise it, including the opportunity to decline.
 
-The distinction is practical. Writing “Thank you” can be part
-of what a speaker wants to do. Separating a closing from the task
-body, choosing a route and checking a preview are
-work introduced by the optimizer. An earlier interface of ours
-required precisely these operations. The route was easy to test because
-the person writing the message had already decided which
-words the model should receive.
+Writing “Thank you” can be part of what a speaker wants to
+do. Our earlier interface also required the speaker to split
+the text, choose a recipient and check a preview. That made
+delivery easy to test by shifting work to the speaker.
 
 \begin{samepage}
 \emph{The burden of optimization should fall on the machine,
@@ -307,12 +303,18 @@ lengths first hides this conflict. Even pairwise overlap of action
 sets is insufficient. The sets $\{a,b\}$, $\{b,d\}$ and $\{a,d\}$
 have no common action.
 
-This is a feasibility check given a complete specification of the
-cases under consideration. It permits a lookup table, assumes no
-other constraints and cannot discover a missing intention. It
-addresses one decision. An admissible action now may discard
-information needed later. Appendix~\ref{app:finite} checks the
-construction by independent enumeration.
+\paragraph{Would more information help?}
+Rerun the test with a distinct observation for each case.
+Keep $A_i$, $E$, $L$, costs and caps fixed. Any policy on the
+original observations can ignore the extra information.
+Thus failure even with full information rules out every
+refinement of the dialogue state. Success only with finer
+observations shows that some distinction would suffice,
+without saying whether it can be observed in practice.
+
+This test assumes a complete finite specification and permits
+a lookup table. It cannot discover missing intentions or ensure
+that an action preserves information needed at a later turn.
 
 \section{Architecture and Verification}
 \label{sec:audit}
@@ -469,12 +471,13 @@ and bounded state checks.
 \section{Experimental Evaluation}
 \label{sec:models}
 
-We distinguish three questions. Does the rule work on the language
-it specifies? How easily can a change of wording defeat the saving?
-When actual inference is run, which baseline does the application
-reproduce? All messages were constructed for these tests. The
-first two questions use a recording backend. The third uses
-independent model calls.
+\paragraph{Value of information.}
+Of the 185,220 labeled specifications in Appendix~\ref{app:finite},
+69,732 admitted a policy with the supplied observations.
+Distinguishing every case made another 8,898 feasible.
+The other 106,590 failed even then. The constructed grid cannot estimate how often richer
+dialogue state would help users. The following tests use scripted backends
+and, separately, model calls.
 
 \subsection{Conformance and Wording}
 
@@ -566,106 +569,69 @@ an efficiency advantage over local execution.
 
 \subsection{Where Does the Work Go?}
 
-Our prototype removes the need to split a message, select a
-destination and confirm a preview. A person who simply writes
-“Thanks!” encounters no additional control. But a person who
-wants the savings may learn to avoid that expression. A person
-who wants it translated may have to repair the exchange.
-A record shown after sending can reveal a mistake only after the
-words have been sent or withheld.
-
-The two failures suggest different interventions. A translation
-service can maintain an explicit pending-input state. Expanding
-a list of endings can cover a known variant, but it cannot reveal
-a preference that leaves no trace in the observations. An honest
-service must make clear whether a send addresses an application
-that delegates selected tasks or a model that receives the entire
-message. A promise of verbatim delivery must take priority over savings.
+A person who types “Thanks!” faces no extra control but may
+learn to avoid that expression to save tokens. A person who
+wants it translated may have to repair the exchange. A
+receipt reveals an error only after delivery. A service must
+explain whether it delegates selected tasks or sends every
+word. A promise of verbatim delivery takes priority over savings.
 
 \paragraph{When a later question changes the task.}
-Suppose the model answers “X” and the application then responds to
-thanks with “You're welcome.” Both records can pass all checks
-for this exchange. Now the speaker asks “Quote your last reply.”
-From the model's perspective the answer is the letter X. From the
-speaker's perspective the most recent reply came from the
-application. A service that promises recall of the visible
-conversation has to specify which history the question refers to.
-It could answer this particular question from the display.
-Forwarding the visible transcript would instead add the omitted
-text back into the request. The original saving cannot be carried
-over to a new task without specifying its reference.
+Suppose the model answers “X” and the application responds
+to thanks with “You're welcome.” Both records pass. Now the
+speaker asks “Quote your last reply.” The answer depends
+on which history the service promises to recall. It could
+quote the display locally. Forwarding that history would put
+the omitted words back into the model request.
 
 \subsection{What Would Falsify the Human Claim?}
 
-A comparison of thanking with silence inside one interface can
-miss a cost imposed on both groups. A mandatory preview, for
-instance, can add the same delay to either choice. An editable,
-prefilled thank-you can make silence the more laborious option.
-Ordinary chat is an essential baseline for both.
+A mandatory preview can delay both thanking and silence.
+A prefilled closing makes silence harder. Compare each
+choice with ordinary chat. Collect wording before revealing
+the grammar, then measure first-attempt delivery and budget
+compliance, time, edits and mistaken beliefs about recipients.
+Excess reformulation or confusion beyond a prespecified
+margin would count against the claim that the system absorbed
+the work. Appendix~\ref{app:study} gives a proposed study.
 
-A study should collect independently authored wording before
-revealing the grammar. For trials with specified recipients and
-plain counterparts, measure the fraction meeting delivery and
-budget together on the first attempt. Also compare time,
-reformulations and mistaken beliefs about the recipient. If
-writers must repeatedly adapt their wording or misunderstand
-delivery more often than a prespecified margin allows, the claim
-that the system absorbed the work fails even with perfect traces
-on supported inputs. Appendix~\ref{app:study} details a proposed
-study. We have no participant data.
-
-\paragraph{What counts as a loss of choice?}
-A writer who learns that “Thanks.” costs more may switch to
-“Thank you.” A second writer may already prefer the longer form.
-Their final messages, answers and token counts can be identical.
-Even our paired audit will accept both, because it compares each
-submission with what the application did after the send. This is
-why a study must also examine what happens before the send.
-An increase in editing time is one observable sign. Asking
-writers about their reasons can help distinguish a correction
-they wanted to make from one they felt forced to make.
+A writer may replace “Thanks.” with “Thank you.” to save
+tokens. Another may prefer the latter from the outset.
+The audit accepts both. Examining edits and asking why a
+writer made them can distinguish the two experiences.
 
 \paragraph{Should people stop saying thank you?}
-The final tip in a sustainability lesson by
-\citet[p.~386]{mckenzie} suggested avoiding “please” and
-“thank you” on grounds of cumulative energy use. The study
-did not estimate the separate effect of this tip. Even if
-omission saves energy, we reject it as a general rule for how
-people should speak. Someone who values being considerate may
-choose the same words whether a person or an AI agent is
-listening. When a conversation passes between them, the speaker
-may not even know who will read the next message.
+One of several tips in a sustainability lesson by
+\citet[p.~386]{mckenzie} suggested omitting “please” and
+“thank you” to reduce cumulative energy use. The authors
+neither required omission nor isolated this tip's effect.
+Even if omission saves energy, we reject it as a general
+rule for how people should speak.
 
-A suggestion leaves a choice. A system that required omission
-would restrict the speaker's freedom of expression. Repeated
-pressure to omit these words could erode shared habits of
-respect through which people express their humanity. Our
-experiments do not measure this long-term cultural risk.
-We can test a more immediate consequence by asking whether
-writers abandon their preferred wording to obtain the saving.
+Courtesy can express a person's sense of who they are.
+Someone who wants to treat others consistently may use the
+same words even when a conversation passes between a human
+and an AI agent and the next reader is unknown. An interface
+that required omission would restrict the speaker's freedom
+of expression. Repeated pressure could erode shared habits
+of respect through which people express their humanity.
+Our experiments do not measure this long-term cultural risk.
 
 \paragraph{Limits of the cost measure.}
-The measured savings concern model input. Even matching counts
-on a hosted service can coexist with different total usage.
-The earlier Gemini and ChatGPT observations in
-Appendix~\ref{app:declared} used explicitly separated fields.
-They cannot validate the single text box. In particular, a
-correct answer following a fallback may preserve task quality at
-the expense of the very saving the interface claims.
+Matching input counts does not establish equal energy use
+or total charges. Earlier Gemini and ChatGPT observations
+used explicitly separated fields (Appendix~\ref{app:declared}).
+They cannot validate the single text box.
 
 \section{Conclusion}
 
-The design premise is personal. I do not want my courtesy to
-depend on whom I am addressing, whether a person or an AI.
-Others should be just as free to say nothing.
-
-An assistant can preserve that choice and reproduce the plain
-model request when the available evidence permits an action that
-meets both constraints. Our audit checks what happens after a
-person presses Send. The difference between “Thanks.” and
-“Thank you.” shows why this is only part of the problem.
-If people have to learn which expression saves tokens, the
-system has returned part of the work to them.
+I want to extend the same courtesy to anyone I address,
+including an AI. Others should be equally free to say nothing.
+The decision test identifies when a specified delivery
+can meet an input budget. The audit checks what happens
+after Send. If people have to learn whether “Thanks.” or
+“Thank you.” saves tokens, the system has already returned
+part of the work to them.
 
 \section*{Impact Statement}
 A recognizer trained on a narrow range of expressions can reward
@@ -678,16 +644,15 @@ request, this prototype provides no basis for silently discarding
 text. No study of people or long-term social effects was conducted.
 
 \section*{AI Disclosure Statement}
-The author proposed the speaker-centered premise and the goal
-of zero additional model input. ChatGPT and Codex assisted with
-literature searches, code, the Quint specification, experiments,
-analysis, figures and most of the English writing. Gemini and
-OpenAI models critiqued drafts. The research materials
-include the constructed inputs, archived token IDs, answers,
-fault controls and independent enumeration.%
+The author formulated the speaker-centered premise, set the
+zero-input-overhead goal and identified mandatory routing
+choices as a burden. ChatGPT and Codex assisted with literature
+searches, code, the Quint specification, experiments, proofs,
+analysis, figures and most of the English writing. Gemini
+and OpenAI models provided draft critiques.%
 \ifdefined\BlindCopy\else\space
 The \href{https://github.com/thinksyncs/thanks_is_matter-public}{public repository}
-includes the detailed report and the scope of each review.\fi
+includes inputs, token records, audit code and review scopes.\fi
 
 \clearpage
 \bibliography{refs}
@@ -732,7 +697,7 @@ Write $U$ for the action universe and $m_G(t)$ for the number of actions in $B_G
 \[
         \prod_D\left(\sum_{t\in c(U)}\prod_{G\in D}m_G(t)\right).
 \]
-An independent enumerator tried every function of the observations. We used three cases with five possible observation partitions, three pair types (none, exact, count) on each of three edges, and seven nonempty permission sets per case drawn from three actions. Action zero is no call. The two cost maps $(0,1,1)$ and $(0,1,2)$ were crossed with caps $(2,2,2)$ and $(0,1,2)$. The counts agreed in all $5\cdot3^3\cdot7^3\cdot4=185{,}220$ labeled settings. This checks code on a small domain.
+An independent enumerator tried every function of the observations. We used three cases with five possible observation partitions, three pair types (none, exact, count) on each of three edges, and seven nonempty permission sets per case drawn from three actions. Action zero is no call. The two cost maps $(0,1,1)$ and $(0,1,2)$ were crossed with caps $(2,2,2)$ and $(0,1,2)$. The counts agreed in all $5\cdot3^3\cdot7^3\cdot4=185{,}220$ labeled settings. For the full-information check, the enumerator assigned one action per case while preserving all explicit links and caps. We retained the original multiplicities across observation partitions.
 
 In a separate control, each of 12 messages appeared twice under identical observations with opposing requirements, literal or local. Both Single and literal relay met 12/24, on opposite halves. For incompatible actions with conditional probabilities $p$ and $1-p$, even randomization leaves error at least $\min(p,1-p)$. The chosen balance tells us nothing about $p$ among users.
 
