@@ -3,7 +3,7 @@
 *When Can a Speaker Add “please” at No Extra Model Input Token Cost?*  
 **Akira Okutomi** · Research preprint and reproducibility materials · 31 December 2026
 
-[Paper (21-page PDF)](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [Independent reviews of this edition](paper/reviews/round2/README.md) · [Experiments](EXPERIMENTS.md) · [日本語](README.ja.md)
+[Paper (24-page PDF)](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [Reviews of the 21-page edition](paper/reviews/round2/README.md) · [Experiments](EXPERIMENTS.md) · [日本語](README.ja.md)
 
 > The burden of optimization should fall on the machine, not on the human practice that gives the interaction meaning.
 
@@ -11,7 +11,7 @@ A person may want to thank whoever helped them, even when the recipient has no n
 
 ## Three correct answers, three misrepresented speakers
 
-In the opening example of [Section 6](paper/alphaxiv.tex#L784-L811), three people ask the same question in separate chats. All receive **12** in answer to **7 + 5**. A faulty interface rotates the closings.
+In the opening example of [Section 6](paper/alphaxiv.tex#L798-L825), three people ask the same question in separate chats. All receive **12** in answer to **7 + 5**. A faulty interface rotates the closings.
 
 | Speaker | Closing chosen | Closing attributed to the speaker |
 | --- | --- | --- |
@@ -27,9 +27,17 @@ The [synthetic test](check_history.py) makes the same mistake deliberately acros
 
 If the act matters to its author, the interface must let the author decide whether to speak. It must also show what will be sent and let the author change it. Keeping model input fixed is an additional design goal. Together they give two checks for a closing marked local. **The speaker's words should match literal transmission. The requests and model history should match omission.**
 
-In [Section 6.3](paper/alphaxiv.tex#L941-L1042) we let the speaker change that decision on every turn. The [test](check_delivery.py) runs all 625 paths with scripted replies. The adapter honored every declaration. We then introduced a fault that sent a local closing only when it immediately followed a literal one. Both fixed settings passed. Allowing changes exposed [284 incorrect paths](data/delivery_audit.json).
+In [Section 6.3](paper/alphaxiv.tex#L959-L1084) we let the speaker change that decision on every turn. The [test](check_delivery.py) runs all 625 paths with scripted replies. The adapter honored every declaration. We then introduced a fault that sent a local closing only when it immediately followed a literal one. Both fixed settings passed. Allowing changes exposed [284 incorrect paths](data/delivery_audit.json).
 
-Proposition 3 asks how many paths need independent references for both records. Under its coverage rule, the 81 paths with only omissions and literal transmissions form the unique smallest set. The remaining 544 paths each need a comparison for the transcript and another for the backend. All paths still run. We also checked all 625 directly to validate the procedure.
+Proposition 3 asks how many paths need independent references for both records. Under its coverage rule, the 81 paths with only omissions and literal transmissions form the unique smallest set. The remaining 544 paths each need a comparison for the transcript and another for the backend. All paths still run, with 1,250 record comparisons. The result gives no general speed or memory guarantee. We also checked all 625 directly to validate the procedure.
+
+## What if the preview agrees with the request but the speaker chose something else?
+
+Run `python3 -B choice_cli.py` to try the [offline client](choice_cli.py). Leave the closing blank, keep it local, or send it literally. Inspect your words and the full outgoing request. Edit either field, switch the destination or cancel. Only `send` commits the preview. The demonstration answers with the turn number.
+
+In [Table 9](paper/alphaxiv.tex#L1185-L1235), a script recorded its choices **before** typing them. The client honored all 625 paths. We then reversed each nonempty destination just before preview. Every speaker's words still matched. Every preview still predicted the actual request. Yet **624 paths violated the original choice**. Only the all-blank path was unaffected. The script always confirmed. How often a person would notice the error remains an open question.
+
+Read the [response to the two reviews](paper/reviews/revision.md) for the changes in this 24-page edition. Both reports concern the archived 21-page paper.
 
 ## What the tests establish
 
@@ -54,19 +62,19 @@ python3 -B paper/reviews/probe_observation.py
 python3 -B paper/reviews/verify_packet.py
 ```
 
-Section 6.4 reports the last-reply and observation tests. Older probes refer to the current Table 7 as Table 6. The last command checks the archived first round. See the [second round](paper/reviews/round2/checks.md) for the new verification commands. The [formal model](spec/README.md) has its own bounded checks. Open [the demo](courtesy-demo.html) locally to inspect the task and local fields without contacting a model.
+Section 6.4 reports the last-reply and observation tests. Older probes refer to the current Table 7 as Table 6. The last command checks the archived first round. See the [second round](paper/reviews/round2/checks.md) for its verification commands. The [formal model](spec/README.md) has its own bounded checks. Open [the demo](courtesy-demo.html) locally to inspect the task and local fields without contacting a model.
 
 ## Build the paper
 
-With Node.js 24 and npm, run the following from the repository root.
+With Node.js 22 or 24 and npm, run the following from the repository root.
 
 ```sh
 npm pack texlive@1.2.0 --ignore-scripts --silent
 node paper/build.mjs texlive-1.2.0.tgz paper/alphaxiv.tex out
 ```
 
-The [build script](paper/build.mjs) checks the package digest and runs pdfTeX twice. Use the default timestamp to compare the PDF with the [build record](paper/reviews/build-6dfb63e.json).
+The [build script](paper/build.mjs) checks the package digest and runs pdfTeX twice. Use the default timestamp to compare the PDF with the [build record](paper/reviews/build-0dcc6da.json).
 
-The [second round of independent AI reviews](paper/reviews/round2/README.md) examines the 21-page edition. Carbon recommended major revision and Astra recommended minor revision. Both accepted the proof under the stated coverage rule. A [follow-up test](paper/reviews/round2/checks.md) swapped destinations before recording. All 625 transcripts matched while 624 backend records disagreed with the original choice. A separate [literature check](paper/reviews/round2/prior-art.md) relates the uniqueness proof to an existing matching criterion.
+The [second round of independent AI reviews](paper/reviews/round2/README.md) examines the 21-page edition. Carbon recommended major revision and Astra recommended minor revision. Both accepted the proof under the stated coverage rule. An earlier [follow-up test](paper/reviews/round2/checks.md) swapped destinations before recording. All 625 transcripts matched while 624 backend records disagreed with the original choice. A separate [literature check](paper/reviews/round2/prior-art.md) relates the uniqueness proof to an existing matching criterion.
 
-The [archived 18-page edition](paper/reviews/reviewed/alphaxiv.pdf) corresponds to the TeX that Carbon and Astra read along with seven supporting files. The author commissioned both rounds of AI critiques. In the first round, Carbon received additional questions listed in the [method record](paper/reviews/method.json). Both first-round reports predate Proposition 3 and the mixed-destination test. The revised paper includes the author's statement and AI disclosure on page 20. Development commit IDs in the build records identify sources outside this repository's history. No venue has issued a decision through these reviews.
+The [archived 18-page edition](paper/reviews/reviewed/alphaxiv.pdf) corresponds to the TeX that Carbon and Astra read along with seven supporting files. The author commissioned both rounds of AI critiques. In the first round, Carbon received additional questions listed in the [method record](paper/reviews/method.json). Both first-round reports predate Proposition 3 and the mixed-destination test. The 24-page paper includes the author's statement and AI disclosure on page 22. Development commit IDs in the build records identify sources outside this repository's history. No venue has issued a decision through these reviews.

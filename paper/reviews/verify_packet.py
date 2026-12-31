@@ -19,7 +19,12 @@ def verify():
     for entry in info["files"]:
         name = entry["path"]
         # Preserve the original packet header even for the archived TeX.
-        source = HERE / "reviewed/alphaxiv.tex" if name == "paper/alphaxiv.tex" else ROOT / name
+        if name == "paper/alphaxiv.tex":
+            source = HERE / "reviewed/alphaxiv.tex"
+        elif name in {"courtesy.py", "check_history.py"}:
+            source = HERE / "round2/reviewed" / name
+        else:
+            source = ROOT / name
         raw = source.read_bytes()
         git = sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
         require(git == entry["git_blob"], name)

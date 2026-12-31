@@ -2,6 +2,8 @@
 
 31 December 2026 · [PDF](https://github.com/thinksyncs/thanks_is_matter-public/blob/33a68e0fe41cb3b658a5741305e9d40a2bfab9ee/paper/alphaxiv.pdf) · [Proposition 3 and Table 6](https://github.com/thinksyncs/thanks_is_matter-public/blob/33a68e0fe41cb3b658a5741305e9d40a2bfab9ee/paper/alphaxiv.tex#L941-L1042) · [Review method](method.json) · [日本語の要約](#日本語の要約)
 
+**Version note.** This page records the review of the [archived 21-page paper](reviewed/paper/alphaxiv.pdf). The [response and new tests](../revision.md) concern the subsequent [24-page paper](../../alphaxiv.pdf).
+
 **The reviewers agree on the proof and counts. They disagree on how much must change before publication.** Both read the same TeX and ten supporting files. Neither saw the other's report. Both assessments are advisory AI reviews commissioned by the author.
 
 | Independent report | Recommendation | Main concern |
@@ -39,6 +41,6 @@ Carbonは**大幅修正**、Astraは**軽微な修正**を勧告した。両者�
 
 ## Provenance
 
-The [method record](method.json) pins public commit `33a68e0`, the common question, file identities, model settings and report digests. The manuscript disclosed earlier AI use, so the exercise was independent but not author-blind. The reports are reproduced as received, including any inaccurate line references. The [checks](checks.md) distinguish reproduced observations from contested interpretations. The reviewers did not execute the tests or search the literature. The separate editorial checks followed their critiques. Neither the manuscript, the reviewed inputs nor the first-round reports were changed. No venue decision is implied.
+The [method record](method.json) pins public commit `33a68e0`, the common question, file identities, model settings and report digests. The manuscript disclosed earlier AI use, so the exercise was independent but not author-blind. The reports are reproduced as received, including any inaccurate line references. The [checks](checks.md) distinguish reproduced observations from contested interpretations. The reviewers did not execute the tests or search the literature. The separate editorial checks followed their critiques. The review commit left the manuscript, reviewed inputs and first-round reports unchanged. Later revisions preserve changed inputs under [reviewed/](reviewed/). No venue decision is implied.
 
 Run `python3 -B paper/reviews/round2/verify_packet.py` from the repository root to check the inputs, the PDF and both reports. Use the [replay instructions](checks.md#reproduce) to repeat the tests.

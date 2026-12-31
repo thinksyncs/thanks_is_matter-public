@@ -2,6 +2,29 @@
 
 [Paper](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [Requirements](spec/contract.md) · [Reviews](paper/reviews/README.md)
 
+## Confirming a choice before transmission
+
+[Table 9](paper/alphaxiv.tex#L1185-L1235) tests the terminal client with scripted input and output. Run from the repository root with Python 3.10 or later. No external services are involved.
+
+```sh
+python3 -B -m unittest -v test_choice_cli test_confirmation
+python3 -B -O -m unittest test_confirmation
+```
+
+[The driver](test_choice_cli.py) fixes the words and route independently of the client before the first keystroke. It captures the preview before confirming and observes the full request as the backend receives it. After each reply it checks the receipt, transcript and committed history. Each path has four variable turns and one fixed follow-up. We run 625 paths per condition, for 6,250 calls to the scripted backend in this comparison. A path passes a check only when it passes at every turn.
+
+| Paths passing | Normal | Local and literal swapped before preview |
+| --- | ---: | ---: |
+| Attributed words agree with the original | 625 | 625 |
+| Request agrees with the preview | 625 | 625 |
+| Preview destination agrees with the original | 625 | 1 |
+| Receipt destination agrees with the original | 625 | 1 |
+| Backend record agrees with the original | 625 | 1 |
+
+Only the path with four blanks has no destination to reverse. A script always confirms, even when the destination shown is wrong. This isolates a software error. It tells us nothing about the probability that a person would notice it. The earlier [destination probe](paper/reviews/round2/probe_destination.py) worked at the adapter boundary. The new test goes through the terminal prompts.
+
+[The confirmation tests](test_confirmation.py) also replace the fixed reply with a function of the turn and input length. Across all 544 paths containing a local choice, switching the first such choice to literal changes the full transcript every time. The speaker's own words still match in all 544 pairs, and the backend matches omission in all 544 pairs. This is why Proposition 3 fixes replies. Other tests cover changed and cancelled previews, invalid arguments, failed calls and the fallback to literal delivery.
+
 ## Independent review of the 21-page revision
 
 The [second round](paper/reviews/round2/README.md) examines the source of the 21-page paper and its supporting code. The [post-review controls](paper/reviews/round2/checks.md) keep the four turns and scripted follow-up. One changes destinations without changing a single displayed word. Another tests what happens when a whole class shares the same wrong history.
@@ -13,11 +36,11 @@ python3 -B paper/reviews/round2/probe_references.py
 python3 -B paper/reviews/round2/probe_carbon.py
 ```
 
-These checks are separate from Tables 6–8. They make no inference calls.
+These checks were performed after the 21-page review. The current paper incorporates selected results in Sections 6.3 and 6.4. They make no inference calls.
 
 ## Changing destinations across turns
 
-In [Section 6.3](paper/alphaxiv.tex#L941-L1042) each of four turns allows a blank closing, English or Japanese kept local, or the same two closings sent literally. The fifth question is fixed and all replies are scripted. For each policy, [the test](check_delivery.py) runs all 625 paths, preserves both records at every prefix and reuses those immutable observations.
+In [Section 6.3](paper/alphaxiv.tex#L959-L1084) each of four turns allows a blank closing, English or Japanese kept local, or the same two closings sent literally. The fifth question is fixed and all replies are scripted. For each policy, [the test](check_delivery.py) runs all 625 paths, preserves both records at every prefix and reuses those immutable observations.
 
 ```sh
 python3 -B check_delivery.py | diff -u data/delivery_audit.json -
@@ -34,7 +57,7 @@ python3 -B paper/reviews/verify_packet.py
 | Hide local closings | 0 | 544 | 0 | 544 |
 | Send local immediately after literal | 0 | 0 | 196 | 284 |
 
-The [archive](data/delivery_audit.json) separates comparison counts from path counts. Compare the first local closing in each path with the same words sent literally for the transcript, and with omission for the backend. Every replacement removes one local declaration. The chains end at 81 paths on which all nonempty closings go to the model. These paths form the unique smallest set of joint references **under Proposition 3's coverage rule**. The experiment additionally checks every path against its own full reference to validate the comparison procedure.
+The [archive](data/delivery_audit.json) separates comparison counts from path counts. Compare the first local closing in each path with the same words sent literally for the transcript, and with omission for the backend. Every replacement removes one local declaration. The chains end at 81 paths on which all nonempty closings go to the model. These paths form the unique smallest set of joint references **under Proposition 3's coverage rule**. The 81 joint references and 544 comparisons per side give 1,250 complete-record comparisons. Looking up each side directly in the same reference pairs also takes 1,250 comparisons. Neither approach eliminates any execution. The experiment additionally checks every path against its own full reference to validate the comparison procedure.
 
 For the last fault there are three positions for the offending pair, four ways to select its two languages and 25 ways to complete the other turns. Sixteen paths contain two such pairs. This gives 284 distinct wrong paths. A backend comparison fails only if the first local closing directly follows a literal closing. With that first local choice at turn 2, 3 or 4, the respective counts are 100, 60 and 36. The changed destination reveals an error invisible in either fixed setting.
 
@@ -69,7 +92,7 @@ For the last column, remove the path identifier and compare multisets of (comple
 
 ### Follow-up checks for Section 6
 
-The [three speakers on page 12](paper/alphaxiv.tex#L784-L811) are an illustration. The actual Japanese closing in the four-task fixture is “とても助かりました。” The [standalone Python example on page 19](paper/alphaxiv.tex#L1248-L1270) gives the three distances above and a fourth value of 0 when the faithful system serves a differently weighted population. This calculation uses no model calls.
+The [three speakers on page 13](paper/alphaxiv.tex#L798-L825) are an illustration. The actual Japanese closing in the four-task fixture is “とても助かりました。” The [standalone Python example on page 21](paper/alphaxiv.tex#L1344-L1366) gives the three distances above and a fourth value of 0 when the faithful system serves a differently weighted population. This calculation uses no model calls.
 
 The [first follow-up](paper/reviews/probe_49c51d0.py) checks the distance formula on 1,000 weight vectors and verifies the example with a different population. In separate runs, each of the 81 paths has one timeout in one of five positions, followed by a retry. The reference includes failed attempts, while committed histories advance only on success. All 405 runs pass on the adapter and all 405 expose a control that commits a failed attempt.
 

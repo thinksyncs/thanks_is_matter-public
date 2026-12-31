@@ -1,0 +1,127 @@
+{
+  "source_commit": "0dcc6dac24f9cead7fb89639573276f84111f284",
+  "source_path": "paper/alphaxiv.tex",
+  "source_blob": "24dd97082194852ecbf414efbfde32a080d90b5e",
+  "source_sha256": "e7e9601c625c358ff11a6d2b36f3cba780d0456f04c91fcf2b30a7dae91a437c",
+  "pdf_path": "paper/alphaxiv.pdf",
+  "pdf_blob": "ffeea41cabae52e4cefe76eb8de3ce6432fe8ddf",
+  "sha256": "4bd103cb2d9a1d18846872a14401fcc94ac00b404580609312d6f929b73e6906",
+  "engine": "pdfTeX 3.1415926-1.40.11 (TeX Live 2010), LaTeX2e 2015-10-01 patch 1",
+  "package": "texlive@1.2.0",
+  "integrity": "sha512-hcs+WC419GgfGfW2oBFbi3LUbRBef7KK+1bqywd2iVTeAyDpGduRetHiBK5vaNNtSUFdsxXbvr3yESAv1CDGrw==",
+  "runner": "paper/build.mjs",
+  "runner_blob": "c1942ccdbb6e394a856d34c508bba12a4eab56a4",
+  "source_date_epoch": 1798685400,
+  "build": "The source_commit identifies the development snapshot. The same source blob is available at both public commits below. Each GitHub Actions run verified the pinned package, ran two fresh pdfTeX workers with the first pass's auxiliary file supplied to the second and checked the digest against an independent build. The second run also compared the PDF byte for byte with the committed copy. The two runs returned identical build metrics.",
+  "argv": [
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-no-shell-escape",
+    "-output-format",
+    "pdf",
+    "alphaxiv.tex"
+  ],
+  "passes": 2,
+  "aux_stable": true,
+  "page_points": [
+    612,
+    792
+  ],
+  "bytes": 288202,
+  "pages": 24,
+  "aux_sha256": "033b0eda02af68387beda8c77987567362d4332218ce2b6ae4502eb27ff92706",
+  "text_sha256": "55c0ffc017b29e25fa8008161846de892f1d780b2bcd4a9f88ceda7e7f0b824a",
+  "references": 28,
+  "tables": {
+    "1": 4,
+    "2": 7,
+    "3": 9,
+    "4": 10,
+    "5": 11,
+    "6": 16,
+    "7": 17,
+    "8": 18,
+    "9": 19
+  },
+  "fonts": 14,
+  "embedded": 14,
+  "to_unicode": 14,
+  "clipped": 0,
+  "unresolved": 0,
+  "missing_characters": 0,
+  "overfull": 0,
+  "underfull": [],
+  "qa": "Rendered all 24 pages and inspected the proof on page 16 and Table 9 on page 19. The title and abstract match the draft metadata after normalizing punctuation and whitespace. Section 6 opens on page 13. The Python example on page 21 was checked against the source and executed. The author's statement on page 22 is unchanged. The 28 citation keys match the 28 references on pages 23–24.",
+  "text_extraction": "pypdfium2 5.13.0 get_text_range() per page, remove CR, join pages with one LF and hash as UTF-8.",
+  "cloud_delivery": {
+    "source_sha256": "e7e9601c625c358ff11a6d2b36f3cba780d0456f04c91fcf2b30a7dae91a437c",
+    "pdf_sha256": "4bd103cb2d9a1d18846872a14401fcc94ac00b404580609312d6f929b73e6906",
+    "pdf_bytes": 288202,
+    "pdf_id": "08CAE2256B75C2F77753E46C9A3264F6",
+    "aux_sha256": "033b0eda02af68387beda8c77987567362d4332218ce2b6ae4502eb27ff92706",
+    "aux_stable": true,
+    "warnings": [],
+    "flags": [
+      "-interaction=nonstopmode",
+      "-halt-on-error",
+      "-no-shell-escape",
+      "-output-format",
+      "pdf",
+      "alphaxiv.tex"
+    ],
+    "node_version": "v22.23.5",
+    "pages": 24
+  },
+  "audit_replay": {
+    "environment": "GitHub Actions, Ubuntu 24.04, Python 3.12.3. Two runs with the same TeX, Python and fixture inputs.",
+    "unittest_passed": 26,
+    "optimized_confirmation_tests_passed": 6,
+    "archive_match": {
+      "data/choice_audit.json": true,
+      "data/delivery_audit.json": true,
+      "data/history_audit.json": true
+    },
+    "review_manifests_passed": 2,
+    "paths_per_mixed_policy": 625,
+    "joint_anchors": 81,
+    "links_per_view": 544,
+    "record_comparisons": 1250,
+    "after_literal": {
+      "failed_anchors": 0,
+      "failed_display_links": 0,
+      "failed_backend_links": 196,
+      "incorrect_paths": 284
+    },
+    "table_9": {
+      "paths_per_condition": 625,
+      "calls_per_path": 5,
+      "normal_wrong_paths": 0,
+      "before_preview_swap_wrong_paths": 624,
+      "attribution_errors_in_swapped_paths": 0,
+      "preview_request_mismatches_in_swapped_paths": 0
+    },
+    "variable_replies": {
+      "pairs": 544,
+      "full_transcript_differences": 544,
+      "speaker_word_differences": 0,
+      "backend_differences": 0
+    },
+    "standalone_output": [
+      "0",
+      "0",
+      "1/4",
+      "0"
+    ],
+    "scope": "Offline synthetic tests, archived records and manuscript listing. No new inference, participant study, independent review or Quint run."
+  },
+  "public_builds": [
+    {
+      "commit": "e76076ad6410db42a71d06c0c3178c14b3774ec0",
+      "url": "https://github.com/thinksyncs/thanks_is_matter-public/actions/runs/52910344485"
+    },
+    {
+      "commit": "01352b067cc936f663d306fb8122d4020098cad5",
+      "url": "https://github.com/thinksyncs/thanks_is_matter-public/actions/runs/52910473950"
+    }
+  ]
+}

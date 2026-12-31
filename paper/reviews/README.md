@@ -1,5 +1,7 @@
 # Independent AI reviews
 
+[Response and new tests in the 24-page edition](revision.md) · [Current PDF](../alphaxiv.pdf)
+
 **[Round 2 · 21-page revision](round2/README.md)** · [Carbon](round2/carbon.md) · [Astra](round2/astra.md) · [Follow-up tests](round2/checks.md) · [Technical precedents](round2/prior-art.md)
 
 The second round covers Proposition 3 and Tables 6–8. The reports and checks below concern the preceding edition.
@@ -8,7 +10,7 @@ The second round covers Proposition 3 and Tables 6–8. The reports and checks b
 
 31 December 2026 · [Archived PDF](reviewed/alphaxiv.pdf) · [Reviewed TeX](reviewed/alphaxiv.tex) · [Questions and inputs](method.json) · [Evidence checks](notes.md) · [日本語の要約](#日本語の要約)
 
-**Version note.** Both reviewers inspected the archived TeX and seven supporting files. The [current 21-page paper](../alphaxiv.pdf) incorporates the follow-up controls and a new mixed-destination test. Both additions postdate the first round. The original file names in [method.json](method.json) identify the review packet. The [old build record](build-cbce2ff.json) describes the archived PDF.
+**Version note.** Both reviewers inspected the archived TeX and seven supporting files. The [21-page paper](round2/reviewed/paper/alphaxiv.pdf) incorporates the follow-up controls and a new mixed-destination test. Both additions postdate the first round. The original file names in [method.json](method.json) identify the review packet. The [old build record](build-cbce2ff.json) describes the archived PDF.
 
 | Reviewer | Verdict | Main challenge |
 | --- | --- | --- |
@@ -35,7 +37,7 @@ python3 -B paper/reviews/probe_final_commit.py
 python3 -B paper/reviews/probe_observation.py
 ```
 
-The first command checks file integrity. The two probes use scripted replies. The revised paper reports both in Section 6.4, including the simulated rendering check in Table 8. See the [new build record](build-6dfb63e.json) for the replay.
+The first command checks file integrity. The two probes use scripted replies. The revised paper reports both in Section 6.4, including the simulated rendering check in Table 8. See the [21-page build record](build-6dfb63e.json) for the replay.
 
 ## 日本語の要約
 
