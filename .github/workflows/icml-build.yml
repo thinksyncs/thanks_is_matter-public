@@ -1,0 +1,25 @@
+name: Build the concise ICML-format paper
+on:
+  push:
+    branches: [build/icml-92d1a57]
+permissions:
+  contents: read
+jobs:
+  pdf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check official ICML author kit
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip -o "$RUNNER_TEMP/kit.zip"
+          sha256sum "$RUNNER_TEMP/kit.zip"
+          unzip -l "$RUNNER_TEMP/kit.zip"
+          unzip -p "$RUNNER_TEMP/kit.zip" '*icml2027.sty' | grep -inE 'preprint|accepted|submission|under review|requirepackage|anonymous|copyright|icmlauthor|institution|icmltitlerunning'
+          unzip -p "$RUNNER_TEMP/kit.zip" '*example_paper.tex' | head -115 || true
+          python3 -V
+          command -v pdflatex || true
+          command -v pdftoppm || true
