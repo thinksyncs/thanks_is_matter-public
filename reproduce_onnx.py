@@ -65,6 +65,7 @@ def main():
     parser.add_argument("assets", type=Path, help="tokenizer/configのディレクトリ")
     parser.add_argument("--please", action="store_true", help="Run only the exact please prefix test")
     parser.add_argument("--full", action="store_true", help="Include ID arrays in the please test")
+    parser.add_argument("--natural", action="store_true", help="Single-message input experiment")
     args = parser.parse_args()
 
     def read_json(name):
@@ -176,6 +177,20 @@ def main():
             "new_ids": new,
             "answer": tok.decode(new, skip_special_tokens=True),
         }
+
+    if args.natural:
+        from natural_qwen import run
+        metadata = {
+            "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+            "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+            "model_sha256": model_sha256,
+            "tokenizer_sha256": hashlib.sha256((args.assets / "tokenizer.json").read_bytes()).hexdigest(),
+            "numpy": np.__version__, "onnxruntime": ort.__version__, "tokenizers": tokenizers.__version__,
+            "providers": sess.get_providers(), "intra_op_threads": 2, "inter_op_threads": 1,
+            "greedy": True, "max_new_tokens": 20, "eos_token_ids": stop,
+        }
+        print(json.dumps(run(generate, metadata), ensure_ascii=False, indent=2))
+        return
 
     if args.please:
         from please_probe import run

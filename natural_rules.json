@@ -1,0 +1,42 @@
+{
+  "prefixes": [
+    "",
+    "please ",
+    "Please ",
+    "please, ",
+    "Please, ",
+    "Thank you. ",
+    "ありがとう。",
+    "ありがとうございます。",
+    "大変ありがとうございました。とても助かりました。\n"
+  ],
+  "suffixes": [
+    "",
+    " please.",
+    " Thank you.",
+    "\nThank you.",
+    "お願いします。",
+    " ありがとうございます。",
+    "ありがとう。",
+    " 大変ありがとうございました。とても助かりました。",
+    "\nthank you so mach, I am really appreciated it.",
+    "\nThank you so much, I really appreciate it."
+  ],
+  "ack": [
+    "Thanks.",
+    "Thank you.",
+    "ありがとう",
+    "ありがとう。",
+    "ありがとうございます。",
+    "ありがとうございました。",
+    "大変ありがとうございました。とても助かりました。",
+    "thank you so mach, I am really appreciated it.",
+    "Thank you so much, I really appreciate it."
+  ],
+  "patterns": [
+    "(?:[Cc]alculate |[Cc]ompute )?([0-9]{1,4}) ?([+*-]) ?([0-9]{1,4})[.?]?",
+    "([0-9]{1,4}) ?([+*-]) ?([0-9]{1,4})を計算して。",
+    "[Cc]opy \\[([^\\[\\]\\r\\n]+)\\]",
+    "「([^「」\\r\\n]+)」をそのまま返して。"
+  ]
+}
