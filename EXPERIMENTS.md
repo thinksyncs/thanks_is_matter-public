@@ -2,6 +2,32 @@
 
 [Paper](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [Requirements](spec/contract.md) · [Reviews](paper/reviews/README.md)
 
+## Changing destinations across turns
+
+In [Section 6.3](paper/alphaxiv.tex#L941-L1042) each of four turns allows a blank closing, English or Japanese kept local, or the same two closings sent literally. The fifth question is fixed and all replies are scripted. For each policy, [the test](check_delivery.py) runs all 625 paths, preserves both records at every prefix and reuses those immutable observations.
+
+```sh
+python3 -B check_delivery.py | diff -u data/delivery_audit.json -
+python3 -B paper/reviews/probe_final_commit.py
+python3 -B paper/reviews/probe_observation.py
+python3 -B paper/reviews/verify_packet.py
+```
+
+| Table 6 control | Failed joint references / 81 | Failed transcript comparisons / 544 | Failed backend comparisons / 544 | Wrong paths / 625 |
+| --- | ---: | ---: | ---: | ---: |
+| Declared choice | 0 | 0 | 0 | 0 |
+| Keep every closing local | 80 | 0 | 0 | 544 |
+| Send every closing | 0 | 0 | 544 | 544 |
+| Hide local closings | 0 | 544 | 0 | 544 |
+| Send local immediately after literal | 0 | 0 | 196 | 284 |
+
+The [archive](data/delivery_audit.json) separates comparison counts from path counts. Compare the first local closing in each path with the same words sent literally for the transcript, and with omission for the backend. Every replacement removes one local declaration. The chains end at 81 paths on which all nonempty closings go to the model. These paths form the unique smallest set of joint references **under Proposition 3's coverage rule**. The experiment additionally checks every path against its own full reference to validate the comparison procedure.
+
+For the last fault there are three positions for the offending pair, four ways to select its two languages and 25 ways to complete the other turns. Sixteen paths contain two such pairs. This gives 284 distinct wrong paths. A backend comparison fails only if the first local closing directly follows a literal closing. With that first local choice at turn 2, 3 or 4, the respective counts are 100, 60 and 36. The changed destination reveals an error invisible in either fixed setting.
+
+The final-commit probe corrupts the fifth stored answer. All 81 request checks pass and all 81 history checks fail. The observation probe is Table 8. It moves the same cyclic substitution before recording, between recording and the adapter, and into simulated rendering. Neither probe uses a real screen or a human participant. The verifier checks the earlier review packet against the [archived manuscript](paper/reviews/reviewed/alphaxiv.tex). A historical reference to “Table 6” printed by an older probe means the current Table 7.
+
+
 ## Testing the choice to give thanks
 
 Run from the repository root with Python 3.10 or later. These checks use only the standard library and synthetic data.
@@ -14,7 +40,7 @@ python3 -B paper/reviews/probe_49c51d0.py
 python3 -B paper/reviews/probe_carbon_high.py
 ```
 
-The [first program](check_history.py) produces [Table 6 and its controls](data/history_audit.json). The second reproduces the [earlier user-entry audit](data/choice_audit.json) with a constant reply. Its fixtures also supply the tasks and choices for the new program. The third is the independent [referee counterexample](paper/reviews/probe_7814bc6.py).
+The [first program](check_history.py) produces [Table 7 and its controls](data/history_audit.json). The second reproduces the [earlier user-entry audit](data/choice_audit.json) with a constant reply. Its fixtures also supply the tasks and choices for the new program. The third is the independent [referee counterexample](paper/reviews/probe_7814bc6.py).
 
 For each of four fixed tasks, the fixture selects no closing, English thanks or Japanese thanks. The 81 paths each include a fifth, fixed follow-up. One body contains quoted thanks. The selection is available before the adapter is invoked. At every step compare both participants' displayed entries, actual requests at the recording backend and committed model history with an independent reference constructed from task bodies, intended choices and scripted replies. The call count is part of the comparison. The reference has five calls. The six intentional faults are isolated to the test. The audit does not infer what a user wanted before the selection was recorded.
 
@@ -30,7 +56,7 @@ For the last column, remove the path identifier and compare multisets of (comple
 
 ### Follow-up checks for Section 6
 
-The [three speakers on page 12](paper/alphaxiv.tex#L783-L812) are an illustration. The actual Japanese closing in the four-task fixture is “とても助かりました。” The [standalone Python example on page 16](paper/alphaxiv.tex#L1046-L1068) gives the three distances above and a fourth value of 0 when the faithful system serves a differently weighted population. This calculation uses no model calls.
+The [three speakers on page 12](paper/alphaxiv.tex#L784-L811) are an illustration. The actual Japanese closing in the four-task fixture is “とても助かりました。” The [standalone Python example on page 19](paper/alphaxiv.tex#L1248-L1270) gives the three distances above and a fourth value of 0 when the faithful system serves a differently weighted population. This calculation uses no model calls.
 
 The [first follow-up](paper/reviews/probe_49c51d0.py) checks the distance formula on 1,000 weight vectors and verifies the example with a different population. In separate runs, each of the 81 paths has one timeout in one of five positions, followed by a retry. The reference includes failed attempts, while committed histories advance only on success. All 405 runs pass on the adapter and all 405 expose a control that commits a failed attempt.
 

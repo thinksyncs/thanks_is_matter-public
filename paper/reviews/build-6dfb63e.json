@@ -1,0 +1,143 @@
+{
+  "source_commit": "6dfb63e537436367aa773bf623d1941937c45d66",
+  "source_path": "paper/alphaxiv.tex",
+  "source_blob": "b302576a487a10043b15d774cd5c2570c204fa38",
+  "source_sha256": "4781da55a815d8b2b9baa8fc421f25d9c0eee2dbc80784c21fadc69de77883a6",
+  "pdf_path": "paper/alphaxiv.pdf",
+  "pdf_blob": "76710c9c53b6196509f0ab092e6b524d84fc3379",
+  "sha256": "882aa22fb9bfb705f453156ad9fc52755ede593a8cba45c88bbfce21ef9b2387",
+  "engine": "pdfTeX 3.1415926-1.40.11 (TeX Live 2010), LaTeX2e 2015-10-01 patch 1",
+  "package": "texlive@1.2.0",
+  "integrity": "sha512-hcs+WC419GgfGfW2oBFbi3LUbRBef7KK+1bqywd2iVTeAyDpGduRetHiBK5vaNNtSUFdsxXbvr3yESAv1CDGrw==",
+  "runner": "paper/build.mjs",
+  "runner_blob": "c1942ccdbb6e394a856d34c508bba12a4eab56a4",
+  "source_date_epoch": 1798685400,
+  "build": "Codex Cloud ran pdfTeX twice in memory from the pinned source. Only file I/O was adapted for the read-only environment. The runner checks the pinned npm tarball, starts a fresh worker on each pass and passes the first auxiliary file to the second. The independently rendered delivery copy matched the Cloud SHA-256 in full, with no PDF edits.",
+  "argv": [
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-no-shell-escape",
+    "-output-format",
+    "pdf",
+    "alphaxiv.tex"
+  ],
+  "passes": 2,
+  "aux_stable": true,
+  "page_points": [
+    612,
+    792
+  ],
+  "bytes": 336181,
+  "pages": 21,
+  "aux_sha256": "afc25e79c03b0191c8d32bb8eb3d9206ce200e8198c007ee7810a252db87c35b",
+  "text_sha256": "656e6fd2941b6314e81ddc87d3b4bc795e627731bec79a88982144b775c1121c",
+  "references": 23,
+  "tables": {
+    "1": 4,
+    "2": 7,
+    "3": 9,
+    "4": 10,
+    "5": 11,
+    "6": 16,
+    "7": 16,
+    "8": 17
+  },
+  "fonts": 17,
+  "embedded": 17,
+  "to_unicode": 17,
+  "clipped": 0,
+  "unresolved": 0,
+  "missing_characters": 0,
+  "overfull": 0,
+  "underfull": [],
+  "qa": "Rendered all 21 pages. The title and abstract match the draft metadata after normalization. Section 6 opens on page 12. The Python example on page 19 matches the source on all nonblank lines after trimming. The author's statement on page 20 is unchanged. All 23 citation keys resolve to entries on page 21.",
+  "text_extraction": "pypdfium2 5.13.0 get_text_range() per page, remove CR, join pages with one LF and hash as UTF-8.",
+  "cloud_delivery": {
+    "source_sha256": "4781da55a815d8b2b9baa8fc421f25d9c0eee2dbc80784c21fadc69de77883a6",
+    "pdf_sha256": "882aa22fb9bfb705f453156ad9fc52755ede593a8cba45c88bbfce21ef9b2387",
+    "pdf_bytes": 336181,
+    "pdf_id": "08CAE2256B75C2F77753E46C9A3264F6",
+    "aux_sha256": "afc25e79c03b0191c8d32bb8eb3d9206ce200e8198c007ee7810a252db87c35b",
+    "aux_stable": true,
+    "warnings": [],
+    "pages": 21,
+    "node_version": "v24.22.3"
+  },
+  "audit_replay": {
+    "source_commit": "6dfb63e537436367aa773bf623d1941937c45d66",
+    "files": [
+      [
+        "courtesy.py",
+        "ca91dcd759c7174363dddf903a45703b76a95cda"
+      ],
+      [
+        "check_choice.py",
+        "570725b0176c03fc4742120a97f8dff71fb0d80e"
+      ],
+      [
+        "check_delivery.py",
+        "9d2ec02a5e3503d3646c61e2ee16acd4ba9c9b67"
+      ],
+      [
+        "check_history.py",
+        "5916cd371d690489e328f410f3a2773681eac3a1"
+      ],
+      [
+        "paper/reviews/probe_final_commit.py",
+        "494b50ba4193c0e720d982678285664129a968da"
+      ],
+      [
+        "paper/reviews/probe_observation.py",
+        "108cda7c958834be2c98694f90a1e8fae44fcc3f"
+      ],
+      [
+        "data/history_audit.json",
+        "9780282bcbf1b449f39e320d4beb168a869988b9"
+      ],
+      [
+        "data/delivery_audit.json",
+        "7f975d3991dcff44e3bb302861d28a18544674de"
+      ]
+    ],
+    "environment": "Codex Cloud, Python 3.12.14, in memory with fixed JSON fixtures and assertions enabled.",
+    "archive_match": {
+      "data/delivery_audit.json": true,
+      "data/history_audit.json": true
+    },
+    "paths_per_mixed_policy": 625,
+    "joint_anchors": 81,
+    "links_per_view": 544,
+    "after_literal": {
+      "failed_anchors": 0,
+      "failed_display_links": 0,
+      "failed_backend_links": 196,
+      "incorrect_paths": 284
+    },
+    "history_cycle_total_variation": {
+      "uniform": "0",
+      "one_orbit": "0",
+      "skew": "1/4"
+    },
+    "probe_exit": 0,
+    "probes": [
+      "paper/reviews/probe_final_commit.py",
+      "paper/reviews/probe_observation.py"
+    ],
+    "probe_output": [
+      "baseline {'display': 81, 'requests': 81, 'history': 81, 'all_three': 81}",
+      "corrupt_last_commit {'display': 81, 'requests': 81, 'history': 0, 'all_three': 0}",
+      "none internal passes 81 end-to-end passes 81",
+      "before_record internal passes 81 end-to-end passes 0",
+      "after_record internal passes 0 end-to-end passes 0",
+      "render internal passes 81 end-to-end passes 0"
+    ],
+    "standalone_exit": 0,
+    "standalone_output": [
+      "0",
+      "0",
+      "1/4",
+      "0"
+    ],
+    "scope": "Synthetic checks for Section 6, including the two post-review controls, and the manuscript's Python listing. No new model evaluations, human study or Quint runs."
+  }
+}

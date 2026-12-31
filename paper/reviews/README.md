@@ -1,6 +1,8 @@
 # Two independent AI reviews of the 18-page preprint
 
-31 December 2026 · [Reviewed PDF](../alphaxiv.pdf) · [TeX](../alphaxiv.tex) · [Questions and inputs](method.json) · [Evidence checks](notes.md) · [日本語の要約](#日本語の要約)
+31 December 2026 · [Archived PDF](reviewed/alphaxiv.pdf) · [Reviewed TeX](reviewed/alphaxiv.tex) · [Questions and inputs](method.json) · [Evidence checks](notes.md) · [日本語の要約](#日本語の要約)
+
+**Version note.** Both reviewers inspected the archived TeX and seven supporting files. The [current 21-page paper](../alphaxiv.pdf) incorporates the follow-up controls and a new mixed-destination test. Neither reviewer assessed Proposition 3 or that experiment. The original file names in [method.json](method.json) identify the review packet. The [old build record](build-cbce2ff.json) describes the archived PDF.
 
 | Reviewer | Verdict | Main challenge |
 | --- | --- | --- |
@@ -27,7 +29,7 @@ python3 -B paper/reviews/probe_final_commit.py
 python3 -B paper/reviews/probe_observation.py
 ```
 
-The first command checks file integrity. The two probes use scripted replies and belong to the follow-up, outside Table 6.
+The first command checks file integrity. The two probes use scripted replies. The revised paper reports both in Section 6.4, including the simulated rendering check in Table 8. See the [new build record](build-6dfb63e.json) for the replay.
 
 ## 日本語の要約
 
@@ -37,4 +39,4 @@ The first command checks file integrity. The two probes use scripted replies and
 - **Carbon** は、「必要な非合理性」という表現を外しても定理と検査が成立すると指摘した。独自性の候補として、本人が指定した範囲に従う処理と、選択・表示・実際の送信・確定履歴を各段階で照合する検査を組み合わせた点を挙げた。
 - **検証結果**として、選択の記録前や表示用の文字列を作る段階で文末を変更すると、内部検査が81通りすべてに合格しても、元の選択と最終表示の一致は0通りになった。これは合成試験であり、実際の画面や人の意思を測った結果ではない。
 
-[照合結果と修正案](notes.md)では、入力トークンと総トークンの違い、礼儀が余分に見える評価条件、利用者の選択を確認できる範囲を分けている。査読対象のPDFと表6は変更していない。
+[照合結果と修正案](notes.md)では、入力トークンと総トークンの違い、礼儀が余分に見える評価条件、利用者の選択を確認できる範囲を分けている。査読対象の18ページ版は上記リンクに保存した。この旧版の表6は改訂版の表7にあたる。改訂版の命題3と625通りの検査は両査読の後に追加した。

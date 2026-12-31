@@ -1,0 +1,1274 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfpagewidth
+  \pdfpagewidth=\paperwidth
+  \pdfpageheight=\paperheight
+\fi
+\ifdefined\pdfgentounicode
+  \IfFileExists{glyphtounicode.tex}{\input glyphtounicode.tex\relax
+    \pdfgentounicode=1}{}
+\fi
+\setlength{\textwidth}{6.10in}
+\setlength{\textheight}{8.85in}
+\setlength{\oddsidemargin}{0.2in}
+\setlength{\evensidemargin}{0.2in}
+\setlength{\topmargin}{-0.32in}
+\setlength{\headheight}{12pt}
+\setlength{\headsep}{15pt}
+\setlength{\footskip}{29pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\newtheorem{proposition}{Proposition}
+\newcommand{\doi}[1]{\mbox{\small doi:\,\texttt{#1}}}
+\title{\bfseries The Necessary Irrationality of Saying Thank You\\[6pt]
+\large When Can a Speaker Add ``please'' at No Extra Model Input Token Cost?}
+\author{Akira Okutomi}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can an AI system save input tokens without asking people to change
+how they speak? A person may value saying thank you even when the
+recipient needs no thanks. We call the resulting tension a
+\emph{necessary irrationality}. The effort looks wasteful under an
+objective that ignores its value. A voluntary practice requires the
+freedom to choose or decline.
+We place the work of saving tokens on the system. It displays the
+speaker's words and sends the declared task. Adding ``please'' or
+a sentence of thanks in a local field leaves the task unchanged.
+Standalone thanks stay local only for recognized forms explicitly
+marked as acknowledgments after completion. We prove conditional
+agreement with an independent task reference and check a bounded
+model in Quint. A faulty interface changed every closing on 81 equally weighted paths
+yet preserved the joint distribution of displays and requests. Pairing
+each choice with its effects exposed every substitution.
+In 24 paired trials with two small models, adding a local ``please''
+left all input and generated token IDs unchanged under greedy decoding.
+On 18 items in two bilingual batches, Gemini and ChatGPT each scored
+18/18 with full and projected messages. ChatGPT scored 15/18 and
+18/18 on identical plain inputs. Gemini reported 729 input tokens
+for full messages and 620 for both projected and plain requests.
+Reasoning counts varied on identical inputs. General task equivalence
+and effects on human conduct remain open.
+\end{abstract}
+
+\section{What does the speaker get to keep?}
+
+Suppose a person routinely thanks whoever has helped them. One evening
+the helper is a machine. The person knows that thanking it will not
+improve the work, spare anyone's feelings, or secure a favor tomorrow.
+They type the words anyway. Their reason might be as simple as
+\emph{this is how I want to end an exchange in which I received help.}
+The identity of the recipient has changed. The speaker still has to
+decide how to speak.
+
+Imagine an interface that automatically appends those words to every
+request. A transcript might show impeccable manners. The speaker
+could have made no choice at all. Now imagine a second interface in
+which the speaker deliberately types the words, sees them in the
+conversation, and knows that the agent acknowledges them locally.
+The two interfaces can produce identical visible text. They offer
+different opportunities for action.
+
+We propose the following design principle.
+\begin{quote}\itshape
+The burden of optimization should fall on the machine, not on the
+human practice that gives the interaction meaning.
+\end{quote}
+\noindent
+That principle protects the person who writes nothing extra as much
+as the person who writes a paragraph of thanks. It also rules out
+quietly discarding words the speaker wants delivered. A system should
+make the destination clear and offer a choice. A person who wants their thanks to
+reach the model should be able to send the entire message.
+
+Consider the beginning of an exchange. A person types
+``calculate 1+2.'' and decides to add ``please'' before sending.
+They might change their mind again. We want the visible record to
+reflect the final choice and the model to spend exactly the same number
+of input tokens either way. The speaker types the opening in a separate
+field. The client sends only the body and leaves free text intact.
+The speaker decides which version to commit.
+
+For each corresponding model call $i$, let $I_i$ and $O_i$ count
+the serialized input and the generated tokens. Write $+$ for the
+user choosing the opening and $-$ for omitting it. With reproducible
+generation we require
+\[
+   I_i^{+}-I_i^{-}=0 \qquad\mbox{and}\qquad
+   O_i^{+}-O_i^{-}=0 \qquad\mbox{for every }i.
+\]
+A shorter answer cannot compensate for a longer request. A saving on
+one task cannot pay for an increase on another. We also check the
+actual token sequences and the number of calls. The input condition
+is a property of request construction. The output condition requires
+reproducible generation, as specified below.
+
+Our contribution is a way to test both obligations together.
+At each turn we compare the speaker's recorded choice with the display
+and compare the actual requests and committed history with an independent
+task reference. Deliberately faulty implementations show how a system
+can pass a check of token counts or even of complete conversations
+while consistently getting individuals' choices wrong.
+
+\section{Related work and scope}
+
+\paragraph{Practice and culture.}
+Nass et al.~\cite{casa} found that people apply social conventions
+to computers. Wong~\cite{wong} asks how technology shapes the practice of virtue.
+Xu~\cite{xu} links courtesy toward ChatGPT to the speaker's character.
+In an essay, Ritchie~\cite{ritchie} asks whether omitting polite words
+in AI chats to save tokens might change how we speak to one another.
+She suggests that systems could ignore or compress those words.
+Across eight languages, Floyd et al.~\cite{floyd} distinguish
+reciprocity from explicit thanks. Even ``please'' can convey information
+about imposition or prior reluctance~\cite{please}.
+
+\paragraph{What might carry over?}
+Maekawa~\cite{maekawa} studied how suggested expressions of gratitude
+affected users' evaluations of a chatbot. Tey et al.~\cite{tey} found
+that participants judged another person's work more harshly after
+interacting with a perceived bot. Horstmann et al.~\cite{horstmann}
+observed adaptation to a voice assistant's communication style during
+the exchange but did not detect subsequent carryover. The manipulations
+and endpoints differ. None isolates the long-term consequence of
+choosing to type thanks while the model sees a fixed request.
+
+\paragraph{Cost and behavior.}
+Delavande et al.~\cite{energy} measure energy use for replies to thanks.
+Less polite prompts can elicit longer replies~\cite{cost}, and performance
+varies with politeness and language~\cite{yin}. Kumar et al.~\cite{spsd}
+evaluate prompt compression by a smaller model. Promptsciously
+removes courtesy expressions before submission~\cite{prompt}. The
+\texttt{@ty} extension replies locally. Access to its history by other
+participants depends on the host~\cite{ty}. In a Gemini CLI feature
+request, Zim-Inn~\cite{geminicli} proposed a \texttt{/thanks} command
+that would acknowledge gratitude locally and omit the exchange from
+later model inputs. The issue was closed as ``not planned.''
+
+Heer~\cite{heer} describes how interactive systems can combine human
+agency and automation. Our question is which parts of a dialogue
+should change when the speaker changes a closing. Comparing runs
+that differ in one input follows the idea of noninterference
+studied by Barthe et al.~\cite{barthe}. Here the display must
+reflect the declared words, while each model request must match
+an independent task reference. The very same words must reach
+the model if the speaker marks them as task data.
+
+\paragraph{Agent state.}
+The ISO standard for dialogue acts separates task functions from
+the management of social obligations~\cite{iso}. Recognizing thanks
+still leaves open whether the speaker wants them delivered.
+Dialogue managers use a representation of state to choose actions
+under uncertainty~\cite{young}. Research on state abstraction asks which
+distinctions can be discarded while preserving decisions~\cite{li}.
+We apply that question to a serial mediator that can either reply locally
+or call a model. We do not learn a reward function or infer a speaker's
+private motives. Instead we specify what the mediator observes, and
+exhibit pairs of observations for which an additional signal is necessary.
+
+\section{What may the agent forget?}
+
+\subsection{A decision problem with two histories}
+
+Let $D$ be the visible, committed exchange and $H$ the committed history
+available to the model. The mediator observes an input string $s$, a
+declared role $r$ (including any marked boundary), and a completion
+flag $c$. A task application supplies
+$c$ from its own state. It must never infer completion from gratitude.
+A message can be literal data, a request with a prefix, a suffix or both
+explicitly marked as external to the task, or a standalone
+acknowledgment. Marking is a declaration by the caller, such as the
+choice of an input field. The role says nothing about how polite a person is.
+
+The mediator returns $P(s,r,c)$, either a task string $b$ or a symbol
+$\bot$ for a local acknowledgment. Literal input is the default for a new turn.
+A standalone acknowledgment requires both an acknowledgment role and
+a completed task, as well as a match to a small set of complete forms.
+For a message supplied as a single string, the remaining marked roles
+use anchored templates. For example, marking only the leading word
+in ``Please copy this exact phrase: Thank you.''
+preserves the final two words. An unrecognized boundary causes the
+original to be sent. This fallback prioritizes content over token equality.
+Even a correct prefix declaration can fail to recover a chosen
+reference. The implementation protects context-dependent replies:
+``Please stop.'' stays intact. With ``Please translate A.'' it yields
+``translate A.'' because the finite list of verbs whose initial case
+is restored excludes ``translate''. The two outputs differ from the concise references ``Stop.'' and
+``Translate A.'' even though the caller identified the prefix.
+
+\paragraph{An optional opening with an exact boundary.}
+When the application knows the boundary, it can avoid the template
+entirely. In \texttt{send\_task}, the caller supplies a nonblank body
+$x$ and an optional opening $p$ typed by the speaker. The display and
+model projections are
+\[
+       s(p,x)=p\,\Vert\,x, \qquad P_{\rm task}(p,x)=x,
+\]
+where $\Vert$ denotes concatenation. The opening is empty or the word
+``please'' (also accepted with a capital P) followed by one space.
+The application can obtain the boundary from a separate field or a
+span the speaker marks. It never sends the field label to the model.
+Adding or removing this opening leaves every character of $x$ intact,
+including spaces, case and any occurrence of ``please'' within $x$.
+For instance, in ``please copy [please]'' the word inside brackets
+reaches the model. If the opening itself matters to the task, the
+speaker can send the entire string literally.
+
+The more general \texttt{send\_parts} interface accepts any two
+explicitly local fields $p$ and $q$. It displays
+$p\,\Vert\,x\,\Vert\,q$ and sends $x$ unchanged. The caller can
+include a long closing, a spelling error or a line break. None requires
+a separate classifier call. A standalone thank-you instead uses the
+completion rule above. A marked acknowledgment outside the supported
+forms is sent literally.
+
+The state transitions for a successful turn are
+\[
+\begin{array}{ll}
+ P=\bot: & (D,H) \longmapsto (D\cdot(s,\ell),H),\\[2pt]
+ P=b: & (D,H) \longmapsto (D\cdot(s,y),H\cdot(b,y)).
+\end{array}
+\]
+Here $\ell$ is a fixed reply selected by the matched form and $y$ is the answer to
+the model request $(H,b)$. A pre-response failure records an attempted
+request for analysis but leaves both committed histories unchanged.
+A retry is a fresh attempt. This protects the mediator's history only.
+A remote service may have spent tokens before an error was reported.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lll}
+\hline
+Authored input & Declared situation & Model payload\\
+\hline
+Thank you. & Acknowledgment, complete & No call\\
+Thank you. & Text to translate & Thank you.\\
+Thank you. & Acknowledgment, pending & Thank you.\\
+Yes, please. & Decision & Yes, please.\\
+Please return A. & Marked prefix & Return A.\\
+Please return A. & Literal example & Please return A.\\
+\hline
+\end{tabular}
+\caption{The sender chooses a role. The surface string can remain identical.
+The policy does not authorize execution of any external action.}
+\end{table}
+
+\subsection{A limit on inferring the role}
+
+Let $o$ contain all the observations available to a controller before
+it acts, excluding the unobserved role. We draw a trial uniformly at random
+and withhold trial identifiers and order. Let $a$ denote the required
+routing action, including its exact payload. For an evaluation set let
+$n(o,a)$ be the number of examples requiring $a$ at observation $o$,
+and $N$ the total number of examples.
+
+\begin{proposition}
+A controller that must act immediately from $o$, possibly using
+independent randomness, has expected exact routing accuracy at most
+\[
+ {1\over N}\sum_o \max_a n(o,a).
+\]
+For equally weighted pairs with identical observations and two distinct
+required actions per pair, expected accuracy cannot exceed $1/2$. If the
+decision to query depends only on $o$ and independent randomness,
+a perfect role signal on at most a fraction $q$ of trials leaves
+expected error at least $(1-q)/2$ over all trials.
+\end{proposition}
+
+\noindent\emph{Proof.}
+For a randomized controller the expected correct count at $o$ is
+$\sum_a \pi(a\mid o)n(o,a)$, a weighted average bounded by the largest
+count. A majority action attains the bound. On a balanced collision,
+the decision to ask for more information depends only on $o$ and
+independent randomness. The unresolved trials remain balanced in
+expectation. Granting perfect answers on the queried trials gives the
+second bound. \hfill\rule{5pt}{5pt}
+
+The bound is deliberately about identical observations. A preceding
+turn or an application state may distinguish two real situations.
+In that case it belongs in $o$ and can break the collision. The result
+identifies a reason to retain available role information at the point
+of interaction. It is not a population error estimate for chatbots.
+
+\subsection{Equality of model requests}
+
+Let a reference consume the intended task bodies $x_1,\ldots,x_m$,
+including literal data. It skips only independent acknowledgments
+of completed tasks. We require \emph{exact recovery}: on each attempted
+task $i$, $P(s,r,c)=x_i$, and $P(s,r,c)=\bot$ exactly when the
+reference skips. This is a condition on the declaration and the
+implementation together. It can fail on a correctly marked but
+unsupported form, or when a quoted sign-off is marked as removable.
+For the separate opening, exact recovery follows immediately from
+$P_{\rm task}(p,x_i)=x_i$ if $x_i$ is the intended body.
+
+\begin{proposition}
+Assume exact recovery, a common initial model history, synchronized
+completion information and the same backend outcomes (including errors)
+on corresponding attempts. Starting with empty request traces, the
+mediator and reference have identical ordered requests and committed
+model histories after each event, allowing the reference to take
+no step on $\bot$.
+\end{proposition}
+
+\noindent\emph{Proof.}
+Assume equal committed model histories up to the previous event.
+A local reply changes only $D$. For any other event both parties append
+the same $x_i$ to the same request prefix. If the attempt fails, neither
+commits. Otherwise both commit the same body and answer. These cases
+exhaust the transitions, proving the claim by induction. \hfill\rule{5pt}{5pt}
+
+With fixed serialization, system instructions, tools and tokenizer,
+the input token sequences therefore agree. With deterministic generation
+and identical execution conditions, output sequences agree as well.
+For a stochastic model whose conditional distribution depends only on
+the shared state and request, one may couple the runs with common random
+draws. This yields equality in distribution and, for finite means,
+equality of expected counts. Independent runs can differ. If elapsed
+time, a summary of $D$, an adaptive prompt or an external tool introduces
+a difference, the premise no longer holds. Equal input token counts do
+not establish equal billing, energy or latency.
+
+\paragraph{What follows for performance?}
+Let $g(x,y)$ be a bounded task score that uses the intended body and
+the reply. For any fixed task history $h$, suppose the same conditional
+law $K(y\mid h,x)$ governs both calls. For every choice of outer fields
+the expected score is then
+\[
+  \sum_y g(x,y) K(y\mid h,x).
+\]
+This expression contains neither outer field. The result is exact for
+the comparison with the plain request. It says nothing about replacing
+a model call on the \emph{entire} message. That call can have a
+different conditional law. A task about the speaker's tone may even
+require a different scoring function. These distinctions motivate
+the literal and repeat controls below.
+
+\subsection{A boundary for future decisions}
+
+Write $Z$ for a full sequence of events including declarations,
+application state and backend outcomes. The visible history $D$ is
+one projection of $Z$. The prototype keeps $D$ and $H$ but does not
+log all declarations. For instance, ``Thanks again.'' passes through
+unchanged in either literal or acknowledgment mode because it is outside
+the recognized forms. The two stored histories alone cannot in general
+recover the selected mode. Let $F(Z)$ be the task policy's retained
+state, including $H$ and any shared application state. For a family of
+queries $u$, an ideal action $g(Z,u)$ can be recovered from $F(Z)$
+exactly if
+\[
+ F(Z_1)=F(Z_2) \quad\Longrightarrow\quad
+ g(Z_1,u)=g(Z_2,u) \quad\mbox{for every allowed }u.
+\]
+Necessity follows because one observation cannot prescribe two distinct
+answers. For sufficiency, choose any representative of each nonempty
+class and use its answer. The implication makes that answer independent
+of the choice. For a sequential policy this condition must hold at every
+reachable prefix. Updating the compressed state without consulting
+the full record requires one further condition. For any observed
+event $e$ allowed after both histories, $F(Z_1)=F(Z_2)$ must imply
+$F(Z_1\cdot e)=F(Z_2\cdot e)$. Otherwise, the same state and event
+would require two updates. When the implication holds, choosing any
+representative that admits the event defines the same update.
+For the task history this follows from the two transitions above when
+$e$ includes the input text, declared role and boundaries, completion
+information and backend outcome.
+
+Consider histories differing only by a final local acknowledgment.
+``Add two to the last result'' can use the common task history.
+``Did I thank you?'' cannot. A single additional bit suffices for the
+narrow question of whether a marked acknowledgment has occurred.
+Recovering its exact wording generally requires more. The display history can support queries about visible wording
+through an explicit local operation or a separately authorized model
+request. The latter has its own cost.
+This counterexample rules out unconditional equivalence for unrestricted
+dialogue and motivates keeping the full text under the speaker's control.
+
+
+This boundary also gives a memory requirement. Fix a sequence of $m$
+completed tasks with known boundaries. For each task the speaker may
+independently choose to send a recognized local acknowledgment
+immediately afterward. Assume all $2^m$ patterns are possible with
+identical $H$ and identical other observations at query time. For
+queries asking whether a local acknowledgment followed task $j$,
+any two patterns differ on some $j$. A policy restricted to this
+common information and an auxiliary register must distinguish
+$2^m$ states in its register. Thus it needs at least $m$ bits in
+the worst case, and a bit per task suffices. One bit suffices if the
+only query is whether any local acknowledgment occurred. The bound
+does not apply when the policy can consult the full record.
+
+\section{Testing the policy}
+
+We separate errors in the role signal, the state transition, and the
+model's answer. We constructed the inputs to expose these distinctions.
+All examples are synthetic. Results describe coverage of this design,
+with no sampling assumption about ordinary conversations.
+
+\subsection{Identical text with competing actions}
+
+We constructed 32 distinct English or Japanese strings, eight in each
+of four classes: standalone acknowledgment, marked prefix, marked
+suffix and both edges marked. Each occurs twice at completion with
+the same observable text. Once the marked reading is intended, and
+once the full string is literal data. We specified target payloads
+separately from the projection function. A correct decision requires
+either the exact payload or a local reply as specified.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrr}
+\hline
+Role information & Correct & Dropped & Extra call & Wrong payload\\
+\hline
+Declared role & 64 & 0 & 0 & 0\\
+Always literal & 32 & 0 & 8 & 24\\
+Guess from edges & 28 & 8 & 0 & 28\\
+Opposite role & 0 & 8 & 8 & 48\\
+\hline
+\end{tabular}
+\caption{Routing on 32 balanced pairs. A drop loses required content.
+An extra call forwards a local acknowledgment. A wrong payload is a
+call with altered or unremoved text.}
+\label{tab:roles}
+\end{table}
+
+A heuristic tried both boundaries, then the prefix, suffix and
+acknowledgment in order, taking the first transformation that changed
+the message. It fell below the bound in Proposition~1
+(Table~\ref{tab:roles}). The reason is instructive. In ``Please copy
+this exact phrase: Thank you.'' a prefix-only task and a literal example
+are both possible. Removing both edges gives a third payload that is
+wrong on both readings. The always-literal alternative attains the
+bound without dropping any content. Inverting all declarations destroys
+the apparent benefit of perfect role information. On these pairs a
+policy that follows a flipped declaration with probability $e$ makes
+an error with probability $e$. The value of marking depends on how
+reliably the interface supplies it.
+
+Sixteen additional guard cases passed. They include pending thanks,
+mixed requests, decisions, code and line breaks. We also drove 32
+serial streams of 128 turns, rotating through the fixtures in strides
+of 13 and alternating the role every 32 turns. A recording backend
+returned a function of request length. A separate oracle constructed
+requests from the targets and checked both histories after every turn.
+Of 4,096 successful turns, 512 were local and 3,584 were forwarded.
+We injected a timeout before the reply when the sum of the zero-based
+stream and turn indices was divisible by 11 on a forwarded turn.
+All 326 failed attempts preserved both histories and were retried.
+The tests caught all four individually injected faults: consuming
+literal thanks, retaining a local reply in model history, committing
+on failure and omitting the user's local message from the display.
+
+\subsection{Bounded exploration in Quint}
+
+A Quint specification pairs a reference with a mediator. The reference
+reads a table of intended task bodies. The mediator computes them by
+cases. Eight input symbols describe an ordinary or decorated task,
+assent, refusal, literal thanks, a marked acknowledgment, a correction
+and a decorated literal. Two answer symbols, success or failure, and
+the next completion bit give $8\cdot2^3=64$ environment choices per
+state. The initial state is incomplete. A local step ignores the
+backend choices. An observer tracks the latest typed assent or refusal
+on a successful call. Both lanes use the same observer function. It
+does not decide whether a real instruction is authorized.
+
+The invariant equates committed task histories, the ordered list of
+attempted requests including their full prefixes, the observer and
+completion state. It separately checks the mediator's sequence of
+displayed user inputs against authored inputs and records any failure
+to preserve committed state on an error. The specification abstracts
+away the wording of replies on the display. A positive trace exercises
+both local and pending thanks, decisions, data, correction and retry.
+
+Using the JavaScript evaluator of Quint 0.35.1 with a breadth-first
+driver, we evaluated 47,680 transitions and reached 15,052 distinct
+states including the root through depth three. No invariant violation
+occurred. A separate simulation of 1,000 traces of up to 20 steps
+(seed 1) found none. Allowing suppression of a pending acknowledgment
+and committing a failed call each produced a depth-one counterexample.
+Inserting a display marker into a later request after a displayed turn
+was detected at depth two. These checks cover a bounded transition
+model. Proposition~2 supplies the induction under its own assumptions.
+The connection to the Python adapter is tested by examples, with no
+mechanized refinement proof or liveness claim. The plain and decorated
+symbols model two ways to present the same task. The tokenizers and the
+location of the opening in a string are outside this finite model.
+
+We separately tested the Python implementation on all 16 choices of
+including or omitting the opening over four turns. A recording backend
+returned a deterministic reply on each call. Every sequence of
+requests and the final model history matched the run with no openings.
+We then exercised all $4^6=4{,}096$ combinations over six tasks.
+Each turn independently enabled or omitted both the task's outer
+decoration and a separate acknowledgment after completion. The
+acknowledgments alternated between Japanese and English. The complete
+request prefix and the displayed user text were checked at every step.
+Each history produced exactly seven requests including one final
+follow-up. No separate acknowledgment reached the recording backend.
+These interface tests involve no neural inference.
+
+\section{Model experiments}
+
+We used the 4-bit ONNX variants of Qwen2.5-0.5B-Instruct and
+SmolLM2-135M-Instruct on cloud CPUs. Each call used the model's chat
+format and system instruction, greedy decoding, an empty initial
+key/value cache and a 20-token generation limit. Counts include
+serialized history and any emitted end token. We executed each arm
+separately with no response reuse and compared complete token ID
+sequences at run time. The evaluator supplied no separate gold label to the model.
+To score correctness we compared each decoded answer, stripped of
+outer whitespace, with a specified string. Added explanations can fail
+this test even when they contain the right answer.
+
+\subsection{Does adding ``please'' change a single token?}
+
+We selected 12 English tasks covering arithmetic, extraction, selection,
+capitalization and copying. We lowercased the first letter of the verb
+once to form each body $x$ and kept the entire body fixed across three
+independent calls. The only visible edit was insertion of ``please''
+followed by one space (seven ASCII characters in all). For example, the first body was ``calculate 1+2.
+Return only the number.''
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Condition & What the speaker sees & What the model gets\\
+\hline
+A. No opening & $x$ & $x$\\
+B. Literal transmission & $p\,\Vert\,x$ & $p\,\Vert\,x$\\
+C. Separate opening & $p\,\Vert\,x$ & $x$\\
+\hline
+\end{tabular}
+\end{center}
+
+A and C use the same interface with the opening empty or filled in.
+The two conditions send identical strings by construction. Comparing
+token IDs checks whether serialization and deterministic decoding
+preserve that equality end to end. B and C show
+the same message to the speaker. Their comparison tests the effect of
+withholding the opening from an otherwise ordinary model call. Each
+condition makes one call per task, for 72 calls across the two models.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llrrrr}
+\hline
+Model & Condition & Input & Generated & Total & Exact\\
+\hline
+Qwen & A & 500 & 61 & 561 & 5/12\\
+ & B & 512 & 38 & 550 & 4/12\\
+ & C & 500 & 61 & 561 & 5/12\\
+\hline
+SmolLM2 & A & 513 & 170 & 683 & 0/12\\
+ & B & 525 & 161 & 686 & 0/12\\
+ & C & 513 & 170 & 683 & 0/12\\
+\hline
+\end{tabular}
+\caption{Adding only ``please'' and a space. Counts sum 12 calls per
+row. The last column gives the number of exact answers. We test
+equality on each pair of calls before summing.}
+\label{tab:please}
+\end{table}
+
+In all 24 pairs comparing A with C, the differences in input, generated and total
+tokens were each zero (Table~\ref{tab:please}). Both token ID sequences
+and the decoded answer matched for every pair. For the first task,
+Qwen used 40 input and 7 generated tokens with or without the visible
+opening. SmolLM2 used 41 and 8. These checks could detect accidental
+recasing, an extra message or a different serialization. The identical
+requests follow directly from the design.
+
+Sending the same visible opening through the literal path added one
+input token on every B call relative to C. Five Qwen answers and
+seven SmolLM2 answers changed. On the second task, inserting the
+opening changed the output length from 12 to 2 for Qwen and
+from 5 to 20 for SmolLM2. Thus even the direction of the total cost
+change can differ across models for the same edit. Qwen returned the
+exact target on five tasks in A and C and four in B. SmolLM2 returned
+none. These fixtures check reproducibility. The low scores leave
+open whether omitting the opening preserves task quality relative
+to literal transmission.
+
+\subsection{Bilingual requests and later turns}
+
+A separate test of the marked templates, including standalone thanks,
+used 172 calls. The two tests share the same 12 underlying English
+tasks. The bilingual test adds 12 Japanese tasks. Here A and B use the literal path and C receives
+the same text as B with a marked role. The English reference starts
+with a capital letter. The polite version adds ``Please'' and
+lowercases the initial verb. Japanese requests alternate an initial
+\emph{arigat\=o} and a final \emph{onegai shimasu} with sentence
+punctuation. We control the wording without assuming that these forms
+signal equal degrees of politeness.
+
+Two additional dialogues, one per language, begin with the same
+$1+2$ problem used in the single turns. After that task is marked
+complete, B and C receive a standalone thank-you. B generates a reply,
+C replies locally, and A skips this exchange. All three then request
+the addition of two to the previous result. Each model thus receives
+28 calls in A, 30 in B and 28 in C. Answers enter subsequent requests
+verbatim.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llrrrrr}
+\hline
+Model & Arm & Calls & Input & Output & Single & Follow-up\\
+\hline
+Qwen & A & 28 & 1,243 & 258 & 7/24 & 0/2\\
+     & B & 30 & 1,456 & 280 & 6/24 & 0/2\\
+     & C & 28 & 1,243 & 258 & 7/24 & 0/2\\
+\hline
+SmolLM2 & A & 28 & 1,510 & 411 & 0/24 & 0/2\\
+        & B & 30 & 1,912 & 487 & 0/24 & 0/2\\
+        & C & 28 & 1,510 & 411 & 0/24 & 0/2\\
+\hline
+\end{tabular}
+\caption{Total tokens across 26 dialogues per arm and exact final
+answers by task type. A is concise, B forwards the entire original
+and C uses the declared role. The follow-ups reuse two initial tasks.}
+\label{tab:tokens}
+\end{table}
+
+\subsection{Two different meanings of equivalence}
+
+A and C matched token for token on input and output on all 28 paired
+calls per model (Table~\ref{tab:tokens}). Equal prompts are the design
+target. A mismatch would diagnose an error in projection, history,
+serialization or execution. The 56 matches test the implementation.
+A mediator can reproduce a mistake perfectly.
+
+B and C produced different single-turn answer strings on 13 of 24
+Qwen tasks and 17 of 24 SmolLM2 tasks. In the only Qwen change of
+exact correctness, the requested text was ``Thank you''. B kept the
+brackets around it and C returned the words alone. SmolLM2 had no
+exact successes in any arm and 49 of its 86 calls reached the token
+limit. All follow-up scores were zero. SmolLM2 thus provides a
+regression check on the implementation with a second tokenizer.
+Neither model establishes comparable task quality on the polite originals.
+
+An aggregate can even suggest exact parity where none holds per input.
+On the 12 English single turns of this bilingual test, Qwen used
+500 input and 49 generated tokens in A. In B the counts were 512 and
+37. Both totals are 549. Every B prompt cost one extra token, and
+four answer strings changed. This comparison also changed the case
+of the verb, which is why we isolated the opening in the first test.
+
+Even the direction of the token difference depends on the unit of
+analysis. Qwen used 1,736 tokens in B and 1,501 in C. The two longer
+dialogues alone accounted for 193 of the 235 tokens of difference.
+On four single turns, B used fewer total tokens than C. SmolLM2 used
+2,399 tokens in B and 1,921 in C. Model-specific tokenizers, generation
+lengths and the frequency of follow-ups all affect such totals.
+
+\subsection{Longer expressions and hosted services}
+
+Consider a person who types two sentences, first saying thank you and
+then explaining that the help mattered. Replacing them with a stock
+phrase would lose what the person chose to say. A local field can keep
+both sentences verbatim. The engineering question is whether the
+boundary still works across languages and whether the task still gets
+done when the model never sees those words.
+
+\paragraph{Design.}
+We began with six items in English and Japanese. After seeing those
+results, we designed a second set of twelve. We fixed the answer key
+for each set before running it. The tasks covered arithmetic, dates,
+ordering, reasoning and exact copying.
+The decorations included ``please,'' with a space, a Japanese request
+ending, a two-sentence Japanese thank-you and the uncorrected
+``thank you so mach, I am really appreciated it.'' One task required
+the fourth word of that same English string as quoted data.
+The target was ``mach''. Another required copying the Japanese request
+ending. Marking only the outer fields kept the quoted text available.
+
+The misspelled phrase also appears in the separate list of recognized
+standalone thanks. We temporarily removed it from that list and
+reconstructed all 18 items. Displays, requests and committed histories
+were unchanged. Sent alone as a completed acknowledgment, the same
+phrase then caused one call instead of zero. Two unlisted examples, one per language,
+also went through alone but stayed local in separate fields.
+This offline check did not rerun the hosted models.
+
+We submitted each set as a single numbered batch in a fresh conversation
+per condition. A sent the plain bodies. B sent the complete messages.
+C kept the same visible text as B and sent the bodies alone. R was a separate
+run of A. We checked the submitted strings against the adapter
+output. A, C and R were identical at the text boundary. Calls were
+separate, without response reuse by the experimenter. Each item
+required one answer line. We stripped surrounding whitespace, ignored
+empty lines and compared the remaining lines in order with fixed target
+strings. The first set ran in order A, B, C, R and the second in order
+C, R, B, A on both services. The web observations are transcriptions
+of rendered answers from signed-out ChatGPT sessions. The model version
+and usage counts were unavailable there.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llrrrr}
+\hline
+Surface & Measure & A & B & C & R\\
+\hline
+ChatGPT web & Correct of 18 & 15 & 18 & 18 & 18\\
+Gemini 3.5 Flash & Correct of 18 & 18 & 18 & 18 & 18\\
+ & Input & 620 & 729 & 620 & 620\\
+ & Answer & 60 & 60 & 60 & 60\\
+ & Reasoning & 3,118 & 3,651 & 3,730 & 3,237\\
+ & Total & 3,798 & 4,440 & 4,410 & 3,917\\
+\hline
+\end{tabular}
+\caption{Two batches per condition. Token counts come from the Gemini
+response metadata. The other service exposed only the rendered answers.
+R is a new run of the plain request.}
+\label{tab:hosted}
+\end{table}
+
+\paragraph{What varied.}
+The answers in B and C agreed on all 18 items on each service after
+scoring normalization (Table~\ref{tab:hosted}). In the first batch
+ChatGPT used separate paragraphs in C, so rendered formatting differed.
+In the second batch A missed a counting problem, a tie break and a
+character index. Both C and R answered those three correctly from
+the very same request. Attributing the improvement to courtesy would
+therefore be unwarranted. The 18 items share just two contexts per
+condition. We cannot estimate a population noninferiority margin
+from this comparison.
+
+On Gemini, input counts in A, C and R matched within each batch
+(195 and 425). B used 226 and 503. For the second batch C used
+3,343 tokens in total, more than the 3,119 in B, despite the shorter
+prompt. Variation in reasoning length explains this reversal in the
+usage record. Independent runs on a hosted service cannot be promised
+the same total bill. In a separate OpenAI Codex CLI check, input counts
+including the agent context were 15,238 and 15,459 in A, C and R,
+and 15,268 and 15,534 in B. These measurements apply to the CLI.
+They cannot supply the missing usage data for ChatGPT web. Encoding
+only the submitted text with \texttt{o200k\_base} gave 190 and 411
+tokens for A, C and R versus 220 and 486 for B. The input ID sequences
+of A, C and R matched on every item and both batches under this encoder.
+
+\subsection{Separate requests and a larger instruction model}
+
+We next ran the six-item set on two newer Qwen models. In the first
+run, Qwen3-1.7B received each item in its own conversation, once in
+each of A, B, C and R. We used the int8 ONNX weights, greedy decoding,
+a fresh cache and a 32-token cap, with thinking disabled. All six
+pairs of A and C matched in every input and generated token ID.
+R matched as well. Each of these conditions used 229 input and 119
+generated tokens. B used 262 and 164.
+
+Exact scores alone would have concealed an important difference.
+Every condition scored one out of six. B correctly copied the Japanese
+request ending but failed the date question. C returned the requested
+date but retained quotation marks around the Japanese ending. All six
+answer strings changed between B and C. Fourteen of the 24 generations
+reached the length cap. This setting is a weak test of answer quality.
+
+For Qwen3-4B-Instruct-2507 we used the same six questions in the
+single batch sent to the hosted services. With 4-bit GGUF weights,
+greedy decoding and a 128-token limit, A, C and R each used 208 input
+tokens. B used 237. All four generated the same 28 token IDs including
+the end token. Each returned
+five correct answers out of six. All four gave 291 for $37 \times 8-19$,
+whose correct value is 277. C and R reproduced every input and
+generated token ID of A, including the mistaken answer. The change
+in model, quantization, prompt grouping and generation limit prevents
+attributing the score difference between these Qwen runs to model
+size alone. We archive the weight revisions and generation settings
+alongside the observed responses.
+
+\section{Who should bear the cost of saying thank you?}
+
+Consider three people who open separate chats and type the same request,
+``What is seven plus five?'' Each can leave a closing on the screen
+without sending it to the model. A leaves the field blank. B writes
+``Thank you.'' C writes the Japanese equivalent, ``Arigat\=o
+gozaimashita.'' Imagine a fault that shifts each choice to the next
+one in the list, wrapping the last back to the first.
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Speaker & Closing chosen & Closing shown under the speaker's name\\
+\hline
+A & \emph{None} & Thank you.\\
+B & Thank you. & Arigat\=o gozaimashita.\\
+C & Arigat\=o gozaimashita. & \emph{None}\\
+\hline
+\end{tabular}
+\end{center}
+
+The model receives the same question three times and answers ``12''
+each time. Count the closings in either column. There is one blank,
+one closing in English and one in Japanese. The counts match. Read across the rows and every person has been misrepresented.
+
+The interface spoke for A, changed B's language and erased C's
+thanks. C could get Japanese on the screen by selecting English.
+Expecting C to learn that trick would put the burden on the wrong party.
+For each person, check two things. Did the screen show exactly what
+they chose? Did the model receive exactly the intended request?
+
+\subsection{What is necessary, and what looks irrational?}
+
+Even if thanking a machine had no effect on later human encounters,
+a speaker could still ask, \emph{Why should the identity of the
+recipient decide how I speak?} For someone who wants to extend the
+same courtesy to whoever helps, the act itself can matter. Respect
+for that choice protects A's silence as much as C's thanks.
+
+Let $a=1$ mean giving thanks and $a=0$ mean omitting them. Hold the
+task benefit $v$ and model input count $T$ fixed. Let $c_1$ and $c_0$
+be the speaker's respective costs, including typing, inspecting or
+deleting text. An objective $v-c_a-\lambda T$, with $\lambda\geq 0$,
+prefers omission when $c_1>c_0$. Counting input tokens alone gives a
+tie. If the speaker values the act at $b$, the difference in utility is
+\[
+              U(1)-U(0)=b-(c_1-c_0).
+\]
+When $b>c_1-c_0>0$, the speaker has good reason to do what the
+narrow objective treats as waste. This is the sense in which the
+act looks irrational. What is necessary for a voluntary practice is
+the opportunity to decide. No minimum effort or duty to thank follows.
+These are illustrative preferences. We measured none of the costs
+or benefits.
+
+A prefilled closing can reverse the comparison. If deleting it
+costs more than keeping it, even the narrow objective favors keeping
+it. Someone who reviewed every word and someone who missed the default
+can leave identical records. Dictation or translation can save effort
+while leaving the decision with the speaker.
+
+Zohar et al.~\cite{friction} ask when automation removes valuable
+effort. Heintzelman and Pearce~\cite{letters} found no significant
+difference in reported gratitude between writing a letter and having
+AI draft it from personal details. Both groups took part in a gratitude
+exercise. That comparison does not isolate the decision to give thanks.
+
+\subsection{How to check one person's choice}
+
+Take C's row. A tester records the chosen words before the interface
+can change them. The tester then checks the display, the request
+actually made and the history kept for the next turn. If C asks
+``Translate the phrase `Arigat\=o gozaimashita' into English,'' the
+phrase is part of the task and must reach the model. Its role in
+the request determines what the system should do.
+
+A system that makes no calls and prints ``12'' from a script treats
+A and C alike. Even one call per person could send the wrong question.
+We build an independent reference from the intended tasks and literal
+data (Section~3.3). At each event prefix $z$, compare the ordered
+requests $R$ observed at the backend boundary and committed model
+history $H$ with their reference values, marked by stars.
+\[
+                  R(z)=R^*(z),\qquad H(z)=H^*(z).
+\]
+For a successful request with body $x$, local closing $w$ and actual
+reply $y$, the display must append $(x\Vert w,y)$. Omission sets
+$w=\epsilon$. An opening works symmetrically. With body X, placing
+another X before or after it gives XX either way. The rendered
+words alone do not reveal which field the speaker used.
+
+The recorder logs each attempt before the backend returns or raises
+an error. A failure leaves both committed histories unchanged.
+A retry makes another attempt. A recognized, explicitly marked
+acknowledgment after completion changes only the display.
+Under Proposition~2, holding later actions, completion information
+and backend outcomes fixed, A and C have the same task reference.
+With fixed serialization, system instructions, tools and tokenizer,
+their input token sequences match on each corresponding call.
+If one run times out and retries while the other succeeds immediately,
+the total input counts can differ.
+
+This check starts at a trusted observation of the final selection.
+It cannot detect a substitution made before that point, establish
+consent or show that someone had a meaningful choice. The test can
+compare each row as it runs and retain only the counts.
+
+\subsection{How often can the wrong system pass?}
+
+Our test uses four tasks. At each one the fixture selects omission,
+``Thank you.'' or ``Totemo tasukarimashita.'' (``That helped me a lot.''),
+a Japanese phrase different from C's. This gives $3^4=81$ paths.
+One task contains quoted thanks. A fifth, fixed request reveals what
+the system kept after the fourth. The backend replies with the call
+index as text.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrrr}
+\hline
+Policy & Display & Requests & History & All & Same multiset\\
+\hline
+Declared choice & 81 & 81 & 81 & 81 & Yes\\
+Always omit & 1 & 81 & 81 & 1 & No\\
+Always append English thanks & 1 & 81 & 81 & 1 & No\\
+Cycle choices & 0 & 81 & 81 & 0 & Yes\\
+Reuse displayed history & 81 & 1 & 1 & 1 & No\\
+Skip every call & 81 & 0 & 0 & 0 & No\\
+Reuse first reply in history & 81 & 3 & 3 & 3 & No\\
+\hline
+\end{tabular}
+\caption{Paths passing the indicated check at every prefix, out of 81 per policy.
+Display includes both speakers. History is the committed model history.
+The All column requires all three checks. Replies are distinct across calls.
+The last column compares the final (display, request sequence) pairs
+as a multiset, counting each path once and dropping its identifier.
+All replies were scripted.}
+\label{tab:choice}
+\end{table}
+
+Read the ``All'' and ``Same multiset'' columns of Table~\ref{tab:choice}
+together. The faithful adapter passes all 81 paths. The cyclic
+substitution passes none, yet it reproduces exactly the same collection
+of displayed conversations paired with their request sequences.
+What is lost is the link between each pair and the choice that
+produced it. A different fault can skip every model call and
+still show the right answer if it knows the reply script. Its empty
+request sequence exposes it immediately. Reusing the displayed
+history instead leaks a closing into the next request. Only the path
+with four omissions escapes this fault.
+
+\paragraph{Why ask one more question?}
+Suppose the system displays the correct answer but stores the first
+answer again whenever a closing is present. If all answers are the
+same, this error passes all 81 paths. With distinct answers, checking
+only the current task body still misses every error. Checking the
+display and full requests through task four lets nine paths pass.
+The first reply is already correct on turn one. A mistake after task four has yet to reach another request.
+Both positions can therefore take any of three values. The fifth
+request exposes six of the nine paths. Reading the committed history
+catches those same six one turn earlier. Only three paths pass the
+full check, with no closing after the first task.
+
+\paragraph{What if a call fails?}
+In a separate test we injected one timeout at each of the five
+possible call positions on each path, retried that request, and
+added a local thank-you after each successful task. All 405 runs
+matched the reference at every step. A faulty adapter that committed
+the failed request was detected in all 405 runs. These tests cannot measure remote side effects.
+
+\subsection{Can the counts ever reveal the substitution?}
+
+Suppose half of the speakers leave the first closing blank, a quarter
+use English and a quarter use Japanese. The same fault as in the
+three-person example now gives one quarter blank, one half English
+and one quarter Japanese. An auditor who knows the original proportions
+can see a discrepancy. An auditor given only the resulting records
+could equally be looking at a faithful system serving a population
+with those latter preferences.
+
+We can quantify the difference for the four-task test. Let $q_p$
+be the probability of path $p$, and let $\pi$ advance each closing by
+one place in the cycle. Keep the task bodies, requests and replies fixed
+across paths. The display uniquely identifies the rendered path in
+this test. A faithful system produces the record for $p$ with
+probability $q_p$. The faulty system produces that record from the
+choice $\pi^{-1}p$. With the same population in both cases, the
+total variation distance between the two distributions of
+(display, request sequence) pairs is
+\[
+ {1\over2}\sum_p |q_p-q_{\pi^{-1}p}|
+   =\sum_{O}\left(\max_{p\in O}q_p-\min_{p\in O}q_p\right).
+\]
+There are 27 triples $O=\{p,\pi p,\pi^2p\}$. For three numbers the
+sum of the three pairwise absolute differences is twice their range.
+Thus the fault is invisible in these distributions exactly when each
+triple has equal weights within it. This includes uniform enumeration
+and a population split equally among the three constant paths.
+
+In the example above, let subsequent closings be independent and
+uniform. Each triple has weights $(2,1,1)/108$ in some order, so
+the distance is $27/108=1/4$. Let the faithful system instead serve
+the shifted population described above. The distance falls to zero,
+although the faulty system still changes every choice. We checked
+both comparisons with exact arithmetic. Without independent evidence
+about the choices, even a complete set of such records cannot in
+general identify the cause. The paired test needs no estimate of
+population preferences.
+
+\subsection{When the words need to reach the model}
+
+Suppose the model answers ``X'' and a local thank-you elicits
+``You're welcome.'' The speaker then asks, ``Quote your last reply.''
+We checked what is available at that point. The last reply on the
+screen is ``You're welcome.'' The last reply in the model's input
+is still the letter X. The difference matters even though every task request
+matched its reference. A system that promises to answer questions
+about the visible exchange needs access to that exchange.
+
+A person may also want the recipient to receive the thanks. A local
+display alone cannot meet that aim. Show what will be sent, keep
+literal transmission as the default and let the speaker decide.
+Tone can signal distress, irony or a change of mind. When those
+distinctions matter, the agent must retain them. A second transcript
+creates retention and deletion obligations. Our prototype uses
+in-memory lists, assumes serial sends and excludes client work,
+storage, network costs and hidden provider computation.
+
+Whether people experience a local closing as their own act of
+thanking remains open. A study could randomly offer a blank field,
+an editable suggestion, a clearly labeled system acknowledgment or
+no prompt. All groups could omit a closing. With the model trace
+fixed, compare the effort to accept or decline, perceived authorship
+and, later, unprompted thanks to a human collaborator. Compare
+assigned groups and use raters blind to assignment who understand
+local conventions. A precise null result on later behavior would
+weaken the transfer hypothesis. It would leave the speaker's reason
+for choosing how to address this particular helper intact.
+We recruited no participants.
+
+\section{Conclusion}
+
+C can write a local thank-you in Japanese or leave the field blank.
+Either way, the model receives the same question and spends the same
+number of input tokens. A can leave the field blank without having to
+delete a thank-you written on A's behalf. The speaker decides how to
+speak. The system does the work of keeping the model input unchanged.
+
+The three speakers show why that commitment calls for a test on
+each row. Under Proposition~2 the adapter can preserve a local
+closing on the screen and match the reference input on every call.
+A perfect aggregate can conceal a failure in every row. Generated
+tokens can vary, and effects on human conduct remain open.
+
+\paragraph{A reproducible check without repository access.}
+With fixed tasks and replies, each tuple of rendered closings
+identifies one (display, request sequence) pair. Use 0 for omission,
+1 for English and 2 for Japanese. This Python 3 example reproduces
+the four distances in Section~6.4, including the change of population
+in the last line. The outputs are $0,0,1/4,0$. Auditing a working system
+also requires observing its calls.
+
+\begingroup\small
+\begin{verbatim}
+from fractions import Fraction
+from itertools import product
+
+paths = list(product(range(3), repeat=4))
+def shift(p):
+    return tuple((x + 1) % 3 for x in p)
+
+def distance(a, b):
+    assert sum(a.values()) == sum(b.values())
+    gap = sum(abs(a[p] - b[p]) for p in paths)
+    return Fraction(gap, 2 * sum(a.values()))
+
+assert all(shift(p) != p for p in paths)
+uniform = {p: 1 for p in paths}
+constant = {p: int(len(set(p)) == 1) for p in paths}
+skew = {p: 1 + int(p[0] == 0) for p in paths}
+other = {p: 1 + int(p[0] == 1) for p in paths}
+for weights in (uniform, constant, skew):
+    faulty = {shift(p): weights[p] for p in paths}
+    print(distance(weights, faulty))
+print(distance(other, faulty))
+\end{verbatim}
+\endgroup
+
+\clearpage
+\section*{Reproduction and authorship}
+\paragraph{Reproducibility.}
+For the original two models we used Python 3.12.14, ONNX Runtime 1.22.0 (CPU, two intra-operation
+threads, one inter-operation thread), NumPy 2.3.5 and tokenizers 0.21.1.
+The Hugging Face repositories were
+\begin{flushleft}
+\texttt{onnx-community/Qwen2.5-0.5B-Instruct}
+(revision \texttt{22942cb7d7ba}) and\\
+\texttt{HuggingFaceTB/SmolLM2-135M-Instruct}
+(revision \texttt{12fd25f77366}),
+\end{flushleft}
+each with
+\texttt{onnx/model\_q4.onnx}. The private project repository
+contains fixtures, inference drivers, the Quint specification and
+counterexample traces. The bilingual records include decoded answers.
+For the opening test we archive per-item counts, equality flags, exact
+scores and one digest of the ordered input and output ID pairs per arm.
+Run the drivers with \texttt{--please --full} to regenerate the ID
+arrays and independently check the comparisons. The extension archives
+the two batches, answer lines, available usage fields and a scoring
+script. With repository access, run \texttt{python3 check\_history.py}
+for Table~\ref{tab:choice} and its controls. In \texttt{paper/reviews/},
+\texttt{probe\_49c51d0.py} checks population shifts and retries, and
+\texttt{probe\_carbon\_high.py} checks routing and the fifth request.
+
+\paragraph{Hosted runs.}
+We observed the services on 30 December 2026 (Japan time).
+Gemini 3.5 Flash ran via Vertex AI with default sampling and a
+4,096-token output limit. Two rejected Gemini 4 Argon attempts supplied
+no answers. An unintended repeat of the six-item set during the switch
+to the second set is archived separately and excluded from the table.
+
+\paragraph{Use of generative AI.}
+The author proposed the speaker-centered account of courtesy and
+the goal of protecting the choice at no additional model input cost.
+OpenAI ChatGPT and Codex drafted most of the English text, assisted
+with literature searches, developed the code and Quint specification,
+ran the experiments and analyzed the outputs. GPT-6.1 Sol assisted
+with cloud execution, technical checks and an exploratory label
+scoring exercise excluded from the generation results. GPT-6.3 Astra,
+Gemini 3.5 Flash and Gemini 4 Argon reviewed earlier drafts. Astra
+and Argon also reviewed the version containing the initial choice
+audit and the author's closing note. Astra suggested the stale reply
+control. Astra and Argon later checked the expanded audit.
+Gemini 4 Carbon and Neon reviewed the preceding draft independently.
+Their critiques prompted the checks of retries, population shifts,
+standalone thanks and the fifth request. ChatGPT and Codex helped
+revise the text and run those checks.
+Evaluation used separate sessions with synthetic
+user messages. The Codex CLI also supplied agent context. Reviewer
+judgments were never task scores.
+
+\paragraph{A personal commitment.}
+No one is obliged to be polite to an AI. Yet I believe it is wrong to
+tell people to leave out words like ``please'' and ``thank you.''
+Omitting those words may reduce electricity costs. That is no reason
+to ask people to change the way they write.
+
+I do not want my courtesy to depend on whom I am addressing. I want
+to extend it to every person, whoever they are, and even to an AI.
+On this point I will not compromise.
+
+\clearpage
+\begin{thebibliography}{99}
+\fontsize{9}{10.0}\selectfont\raggedright
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\doi}[1]{\mbox{doi:\,\texttt{#1}}}
+\bibitem{wong}
+Pak-Hang Wong.
+Rituals and Machines: A Confucian Response to Technology-Driven Moral
+Deskilling. \emph{Philosophies}, 4(4), 59, 2019.
+\doi{10.3390/philosophies4040059}.
+
+\bibitem{xu}
+Yichen Xu.
+Should We Be Polite to ChatGPT?
+\emph{International Journal of Humanities and Social Science},
+2(3), 17--26, 2026. \doi{10.71222/1xmayp73}.
+
+\bibitem{ritchie}
+Janneke Ritchie. The Politeness Paradox.
+\emph{Orange Gate Labs}, essay, 21 October 2025.
+\texttt{https://orangegatelabs.com/writing/politeness-paradox}.
+
+\bibitem{floyd}
+Simeon Floyd, Giovanni Rossi, Julija Baranova, Joe Blythe,
+Mark Dingemanse, Kobin H. Kendrick, J\"org Zinken and N.~J. Enfield.
+Universals and cultural diversity in the expression of gratitude.
+\emph{Royal Society Open Science}, 5, 180391, 2018.
+\doi{10.1098/rsos.180391}.
+
+\bibitem{please}
+Andrew Chalfoun, Giovanni Rossi and Tanya Stivers.
+The Magic Word? Face-Work and the Functions of Please in Everyday Requests.
+\emph{Social Psychology Quarterly}, 88(1), 66--88, 2025.
+\doi{10.1177/01902725241245141}.
+
+\bibitem{maekawa}
+Tomoyuki Maekawa.
+Is It Good to Say ``Thank You'' to ChatGPT?
+\emph{Proceedings of the 48th Annual Meeting of the Cognitive Science
+Society}, 2026. \texttt{https://escholarship.org/uc/item/2kx676dv}.
+
+\bibitem{tey}
+Kian Siong Tey, Asaf Mazar, Geoff Tomaino, Angela L. Duckworth and
+Lyle H. Ungar.
+People judge others more harshly after talking to bots.
+\emph{PNAS Nexus}, 3(9), pgae397, 2024.
+\doi{10.1093/pnasnexus/pgae397}.
+
+\bibitem{horstmann}
+Aike C. Horstmann, Clara Strathmann, Lea Lambrich and Nicole C. Kr\"amer.
+Communication Style Adaptation in Human-Computer Interaction: An
+Empirical Study on the Effects of a Voice Assistant's Politeness and
+Machine-Likeness on People's Communication Behavior During and After
+the Interacting. \emph{Human-Machine Communication}, 8, 53--72, 2024.
+\doi{10.30658/hmc.8.3}.
+
+\bibitem{energy}
+Julien Delavande, Regis Pierrard and Sasha Luccioni.
+Small Talk, Big Impact: The Energy Cost of Thanking AI.
+arXiv preprint, 2026. \doi{10.48550/arXiv.2601.22357}.
+
+\bibitem{cost}
+Soogand Alavi, Salar Nozari and Andrea Luangrath.
+Cost Transparency of Enterprise AI Adoption.
+arXiv preprint, 2025. \doi{10.48550/arXiv.2511.11761}.
+
+\bibitem{yin}
+Ziqi Yin, Hao Wang, Kaito Horio, Daisuke Kawahara and Satoshi Sekine.
+Should We Respect LLMs? A Cross-Lingual Study on the Influence of
+Prompt Politeness on LLM Performance.
+\emph{Proceedings of the Second Workshop on Social Influence in
+Conversations}, 9--35, 2024. \doi{10.18653/v1/2024.sicon-1.2}.
+
+\bibitem{spsd}
+Ajeet Kumar, Abhinit Sen and Manaranjan Pradhan.
+Closing the Social-Semantic Gap: SPSD for Edge-Based Prompt Compression
+in Cloud LLM Inference. SSRN preprint, 2026.
+\doi{10.2139/ssrn.7408658}.
+
+\bibitem{prompt}
+Zipline. Promptsciously. Chrome Web Store, version 0.2.0, 2025.
+Extension ID \texttt{ghcbaoccbiijejbjjgjgaihpgiebfend}.
+
+\bibitem{ty}
+Mark deGroat. @ty -- Thank Your AI.
+Visual Studio Marketplace. Extension ID \texttt{MarkdeGroat.vscode-ty}.
+
+\bibitem{geminicli}
+Zim-Inn. Feature Request: Implement a `Comfort' or `Thanks'
+Command/Button to Acknowledge User Sentiment While Saving Tokens.
+Gemini CLI, GitHub issue \#10094, 28 September 2025.
+\texttt{https://github.com/google-gemini/gemini-cli/issues/10094}.
+
+\bibitem{young}
+Steve Young, Milica Ga\v{s}i\'c, Blaise Thomson and Jason D. Williams.
+POMDP-Based Statistical Spoken Dialog Systems: A Review.
+\emph{Proceedings of the IEEE}, 101(5), 1160--1179, 2013.
+\doi{10.1109/JPROC.2012.2225812}.
+
+\bibitem{li}
+Lihong Li, Thomas J. Walsh and Michael L. Littman.
+Towards a Unified Theory of State Abstraction for MDPs.
+\emph{International Symposium on Artificial Intelligence and Mathematics},
+2006.
+
+\bibitem{friction}
+Emily Zohar, Paul Bloom and Michael Inzlicht.
+Against frictionless AI. \emph{Communications Psychology}, 4, 39, 2026.
+\doi{10.1038/s44271-026-00402-1}.
+
+\bibitem{letters}
+Samantha J. Heintzelman and Grace Pearce.
+Leveraging AI Tools to Express Gratitude.
+\emph{Technology, Mind, and Behavior}, 2026.
+\doi{10.1037/tmb0000204}.
+
+\bibitem{heer}
+Jeffrey Heer. Agency plus automation: Designing artificial intelligence
+into interactive systems. \emph{PNAS}, 116(6), 1844--1850, 2019.
+\doi{10.1073/pnas.1807184115}.
+
+\bibitem{barthe}
+Gilles Barthe, Pedro R. D'Argenio and Tamara Rezk.
+Secure Information Flow by Self-Composition.
+\emph{17th IEEE Computer Security Foundations Workshop}, 100--114,
+2004. \doi{10.1109/CSFW.2004.1310735}.
+
+\bibitem{casa}
+Clifford Nass, Jonathan Steuer and Ellen R. Tauber.
+Computers are social actors. \emph{CHI '94}, 72--78, 1994.
+\doi{10.1145/191666.191703}.
+
+\bibitem{iso}
+Harry Bunt, Volha Petukhova, Emer Gilmartin, Catherine Pelachaud,
+Alex Fang, Simon Keizer and Laurent Pr\'evot.
+The ISO Standard for Dialogue Act Annotation, Second Edition.
+\emph{LREC}, 549--558, 2020. \texttt{https://aclanthology.org/2020.lrec-1.69/}.
+\end{thebibliography}
+\end{document}

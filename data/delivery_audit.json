@@ -1,0 +1,38 @@
+{
+  "variable_turns": 4,
+  "paths": 625,
+  "anchors": 81,
+  "links_per_view": 544,
+  "policies": {
+    "none": {
+      "failed_anchors": 0,
+      "failed_display_links": 0,
+      "failed_backend_links": 0,
+      "incorrect_paths": 0
+    },
+    "keep_all_local": {
+      "failed_anchors": 80,
+      "failed_display_links": 0,
+      "failed_backend_links": 0,
+      "incorrect_paths": 544
+    },
+    "send_all": {
+      "failed_anchors": 0,
+      "failed_display_links": 0,
+      "failed_backend_links": 544,
+      "incorrect_paths": 544
+    },
+    "hide_local": {
+      "failed_anchors": 0,
+      "failed_display_links": 544,
+      "failed_backend_links": 0,
+      "incorrect_paths": 544
+    },
+    "after_literal": {
+      "failed_anchors": 0,
+      "failed_display_links": 0,
+      "failed_backend_links": 196,
+      "incorrect_paths": 284
+    }
+  }
+}

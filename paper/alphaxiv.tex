@@ -28,29 +28,28 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can an AI system save input tokens without asking people to change
-how they speak? A person may value saying thank you even when the
-recipient needs no thanks. We call the resulting tension a
-\emph{necessary irrationality}. The effort looks wasteful under an
-objective that ignores its value. A voluntary practice requires the
-freedom to choose or decline.
-We place the work of saving tokens on the system. It displays the
-speaker's words and sends the declared task. Adding ``please'' or
-a sentence of thanks in a local field leaves the task unchanged.
-Standalone thanks stay local only for recognized forms explicitly
-marked as acknowledgments after completion. We prove conditional
-agreement with an independent task reference and check a bounded
-model in Quint. A faulty interface changed every closing on 81 equally weighted paths
-yet preserved the joint distribution of displays and requests. Pairing
-each choice with its effects exposed every substitution.
-In 24 paired trials with two small models, adding a local ``please''
-left all input and generated token IDs unchanged under greedy decoding.
-On 18 items in two bilingual batches, Gemini and ChatGPT each scored
-18/18 with full and projected messages. ChatGPT scored 15/18 and
-18/18 on identical plain inputs. Gemini reported 729 input tokens
-for full messages and 620 for both projected and plain requests.
-Reasoning counts varied on identical inputs. General task equivalence
-and effects on human conduct remain open.
+Can a speaker say thank you without adding a model input token? The act can matter to the speaker even
+when the recipient needs no thanks. We call the tension a
+\emph{necessary irrationality}. Voluntary courtesy requires a choice.
+The act looks wasteful if an evaluator counts the effort but ignores
+its value. We turn this distinction into a design requirement.
+When speakers mark a closing as local, the transcript must preserve
+their words as if sent literally. With fixed outcomes, the model
+requests and committed history must match those obtained by omitting
+the closing.
+We prove which reference paths suffice and are necessary under a
+paired testing rule. Separately, we check a bounded routing
+model in Quint.
+In a synthetic test, a fault changed all four selected closings on each of 81 paths yet
+preserved the distribution of transcripts paired with requests.
+A second fault passed separate tests of local and literal use but
+misrouted 284 of 625 paths when both options were available.
+On two small models, adding a separate local ``please'' left input
+and generated token IDs unchanged in 24 greedy comparisons. In two
+bilingual batches Gemini and ChatGPT each scored 18/18 on both
+literal and projected requests. Total tokens could increase after
+projection. The cost of declaring a field, general task equivalence and
+human effects remain open.
 \end{abstract}
 
 \section{What does the speaker get to keep?}
@@ -89,7 +88,7 @@ They might change their mind again. We want the visible record to
 reflect the final choice and the model to spend exactly the same number
 of input tokens either way. The speaker types the opening in a separate
 field. The client sends only the body and leaves free text intact.
-The speaker decides which version to commit.
+The cost of making this choice remains unmeasured.
 
 For each corresponding model call $i$, let $I_i$ and $O_i$ count
 the serialized input and the generated tokens. Write $+$ for the
@@ -105,12 +104,13 @@ actual token sequences and the number of calls. The input condition
 is a property of request construction. The output condition requires
 reproducible generation, as specified below.
 
-Our contribution is a way to test both obligations together.
-At each turn we compare the speaker's recorded choice with the display
-and compare the actual requests and committed history with an independent
-task reference. Deliberately faulty implementations show how a system
-can pass a check of token counts or even of complete conversations
-while consistently getting individuals' choices wrong.
+The design principle changes what counts as a successful system.
+An agent that suppresses every closing can match every task request
+and still fail the speaker. We give a test that compares one local
+choice with two alternatives, sending the words and omitting them.
+We characterize the smallest set of reference conversations needed
+for this comparison and construct a fault that appears only when a
+speaker switches between destinations.
 
 \section{Related work and scope}
 
@@ -155,6 +155,7 @@ studied by Barthe et al.~\cite{barthe}. Here the display must
 reflect the declared words, while each model request must match
 an independent task reference. The very same words must reach
 the model if the speaker marks them as task data.
+Section~6 combines these obligations to test changes of destination.
 
 \paragraph{Agent state.}
 The ISO standard for dialogue acts separates task functions from
@@ -172,7 +173,7 @@ exhibit pairs of observations for which an additional signal is necessary.
 
 \subsection{A decision problem with two histories}
 
-Let $D$ be the visible, committed exchange and $H$ the committed history
+Let $D$ be the transcript committed for display and $H$ the history
 available to the model. The mediator observes an input string $s$, a
 declared role $r$ (including any marked boundary), and a completion
 flag $c$. A task application supplies
@@ -192,7 +193,7 @@ in ``Please copy this exact phrase: Thank you.''
 preserves the final two words. An unrecognized boundary causes the
 original to be sent. This fallback prioritizes content over token equality.
 Even a correct prefix declaration can fail to recover a chosen
-reference. The implementation protects context-dependent replies:
+reference. The implementation protects some context-dependent replies.
 ``Please stop.'' stays intact. With ``Please translate A.'' it yields
 ``translate A.'' because the finite list of verbs whose initial case
 is restored excludes ``translate''. The two outputs differ from the concise references ``Stop.'' and
@@ -803,98 +804,250 @@ C & Arigat\=o gozaimashita. & \emph{None}\\
 
 The model receives the same question three times and answers ``12''
 each time. Count the closings in either column. There is one blank,
-one closing in English and one in Japanese. The counts match. Read across the rows and every person has been misrepresented.
+one closing in English and one in Japanese. The counts match. Read across each row and the system has
+misrepresented every speaker.
 
 The interface spoke for A, changed B's language and erased C's
-thanks. C could get Japanese on the screen by selecting English.
-Expecting C to learn that trick would put the burden on the wrong party.
-For each person, check two things. Did the screen show exactly what
-they chose? Did the model receive exactly the intended request?
+thanks. C could select English to get Japanese. Teaching C that trick would put the burden on the wrong party.
 
-\subsection{What is necessary, and what looks irrational?}
+\subsection{From a reason to a requirement}
 
-Even if thanking a machine had no effect on later human encounters,
-a speaker could still ask, \emph{Why should the identity of the
-recipient decide how I speak?} For someone who wants to extend the
-same courtesy to whoever helps, the act itself can matter. Respect
-for that choice protects A's silence as much as C's thanks.
+Suppose C says, ``I want to thank whoever helps me. Why should I
+change the way I speak when the helper is a machine?'' Even if the
+habit never carried over to another human encounter, C would still
+have a reason to act here. For C, the value lies partly in choosing to speak. A program can supply the same words without giving C that
+decision. A can have just as good a reason to say nothing.
 
-Let $a=1$ mean giving thanks and $a=0$ mean omitting them. Hold the
-task benefit $v$ and model input count $T$ fixed. Let $c_1$ and $c_0$
-be the speaker's respective costs, including typing, inspecting or
-deleting text. An objective $v-c_a-\lambda T$, with $\lambda\geq 0$,
-prefers omission when $c_1>c_0$. Counting input tokens alone gives a
-tie. If the speaker values the act at $b$, the difference in utility is
+Let $a=1$ mean giving thanks and $a=0$ omitting them. Hold task
+benefit $v$ and model input count $T$ fixed. With effort $c_a$ and token price $\lambda\geq 0$,
+the objective $v-c_a-\lambda T$ prefers omission if $c_1>c_0$.
+Counting tokens alone gives a tie. If C values the act at $b$,
+the difference for C is
 \[
-              U(1)-U(0)=b-(c_1-c_0).
+                U(1)-U(0)=b-(c_1-c_0).
 \]
-When $b>c_1-c_0>0$, the speaker has good reason to do what the
-narrow objective treats as waste. This is the sense in which the
-act looks irrational. What is necessary for a voluntary practice is
-the opportunity to decide. No minimum effort or duty to thank follows.
-These are illustrative preferences. We measured none of the costs
-or benefits.
+When $b>c_1-c_0>0$, thanking is rational for C. It looks irrational
+only under the narrower objective. What is necessary for voluntary
+courtesy is the opportunity to choose, including the opportunity
+to decline. These are illustrative preferences, not measurements.
 
-A prefilled closing can reverse the comparison. If deleting it
-costs more than keeping it, even the narrow objective favors keeping
-it. Someone who reviewed every word and someone who missed the default
-can leave identical records. Dictation or translation can save effort
-while leaving the decision with the speaker.
+\paragraph{Why protect the choice before optimizing?}
+The same task and input count are consistent with $b$ on either
+side of $c_1-c_0$. A rule choosing one closing from those observations
+alone must disappoint at least one of two speakers with opposite
+strict preferences. That argument by itself leaves room for an
+optimizer that tries to learn each preference. Our premise gives the speaker the
+right to decide on this occasion, even if a prediction would be
+accurate. That is why silent substitution is unacceptable.
+
+The practical consequence is an order of decisions. First restrict
+the admissible designs to those that let the speaker choose and that
+honor each declaration. Then compare the costs of those designs.
+Savings on other requests cannot justify changing A's words.
+The phrase \emph{necessary irrationality} motivates this restriction.
+The same mathematics applies whenever authorship matters.
+
+Consider an editable default. If deleting a prefilled thank-you
+costs more than keeping it, the narrow objective favors keeping it.
+A common extra step can raise both $c_0$ and $c_1$ while disappearing
+from their difference. Thus even a perfectly faithful adapter can
+shift work onto both speakers. A comparison with ordinary typing
+must measure the effort to decline as well as the effort to accept.
 
 Zohar et al.~\cite{friction} ask when automation removes valuable
 effort. Heintzelman and Pearce~\cite{letters} found no significant
 difference in reported gratitude between writing a letter and having
 AI draft it from personal details. Both groups took part in a gratitude
-exercise. That comparison does not isolate the decision to give thanks.
+exercise. The choice to thank was outside that comparison.
 
-\subsection{How to check one person's choice}
+\subsection{What the interface and the agent owe the speaker}
 
-Take C's row. A tester records the chosen words before the interface
-can change them. The tester then checks the display, the request
-actually made and the history kept for the next turn. If C asks
-``Translate the phrase `Arigat\=o gozaimashita' into English,'' the
-phrase is part of the task and must reach the model. Its role in
-the request determines what the system should do.
+C might want the words to stay in the conversation, or might want
+the model itself to receive them. Those intentions can produce the
+same typed message. The destination therefore needs a separate signal.
+For a fixed task $x$ and a nonempty closing $w$ including its separator,
+there are three relevant instructions.
 
-A system that makes no calls and prints ``12'' from a script treats
-A and C alike. Even one call per person could send the wrong question.
-We build an independent reference from the intended tasks and literal
-data (Section~3.3). At each event prefix $z$, compare the ordered
-requests $R$ observed at the backend boundary and committed model
-history $H$ with their reference values, marked by stars.
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Choice & Attributed to the speaker & Sent as the current task\\
+\hline
+Omit & $x$ & $x$\\
+Keep local & $x\Vert w$ & $x$\\
+Send literally & $x\Vert w$ & $x\Vert w$\\
+\hline
+\end{tabular}
+\end{center}
+
+Read the middle row twice. For what the speaker said, compare it
+with the last row. For what reaches the model, compare it with the
+first. Neither comparison alone is enough.
+For instance, an agent that shows and forwards the entire message
+passes the wording check, while one that erases the closing everywhere
+passes the local input check.
+
+\paragraph{Before sending, expose the decision.}
+Allow a blank closing without requiring deletion. Keep unmarked
+text literal. Show the actual outgoing text. Let the speaker change it or
+its destination before committing. Keep system acknowledgments
+visibly separate from the speaker's words. These requirements follow
+from giving the speaker control. Matching a stored string cannot
+establish that control. The accompanying local demo previews the
+body to copy. The Python adapter accepts the caller's declaration
+and cannot enforce a preview. A prefilled field or a concealed
+destination can escape every check inside that adapter.
+
+\paragraph{After selection, preserve the attributed words.}
+Take the selected text from an observation independent of the
+component being tested. On success the transcript $D$ must append
+$(x\Vert w,y)$ for the local choice, with $y$ the actual reply.
+Check the rendered words separately if making a claim about a
+screen. Compare authored text without destination labels, so the
+interface can still make local and literal delivery visibly distinct.
+The same rule applies to an opening.
+
+\paragraph{At the backend, preserve the declared task.}
+Holding model input fixed for local words is a separate goal.
+Authorship by itself puts no upper bound on computation.
+Construct an independent reference from the declared tasks, including
+literal data. If C asks to translate ``Arigat\=o gozaimashita,'' the
+phrase must reach the model. For every event prefix $z$, compare the
+actual ordered requests $R$ and committed history $H$ with the reference values marked by stars.
 \[
-                  R(z)=R^*(z),\qquad H(z)=H^*(z).
+                     R(z)=R^*(z),\qquad H(z)=H^*(z).
 \]
-For a successful request with body $x$, local closing $w$ and actual
-reply $y$, the display must append $(x\Vert w,y)$. Omission sets
-$w=\epsilon$. An opening works symmetrically. With body X, placing
-another X before or after it gives XX either way. The rendered
-words alone do not reveal which field the speaker used.
+Record attempts before the backend can raise an error. A failure must leave
+both committed histories intact. Count each retry as a new attempt.
+An explicitly marked, recognized acknowledgment after completion
+changes only $D$. Under Proposition~2, with fixed
+serialization, tools, system instructions and tokenizer, corresponding
+local and omitted requests have identical input token sequences.
+An extra retry can increase the total.
 
-The recorder logs each attempt before the backend returns or raises
-an error. A failure leaves both committed histories unchanged.
-A retry makes another attempt. A recognized, explicitly marked
-acknowledgment after completion changes only the display.
-Under Proposition~2, holding later actions, completion information
-and backend outcomes fixed, A and C have the same task reference.
-With fixed serialization, system instructions, tools and tokenizer,
-their input token sequences match on each corresponding call.
-If one run times out and retries while the other succeeds immediately,
-the total input counts can differ.
+\paragraph{How much information does the decision require?}
+Fix the speaker's words with a closing at each of $m$ known positions.
+If each can be local or literal independently, the same authored
+text permits $2^m$ different outgoing sequences. Any rule that
+recovers them all from the text and a fixed-length side signal
+needs at least $m$ bits of side information. Otherwise two different
+sequences share a signal and the rule must fail on one. One bit per
+position suffices. This counts distinctions the system must receive,
+not keystrokes, prompt tokens or bits it must retain after sending.
+A field or a prior setting can carry the signal. Section~3.4 instead
+bounds memory for later questions about the past.
 
-This check starts at a trusted observation of the final selection.
-It cannot detect a substitution made before that point, establish
-consent or show that someone had a meaningful choice. The test can
-compare each row as it runs and retain only the counts.
+\newpage
+\subsection{Testing a change of destination across turns}
 
-\subsection{How often can the wrong system pass?}
+A speaker can send thanks to the model today and keep the next
+closing local. Testing a permanent setting misses this change of
+mind. We use four fixed tasks, one containing quoted thanks, and
+a fifth fixed request to expose the preceding history. Replies
+are the call numbers as text. Each variable turn has five options.
+Omit the closing, keep either of two closings local, or send
+either literally. We use ``Thank you.'' and ``Totemo tasukarimashita.''
+(``That helped me a lot.''), a different Japanese phrase from C's.
+This gives $5^4=625$ paths.
 
-Our test uses four tasks. At each one the fixture selects omission,
-``Thank you.'' or ``Totemo tasukarimashita.'' (``That helped me a lot.''),
-a Japanese phrase different from C's. This gives $3^4=81$ paths.
-One task contains quoted thanks. A fifth, fixed request reveals what
-the system kept after the fourth. The backend replies with the call
-index as text.
+\paragraph{Two comparisons for each local choice.}
+Consider $n$ variable turns with the same five options at each.
+Fix bodies, separators, successful outcomes and replies by turn. Each path yields two records. The first
+contains the transcript at every prefix. The second contains the
+request sequence and committed model history at every prefix.
+Save these records once per run. There are $3^n$ distinct intended
+records of each kind. At each turn the attributed closing is blank,
+English or Japanese. The delivered closing has the same three
+possibilities but can be blank when the attributed one is present.
+
+Call a path an \emph{anchor} if both its records are checked directly
+against an independent reference. For any other path, find the first
+local closing and keep every other choice fixed. To check the transcript, switch that
+closing to literal. To check the backend record, switch it to omission.
+Each comparison removes one local choice. Following either chain
+ends at a path containing only omissions and literal transmissions.
+
+\begin{proposition}
+For this test, suppose every intended record of each kind must have
+a directly checked representative, and each anchor checks both kinds
+on the same path. The unique smallest set of anchors consists of the
+$3^n$ paths without local closings. Checking these anchors and the
+two comparisons above for every other path certifies both records
+on all $5^n$ observed paths.
+\end{proposition}
+
+\noindent\emph{Proof.}
+Each anchor covers one transcript, so at least $3^n$ are needed.
+The paths without local closings cover every transcript and every
+backend record. Any set of this size that covers both must cover
+each exactly once. Count the nonblank closing positions across
+the resulting list of attributed strings and across the list of
+delivered strings. The totals agree because each list contains
+all ternary sequences once. On any one path the delivered count
+cannot exceed the attributed count. Each local choice makes it
+strictly smaller. Equality of the totals therefore excludes every
+local choice. Finally, along each chain the intended record stays
+fixed. Equality of the observed records propagates the independent
+check at the end of the chain back to the starting path.
+\hfill\rule{5pt}{5pt}
+
+This is a bound on joint references under the stated rule.
+All paths still run. For four turns the construction uses 81
+anchors and 544 comparisons per kind. Without anchors, withholding
+all literal closings would pass every comparison. The intended
+records come from the choices, independently of the implementation.
+Grouping the paths by observed output would make the test circular. A backend whose answers depend on the
+forwarded closing can change the transcript. In that setting the
+display comparison must isolate the user's words or supply controlled
+replies as here.
+
+\clearpage
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrr}
+\hline
+Policy & Anchors & Transcript & Backend & Wrong paths\\
+\hline
+Declared choice & 0 & 0 & 0 & 0\\
+Keep every closing local & 80 & 0 & 0 & 544\\
+Send every closing & 0 & 0 & 544 & 544\\
+Hide local closings & 0 & 544 & 0 & 544\\
+Send local after literal & 0 & 0 & 196 & 284\\
+\hline
+\end{tabular}
+\caption{Failures with both destinations available. The first column
+of counts covers 81 joint references. The next two count failed
+comparisons out of 544 each. The last column counts failures when
+all 625 paths are also checked directly.}
+\label{tab:mixed}
+\end{table}
+
+\paragraph{A fault that requires a switch.}
+The last control in Table~\ref{tab:mixed} sends a local closing
+whenever the immediately preceding turn sent a nonempty closing
+literally. It passes all 81 paths that use only local closings and
+omissions, and all 81 that use only literal closings and omissions.
+The two sets share the all-blank path. Yet 284 paths are wrong
+when the speaker can switch destinations. There are three possible
+positions for the offending adjacent pair, four language combinations
+and $5^2$ settings for the other turns. Occurrences can overlap in
+the count only at positions one and three, giving
+$3\cdot4\cdot25-16=284$.
+
+A backend comparison fails exactly when the first local closing
+immediately follows a literal closing. For first local turns two,
+three and four this gives $4(25+15+9)=196$. Changing an earlier
+local choice to omission leaves a later error in both runs.
+All faults were injected for this test.
+
+\subsection{What can an audit miss?}
+
+\paragraph{Losing the link to the person.}
+Return to the three speakers. Restrict the first four choices to
+omission and the two local closings. This subset has 81 paths.
+The driver records each selection and then deliberately rotates
+the closing before invoking the adapter. It compares observations
+with the original selection at every prefix.
 
 \begin{table}[ht]
 \centering\small
@@ -920,16 +1073,13 @@ All replies were scripted.}
 \label{tab:choice}
 \end{table}
 
-Read the ``All'' and ``Same multiset'' columns of Table~\ref{tab:choice}
-together. The faithful adapter passes all 81 paths. The cyclic
-substitution passes none, yet it reproduces exactly the same collection
-of displayed conversations paired with their request sequences.
-What is lost is the link between each pair and the choice that
-produced it. A different fault can skip every model call and
-still show the right answer if it knows the reply script. Its empty
-request sequence exposes it immediately. Reusing the displayed
-history instead leaks a closing into the next request. Only the path
-with four omissions escapes this fault.
+In Table~\ref{tab:choice} the cyclic substitution fails every path
+but reproduces the same collection of conversations paired with
+requests. Aggregation loses the link to the original choice. Another
+control knows the reply script and displays every correct answer
+without making a call. Its empty request sequence exposes the fault.
+Reusing the displayed history leaks the closing on the next request.
+Only the path with four omissions escapes.
 
 \paragraph{Why ask one more question?}
 Suppose the system displays the correct answer but stores the first
@@ -943,12 +1093,54 @@ request exposes six of the nine paths. Reading the committed history
 catches those same six one turn earlier. Only three paths pass the
 full check, with no closing after the first task.
 
+A further control stores the first answer in place of the fifth
+only after displaying the fifth correctly. All 81 paths pass every
+display and request check. None passes the history check. A later
+probe could reveal the fault, but there will always be a last reply
+that no subsequent request tests.
+
 \paragraph{What if a call fails?}
 In a separate test we injected one timeout at each of the five
 possible call positions on each path, retried that request, and
 added a local thank-you after each successful task. All 405 runs
 matched the reference at every step. A faulty adapter that committed
-the failed request was detected in all 405 runs. These tests cannot measure remote side effects.
+the failed request was detected in all 405 runs. Remote side effects were outside the test.
+
+\paragraph{Moving the observation point.}
+What if the initial record is already wrong? We repeated the same
+substitution at three locations. An outer test driver knows the
+original choice and checks the final text. The internal audit starts
+with the recorded choice and ends with the in-memory transcript.
+A simulated rendering step then produces the output strings.
+Table~\ref{tab:boundary} shows why the location matters.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}
+\hline
+Where the closing changes & Internal passes & Final text matches\\
+\hline
+No change & 81 & 81\\
+Before the selection is recorded & 81 & 0\\
+After recording, before the adapter & 0 & 0\\
+During simulated rendering & 81 & 0\\
+\hline
+\end{tabular}
+\caption{Paths passing at every prefix out of 81. The internal audit
+checks the transcript, actual requests and committed history. The
+outer test compares output text with the original synthetic selection.
+All four conditions preserve requests and committed model history.}
+\label{tab:boundary}
+\end{table}
+
+If the recorder first sees a blank, it expects a blank. If the
+renderer drops C's Japanese closing, the stored words still pass.
+For an interface claim, observe the confirmed selection before
+the component under test and compare it with the output the speaker
+can actually inspect. The test here manipulates strings. It provides
+no evidence about a physical screen or a person's understanding.
+An auditor can compare each pair during the test and retain only
+the counts.
 
 \subsection{Can the counts ever reveal the substitution?}
 
@@ -1008,39 +1200,49 @@ creates retention and deletion obligations. Our prototype uses
 in-memory lists, assumes serial sends and excludes client work,
 storage, network costs and hidden provider computation.
 
-Whether people experience a local closing as their own act of
-thanking remains open. A study could randomly offer a blank field,
-an editable suggestion, a clearly labeled system acknowledgment or
-no prompt. All groups could omit a closing. With the model trace
-fixed, compare the effort to accept or decline, perceived authorship
-and, later, unprompted thanks to a human collaborator. Compare
-assigned groups and use raters blind to assignment who understand
-local conventions. A precise null result on later behavior would
-weaken the transfer hypothesis. It would leave the speaker's reason
-for choosing how to address this particular helper intact.
-We recruited no participants.
+Two further tests address separate questions. To measure the burden
+on speakers, compare a conventional single text box with an explicit
+local field. Randomly assign the interface and ask participants to
+omit a closing, keep it local or send it. Record which choices each
+interface supports. On shared tasks measure time, corrections and
+whether participants can identify the outgoing message. On freely
+chosen turns measure perceived authorship. If people must spend more
+time or repeatedly misjudge delivery, the claim that the system has
+absorbed the work is weakened even when every internal check passes.
+Later unprompted thanks to a human collaborator could test transfer.
+A null effect there would leave C's reason for speaking today intact.
+
+For task quality, compare literal and projected polite requests on a
+pinned model. Use unbatched single- and multi-turn tasks, including
+cases where tone matters. Prespecify a loss margin, size the study
+for paired outcomes, allow adequate output lengths and report
+uncertainty and total tokens. A loss beyond the margin would challenge
+substitution for literal delivery while leaving plain-input equality
+intact. Neither study has been run.
 
 \section{Conclusion}
 
-C can write a local thank-you in Japanese or leave the field blank.
-Either way, the model receives the same question and spends the same
-number of input tokens. A can leave the field blank without having to
-delete a thank-you written on A's behalf. The speaker decides how to
-speak. The system does the work of keeping the model input unchanged.
+C can want two things at once. Let the record show that C said
+thank you. Let the model receive exactly the question it would have
+received without those words. These wishes select different
+comparisons. The first requires the words that literal transmission
+would preserve. The second requires the input that omission would
+produce. A may choose silence. C may send one closing literally and
+keep the next local. Our last routing fault appeared only on that
+switch. Both fixed settings missed it.
 
-The three speakers show why that commitment calls for a test on
-each row. Under Proposition~2 the adapter can preserve a local
-closing on the screen and match the reference input on every call.
-A perfect aggregate can conceal a failure in every row. Generated
-tokens can vary, and effects on human conduct remain open.
+The speaker decides which words matter and where they should go.
+The system has to honor that decision before it optimizes.
+This is the engineering consequence of taking voluntary courtesy
+seriously. The evidence establishes conditional routing after a
+declaration. The effort of making it, the experience of giving
+thanks and the effects on human conduct remain open.
 
 \paragraph{A reproducible check without repository access.}
-With fixed tasks and replies, each tuple of rendered closings
-identifies one (display, request sequence) pair. Use 0 for omission,
-1 for English and 2 for Japanese. This Python 3 example reproduces
-the four distances in Section~6.4, including the change of population
-in the last line. The outputs are $0,0,1/4,0$. Auditing a working system
-also requires observing its calls.
+Under the fixed script, each rendered path identifies one
+(display, request sequence) pair. Use 0 for omission, 1 for English
+and 2 for Japanese. This Python 3 example gives $0,0,1/4,0$ for
+Section~6.5. The last line changes the population.
 
 \begingroup\small
 \begin{verbatim}
@@ -1081,18 +1283,22 @@ The Hugging Face repositories were
 (revision \texttt{12fd25f77366}),
 \end{flushleft}
 each with
-\texttt{onnx/model\_q4.onnx}. The private project repository
-contains fixtures, inference drivers, the Quint specification and
-counterexample traces. The bilingual records include decoded answers.
+\texttt{onnx/model\_q4.onnx}. The public companion repository contains
+fixtures, inference drivers, the Quint specification and counterexamples. The bilingual records include decoded answers.
 For the opening test we archive per-item counts, equality flags, exact
 scores and one digest of the ordered input and output ID pairs per arm.
 Run the drivers with \texttt{--please --full} to regenerate the ID
 arrays and independently check the comparisons. The extension archives
 the two batches, answer lines, available usage fields and a scoring
-script. With repository access, run \texttt{python3 check\_history.py}
-for Table~\ref{tab:choice} and its controls. In \texttt{paper/reviews/},
+script. Run
+\texttt{python3 check\_delivery.py} for Table~\ref{tab:mixed} and
+\texttt{python3 check\_history.py} for Table~\ref{tab:choice}. In \texttt{paper/reviews/},
 \texttt{probe\_49c51d0.py} checks population shifts and retries, and
 \texttt{probe\_carbon\_high.py} checks routing and the fifth request.
+The final-reply and rendering checks are in
+\texttt{probe\_final\_commit.py} and \texttt{probe\_observation.py}.
+The repository is
+\texttt{github.com/thinksyncs/thanks\_is\_matter-public}.
 
 \paragraph{Hosted runs.}
 We observed the services on 30 December 2026 (Japan time).
@@ -1113,10 +1319,13 @@ Gemini 3.5 Flash and Gemini 4 Argon reviewed earlier drafts. Astra
 and Argon also reviewed the version containing the initial choice
 audit and the author's closing note. Astra suggested the stale reply
 control. Astra and Argon later checked the expanded audit.
-Gemini 4 Carbon and Neon reviewed the preceding draft independently.
+Gemini 4 Carbon and Neon reviewed an earlier draft independently.
 Their critiques prompted the checks of retries, population shifts,
-standalone thanks and the fifth request. ChatGPT and Codex helped
-revise the text and run those checks.
+standalone thanks and the fifth request. Astra and Carbon independently reviewed the
+subsequent 18-page draft. Their critiques prompted tests of the final
+reply and the observation boundary. ChatGPT and Codex helped derive
+the joint reference result, write the new tests and revise the paper.
+The reviews in the repository concern the earlier text.
 Evaluation used separate sessions with synthetic
 user messages. The Codex CLI also supplied agent context. Reviewer
 judgments were never task scores.

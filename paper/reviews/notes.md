@@ -1,6 +1,8 @@
 # Editorial checks of the two reviews
 
-[Carbon](carbon.md) and [Astra](astra.md) both recommend minor revision. The [PDF](../alphaxiv.pdf) and [source](../alphaxiv.tex) remain the version they reviewed. This page separates the reports from checks performed afterward.
+These notes concern the archived 18-page version. Table 6 in that version is Table 7 in the [revised paper](../alphaxiv.pdf). The later [mixed-destination experiment](../../check_delivery.py) is a separate test.
+
+[Carbon](carbon.md) and [Astra](astra.md) both recommend minor revision. The [PDF](reviewed/alphaxiv.pdf) and [source](reviewed/alphaxiv.tex) remain the version they reviewed. This page separates the reports from checks performed afterward.
 
 ## What changes if the phrase “necessary irrationality” disappears?
 
@@ -12,7 +14,7 @@ The next draft could state the principle in these terms.
 
 > A speaker may have good reason to spend effort on an act that a narrow efficiency measure treats as waste. Voluntary courtesy requires a genuine opportunity both to express thanks and to decline. That premise motivates checking what happened to each speaker's words even when the model received the right task.
 
-Carbon's proposed “token-only” wording needs qualification. [Section 6.1](../alphaxiv.tex#L814-L849) holds model input fixed. Counting **only** those tokens gives a tie. Omission wins when the evaluator counts the extra effort of writing thanks, assumes that effort is positive and ignores the value of the act. The paper's utility difference is consistent with ordinary rational choice. The title is defensible as a description of that tension. The evidence does not establish that courtesy is necessary for everyone or that it sustains a culture.
+Carbon's proposed “token-only” wording needs qualification. [Section 6.1](reviewed/alphaxiv.tex#L814-L849) holds model input fixed. Counting **only** those tokens gives a tie. Omission wins when the evaluator counts the extra effort of writing thanks, assumes that effort is positive and ignores the value of the act. The paper's utility difference is consistent with ordinary rational choice. The title is defensible as a description of that tension. The evidence does not establish that courtesy is necessary for everyone or that it sustains a culture.
 
 ## Checking Carbon's four release priorities
 
