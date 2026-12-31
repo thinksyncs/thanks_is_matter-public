@@ -1,5 +1,6 @@
 \documentclass{article}
 \usepackage{microtype,graphicx,booktabs}
+\usepackage{xurl}
 \usepackage{hyperref}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 \ifdefined\BlindCopy
@@ -12,12 +13,13 @@
 \icmltitlerunning{The Necessary Irrationality of Saying Thank You}
 \begin{document}
 \twocolumn[
-\icmltitle{The Necessary Irrationality of Saying Thank You:\\
+\icmltitle{The Necessary Irrationality of Saying Thank You:\texorpdfstring{\\}{ }
 When Can Courtesy Add Zero Model Input Tokens?}
 \begin{icmlauthorlist}
 \icmlauthor{Akira Okutomi}{ind}
 \end{icmlauthorlist}
 \icmlaffiliation{ind}{Independent research, Japan}
+\icmlcorrespondingauthor{Akira Okutomi}{\href{https://github.com/thinksyncs}{github.com/thinksyncs}}
 \icmlkeywords{human agency, language model interfaces, dialogue systems, software testing}
 \vskip 0.3in
 ]
@@ -47,8 +49,7 @@ Consider two messages sent to the same assistant.
 \texttt{7+5 Thanks.}
 \end{quote}
 Our prototype sends only \texttt{7+5} to the model in the first
-case and the full string in the second. The person did the same
-thing in both cases. To obtain the same saving, they would have
+case and the full string in the second. In both cases the writer added a short expression of thanks. To obtain the same saving, they would have
 to learn which way of saying thanks the software recognizes.
 
 Why should this matter if both answers are twelve? Suppose a
@@ -69,7 +70,8 @@ is the opportunity to choose, including the choice to decline.
 No assumption about a machine's feelings or a later change in human
 behavior is required.
 
-This premise changes what an engineer should optimize. Preserve the
+\emph{The burden of optimization should fall on the machine,
+even when it would be cheaper to change the speaker's habit.} Preserve the
 person's words and the delivery they were promised. Then ask how much
 inference can be avoided. We add a distinct engineering target of
 zero incremental model input relative to the same task without a
@@ -133,7 +135,7 @@ error as an impossibility.
 \paragraph{Inputs to the test.}
 Let $I$ be a finite set of cases. Case $i$ specifies an observation
 $o_i$ and an independently defined, nonempty set $A_i$ of
-permitted actions from a finite universe $U$. An action is a
+permitted actions from a finite universe $U$. An action is either a
 complete ordered model request, including its context, or $\bot$
 for no call. Its input cost $c(a)$ is the token count under a
 fixed serialization and tokenizer, with $c(\bot)=0$. Include any
@@ -194,8 +196,8 @@ and the two constructions enforce $E$ and $L$.
 \paragraph{Why the order matters.}
 Two different observations may require different requests of
 length ten. A common length is possible even when a common request
-is impossible. Make the observations identical and neither policy
-can deliver the two required requests. Intersecting lengths first
+is impossible. Make the observations identical and no policy
+can deliver both required requests. Intersecting lengths first
 would miss this conflict. Conversely, requests of lengths ten and
 eleven can each meet a cap of eleven without achieving parity.
 Checking neighboring sets alone also fails. The sets
@@ -265,8 +267,12 @@ follow-up. This argument needs no assumption of constant output
 length across \emph{different} requests.
 
 This is a conditional invariant for a fixed policy. An action allowed
-now may discard information needed later. Theorem~\ref{thm:joint}
-does not synthesize a policy over future states. Nor can it predict
+now may discard information needed later. For instance, one permitted action may preserve a pending
+translation flag while another clears it. If the latter merges
+a request for literal text with a local closing, a feasible first
+step can make the next step impossible.
+Theorem~\ref{thm:joint} does not synthesize a policy over future
+states. Nor can it predict
 how people will change their next request in response to a local reply.
 
 \paragraph{A failure that requires switching.}
@@ -286,8 +292,8 @@ on 284 paths. There are three positions for the pair, four language
 combinations, and 25 assignments to the remaining positions. Only
 pairs starting at positions one and three can co-occur. Subtract
 their 16 overlaps to obtain $3\cdot4\cdot25-16=284$.
-The comparison counts paths with errors, independent of how
-many links between paths detect them.
+This conditional fault would be invisible to a comparison
+limited to people who never switch destinations.
 
 In a second injection, swap every nonempty destination before the
 preview. On every path the preview predicts the actual request
@@ -349,19 +355,19 @@ unseen expressions open.
 \label{sec:models}
 
 \begin{table}[t]
-\caption{Input tokens, generated tokens, and exact answers, summed over separate calls. Each model saw the same 12 supported and six uncovered messages. Plain sends the concise task, Full sends the entire message, and Single gives the entire message to the application.}
+\caption{Input tokens, generated tokens, and exact answers, summed over separate calls. Each model saw 12 supported messages (In) and six unrecognized ones (Out). Plain sends the concise task, Full sends the entire message, and Single gives the entire message to the application.}
 \label{tab:qwen}
 \centering
-\begin{tabular}{llrrr}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
 \toprule
-Model & Input & Plain & Full & Single \\
+Model & Set & Plain & Full & Single \\
 \midrule
-0.5B & Supported & 421/165/0 & 483/188/1 & 421/165/0\\
-     & Uncovered & 207/72/0 & 234/93/0 & 234/93/0\\
-4B   & Supported & 649/38/10 & 711/42/9 & 649/38/10\\
-     & Uncovered & 321/18/5 & 348/18/5 & 348/18/5\\
+0.5B & In & 421/165/0 & 483/188/1 & 421/165/0\\
+     & Out & 207/72/0 & 234/93/0 & 234/93/0\\
+4B   & In & 649/38/10 & 711/42/9 & 649/38/10\\
+     & Out & 321/18/5 & 348/18/5 & 348/18/5\\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 For each of 18 examples per model we ran three independent calls
@@ -499,9 +505,12 @@ The author proposed the speaker-centered premise and the goal of
 zero extra model input. ChatGPT and Codex assisted with the
 literature search, code, experiments, analysis, and most of the
 English writing. Gemini and OpenAI models critiqued earlier drafts.
-The study uses constructed messages. Per-item token IDs, answers,
-the two-history tests and the independent enumeration are included
-in the accompanying research materials.
+The study uses constructed messages. The research materials include
+per-item token IDs, answers, the two-history tests and the
+independent enumeration.\ifdefined\BlindCopy\else\space
+The \href{https://github.com/thinksyncs/thanks_is_matter-public}{public repository}
+also preserves the longer technical report and the scope of each
+earlier review.\fi
 
 \bibliography{refs}
 \bibliographystyle{icml2027}

@@ -15,6 +15,8 @@ jobs:
       - name: Recheck the experiments and the finite enumeration
         run: |
           set -eo pipefail
+          python3 -B paper/reviews/round4/verify_packet.py
+          python3 -B paper/reviews/round3/verify_packet.py
           python3 -B -m unittest
           python3 -B check_icml.py | diff -u data/icml_audit.json -
           node check_local.mjs
@@ -39,6 +41,7 @@ jobs:
             pdfinfo "$n.pdf" | grep -E 'Pages|size|Author|Title'
             python3 -c "import sys;print([(i+1,len(p),p.strip().splitlines()[1][:71] if len(p.strip().splitlines())>1 else '', 'Impact Statement' in p, 'References' in p) for i,p in enumerate(open(sys.argv[1]).read().split(chr(12))) if p.strip()])" "$n.txt"
           done
-          if grep -qi 'Okutomi' anonymous.txt; then exit 2; fi
+          if grep -Ei 'Okutomi|thinksyncs' anonymous.txt; then exit 2; fi
+          if grep -Ei 'AUTHORERR|Undefined control sequence|Missing character|Overfull|undefined references' paper.txt anonymous.txt paper.log anonymous.log; then echo "Check logs before release"; fi
           echo "PDF blob $(git hash-object paper.pdf)"
           base64 -w 2048 paper.pdf | awk '{print "PDFpart" NR "=" $0}'
