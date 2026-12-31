@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-31",
+  "common_question": "Give an independent, critical simulated arXiv moderation assessment of the following manuscript for cs.AI. Do not impersonate arXiv, give probabilities, or treat this as peer review. No other reviewer comments are supplied. Use only the manuscript, bibliography and source note below. Judge original research vs position paper (CS position papers require documented peer-reviewed acceptance), substantive contribution, most appropriate primary category including risk of reclassification, finite proof and empirical support, AI disclosure, the accuracy/fairness of the new Section 7 criticism, and the strongest reason to hold. Give a short verdict, required revisions vs optional improvements with exact locations and concrete wording where needed. No praise or rewrite of the full paper. Reply in English, maximum 550 words. Source note: McKenzie et al. (2026), DOI 10.54941/ahfe1008271, p.386, describe a multi-tip sustainability lesson. The final tip was avoiding pleasantries including please and thank you on cumulative energy grounds. They did not mandate omission or isolate savings for this tip. Do not infer that the authors advocate a ban.",
+  "input_order": "Question, two LF, candidate.tex, one LF, refs.bib. UTF-8 throughout.",
+  "sha256": {
+    "candidate.tex": "db7ba6697695e30b57464b749d7043de642ae504f834c0f659d50c1ea0126f57",
+    "refs.bib": "4a54952ed36763827e3c80fa5c68488a29c5f16c50bba8251fe17b4b5512d2ea",
+    "astra.md": "b453c20e9ea4f4e38f0288363306733b72d49f9da726d04eb25d151586955a73",
+    "carbon.md": "7c4d057ab1f6bfe4730076122a4960b990066d94eb4d3f985bbd8682c5023a63",
+    "astra-followup.md": "437f5ac72f0e44ca5f33398947e2b14a60d2042dde7e456979c397df51e31c89"
+  },
+  "astra": "gpt-6.3-astra",
+  "gemini": {
+    "request_sha256": "26183b2faa6e6019e631b451de82a9d74c1814c0f3c4cef2010ef83fd9677d2a",
+    "model": "gemini-4-carbon",
+    "location": "eu",
+    "generationConfig": {
+      "maxOutputTokens": 65536,
+      "thinkingConfig": {
+        "thinkingLevel": "HIGH"
+      }
+    },
+    "finish": "STOP"
+  },
+  "follow_up": {
+    "model": "gpt-6.3-astra",
+    "source": "7a323711fdd8780ab5a620eec2305a8103b50e9b",
+    "materials": [
+      "paper/icml/paper.tex",
+      "paper/icml/refs.bib",
+      "check_observations.py",
+      "check_icml.py",
+      "data/observation_audit.json"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "costs": [
+        0,
+        1,
+        1
+      ],
+      "caps": [
+        2,
+        2,
+        2
+      ],
+      "feasible": 26313,
+      "feasible_only_after_refinement": 4272,
+      "infeasible_even_with_case_id": 15720
+    },
+    {
+      "costs": [
+        0,
+        1,
+        1
+      ],
+      "caps": [
+        0,
+        1,
+        2
+      ],
+      "feasible": 9696,
+      "feasible_only_after_refinement": 1524,
+      "infeasible_even_with_case_id": 35085
+    },
+    {
+      "costs": [
+        0,
+        1,
+        2
+      ],
+      "caps": [
+        2,
+        2,
+        2
+      ],
+      "feasible": 24339,
+      "feasible_only_after_refinement": 2046,
+      "infeasible_even_with_case_id": 19920
+    },
+    {
+      "costs": [
+        0,
+        1,
+        2
+      ],
+      "caps": [
+        0,
+        1,
+        2
+      ],
+      "feasible": 9384,
+      "feasible_only_after_refinement": 1056,
+      "infeasible_even_with_case_id": 35865
+    }
+  ],
+  "totals": {
+    "feasible": 69732,
+    "feasible_only_after_refinement": 8898,
+    "infeasible_even_with_case_id": 106590
+  }
+}

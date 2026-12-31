@@ -1,11 +1,16 @@
-# The Necessary Irrationality of Saying Thank You
+# When Can Courtesy Add Zero Model Input Tokens?
 
-*When Can Courtesy Add Zero Model Input Tokens?*  
+*A Decision Test and Paired Audit for AI Assistants*
+
 **Akira Okutomi** · Research preprint and reproducibility materials · 31 December 2026
 
 **[ICML 2027 format · 6 pages of main text · 11 pages total](paper/icml/paper.pdf)** · [LaTeX and build instructions](paper/icml/README.md) · [Review of the 27-page edition and new controls](paper/reviews/round4/README.md)
 
-A person may choose the effort of saying thanks. Learning which closing saves tokens is work the interface creates. Section 2 derives design requirements from this distinction. Sections 4 and 5 give a feasibility criterion and a paired audit of what the speaker wrote and what reached the model. Section 6 counts successes and fallbacks together. Section 7 asks what the audit misses before the person presses Send.
+[arXiv source archive](paper/icml/thanks-is-matter-arxiv.tar.gz) · [Submission details](paper/icml/ARXIV.md) · [Independent AI critiques and revisions](paper/reviews/arxiv/README.md)
+
+**The necessary irrationality of saying thank you.** A person may choose the effort of saying thanks. Learning which closing saves tokens is work the interface creates. Section 2 derives design requirements from this distinction. Sections 4 and 5 give a feasibility criterion and a paired audit of what the speaker wrote and what reached the model. Section 6 counts successes and fallbacks together. Section 7 asks what the audit misses before the person presses Send.
+
+The [new analysis](data/observation_audit.json) asks whether more information could resolve a failed decision. Even when the assistant can distinguish all cases, 106,590 of 115,488 initially infeasible specifications still fail. Section 7 discusses why a possible energy saving cannot by itself justify requiring speakers to omit thanks.
 
 References are on page 7. Appendices A–E occupy pages 8–11 and include a proposed study of human effort. No participant data have been collected. The [earlier six-page preprint](paper/icml/archive/six-page.pdf) remains available. Section and table numbers below refer to the detailed report.
 
