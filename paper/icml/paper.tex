@@ -48,8 +48,8 @@ Consider two messages sent to the same assistant.
 \texttt{7+5 Thanks.}
 \end{quote}
 Our prototype sends only \texttt{7+5} to the model in the first
-case and the full string in the second. In both cases the writer added a short expression of thanks. To obtain the same saving, they would have
-to learn which way of saying thanks the software recognizes.
+case and the full string in the second. Both writers expressed thanks. To guarantee the saving, a writer would have
+to know which expression the software recognizes.
 
 This discrepancy matters even when both replies are correct.
 Someone who thanks every person who helps them may want to do
@@ -213,8 +213,8 @@ scripted interface that declares a destination for each closing.
 We injected a fault that forwards a local closing if the preceding
 one went to the model. Every test with a fixed destination passed.
 Allowing switches exposed 284 violations among 625 four-turn paths.
-An auditor that checks only answers or only continuous use of
-one destination would miss the fault. Appendix~\ref{app:audit}
+Checking answers alone or holding the destination fixed would
+miss this fault. Appendix~\ref{app:audit}
 gives the controls and their scope.
 
 \section{Evaluation of a Single Text Box}
@@ -270,8 +270,9 @@ Appendix~\ref{app:declared} separates earlier experiments that
 supplied the boundary to the application.
 
 \section{Does the Speaker Still Do the Work?}
+\label{sec:effort}
 
-A service can impose an extra operation, reward particular
+A service can require an extra operation, reward particular
 wording, or require users to anticipate and repair an incorrect
 delivery. This prototype removes the first requirement.
 The difference between “Thanks.” and “Thank you.” exposes
@@ -406,15 +407,15 @@ In a separate control, each of 12 messages appeared twice under identical observ
 \label{app:audit}
 
 \paragraph{Switching destinations.}
-At each of four turns a script supplies a fixed task and one of five choices. It omits the closing or adds an English or Japanese closing that stays local or goes to the model. Replies are fixed by turn. A fifth common request tests retained history. All 625 paths passed on the reference implementation. For the fault in Section~\ref{sec:audit}, each fixed-destination suite passed all $3^4=81$ paths. A literal-to-local transition can start in three places with four language combinations and 25 assignments elsewhere. Only starts one and three can coincide, giving $3\cdot4\cdot25-16=284$ wrong paths. In a second control we swapped every nonempty destination before preview. A script always confirmed. All previews matched the resulting requests, yet 624 paths violated the original instructions. Only the all-blank path escaped.
+A script omitted the closing or assigned an English or Japanese closing to local or literal delivery on each of four fixed tasks. Replies were fixed by turn. A common fifth request tested history. The reference passed all 625 paths. The fault in Section~\ref{sec:audit} passed both fixed-destination suites ($3^4=81$ paths each). A literal-to-local pair has three possible starts, four language combinations and 25 assignments elsewhere. Only starts one and three can coincide, giving $3\cdot4\cdot25-16=284$ failures. Swapping every nonempty destination before an automatically confirmed preview left every preview accurate but violated 624 original declarations. Only the all-blank path escaped.
 
 \paragraph{Bounded state checks.}
-A separate Quint model compares a mediator with a reference over eight typed inputs, two replies, success or failure and the next completion bit. We checked committed histories, attempted requests, displayed user inputs, completion, observed decisions and preservation of committed state after a failure. Breadth-first exploration with Quint 0.35.1 (JavaScript evaluator) reached 15,052 states including the root over 47,680 transitions through depth three. Neither this run nor 1,000 simulated traces of up to 20 steps (seed 1) found a violation. Suppressing pending input and committing a failed call were each detected at depth one. Leaking a display marker into a later request was detected at depth two. These bounded checks abstract away tokenization, natural language recognition and the text of displayed replies. They establish no refinement or liveness result.
+A Quint model compares a mediator and a reference over eight typed inputs, two replies, success or failure and the next completion bit. We checked committed histories, attempted requests, displayed inputs, completion, decisions and preservation of state on failure. Quint 0.35.1 (JavaScript) found no violation in 47,680 transitions over 15,052 states through depth three or 1,000 simulations of up to 20 steps (seed 1). Suppressing pending input and committing a failed call were detected at depth one, leaking a display marker at depth two. The model excludes tokenization, language recognition and displayed reply text. We claim neither refinement nor liveness.
 
 \section{Earlier Model Experiments with Declared Boundaries}
 \label{app:declared}
 
-Here the caller supplied the boundary. These experiments cannot measure the cost of finding it. Plain and Local submit the same task, while Literal submits the entire message shown in Local. Each arm ran separately. In Table~\ref{tab:earlier} the first two blocks use 4-bit ONNX weights, greedy decoding and a 20-token limit. Scoring strips outer whitespace. The second block reuses the 12 English tasks with a capitalization change and adds 12 Japanese tasks. Its token totals include two additional dialogues with 28 calls in all for Plain or Local and 30 for Literal. Every follow-up missed. In the last block a fresh Plain repeat also matched Plain. The 1.7B run used int8 ONNX, thinking disabled and a 32-token limit. Fourteen of 24 generations hit the cap. The 4B run used a 4-bit GGUF model and a 128-token limit. Both used greedy decoding.
+The caller supplied the boundary, removing the task of finding it. Plain and Local sent identical tasks separately. Literal sent the full text displayed in Local. Table~\ref{tab:earlier} uses greedy decoding. The first two blocks use 4-bit ONNX, a 20-token limit and whitespace-trimmed answers. The bilingual block reuses 12 English tasks with a capitalization change and adds 12 Japanese tasks. Tokens include two extra dialogues (28 calls overall for Plain or Local, 30 for Literal). All follow-ups missed. In the final block a Plain repeat also matched Plain. Qwen3-1.7B used int8 ONNX without thinking and hit the 32-token cap on 14/24 calls. The 4B model used 4-bit GGUF and a 128-token cap.
 
 \begin{table}[!ht]
 \caption{Declared roles, separate runs. Entries give input tokens / generated tokens / exact task answers. Plain and Local matched on both ID sequences in each comparison. Scores in the bilingual block cover the 24 single turns.}
@@ -435,10 +436,10 @@ One six-item batch & Qwen3-4B-Instruct-2507 & 208/28/5 & 237/28/5\\
 \end{table}
 
 \paragraph{Hosted services.}
-On 30 December 2026 (Japan time) each condition used two fresh numbered batches (6 and 12 items). We designed the second after seeing the first and fixed each key before its run. We trimmed lines, ignored blank lines and compared answers in order. For Plain, Literal, Local and a fresh Plain repeat, signed-out ChatGPT web scored 15, 18, 18 and 18 out of 18. The repeat corrected all three errors from the same text. Model and token counts were unavailable. Gemini 3.5 Flash via Vertex AI (default sampling, cap 4,096) scored 18 in each condition. Input counts were 620, 729, 620 and 620. Each used 60 answer tokens. Reasoning counts were 3,118, 3,651, 3,730 and 3,237. In the second batch Local used 3,343 total tokens versus 3,119 for Literal despite shorter input. We excluded two rejected Argon calls and an unintended repeat. Two shared contexts per condition cannot support a population claim.
+On 30 December 2026 (Japan time) each arm used two fresh numbered batches (6 and 12 items). We designed the second after the first, fixing keys before each run. We compared trimmed nonempty lines in order. Plain, Literal, Local and a fresh Plain repeat scored 15, 18, 18 and 18 of 18 on signed-out ChatGPT web. The repeat fixed all three errors from identical text. Model and token counts were unavailable. Gemini 3.5 Flash (Vertex AI defaults, 4,096-token cap) scored 18 each. Input counts were 620, 729, 620 and 620, with 60 answer tokens each and 3,118, 3,651, 3,730 and 3,237 reasoning tokens. In batch two Local used 3,343 total tokens versus 3,119 for Literal despite shorter input. Two rejected Argon calls and an unintended repeat were excluded. Two contexts per arm cannot support a population claim.
 
 \section{Proposed Human Evaluation}
 \label{app:study}
 
-Freeze the grammar. Randomly assign participants to the three interfaces in Section~6. Use English and Japanese tasks with silence, local thanks, literal data, pending requests and later references. Record intended recipients independently of the router on directed trials. Use free-choice trials to ask whether people felt the words were their own. Count abandonment and repairs, including all model input spent on corrections. Report cases where literal delivery alone exceeds budget separately and stratify by available actions. Prespecify sample sizes and practical noninferiority margins before collecting data. This study has not been run.
+Freeze the rules and randomize participants across the interfaces in Section~\ref{sec:effort}. Include English and Japanese trials with silence, thanks, literal data, pending requests and later references. Record intended recipients independently. Use free-choice trials to assess authorship. Count abandonment and all repair tokens. Stratify by available actions and flag literal requests exceeding budget. Prespecify sample sizes and noninferiority margins. No participants have been tested.
 \end{document}

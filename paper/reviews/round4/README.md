@@ -11,6 +11,10 @@ The subject of this review is the public [27-page edition at 92d1a57](https://gi
 
 The two requests used the same substantive question and the same twelve files. Neither was supplied the other's answer, earlier reports, the new experiments below, or this editorial response. The 27-page manuscript itself discloses previous AI assistance. Astra was given a clean context and read the pinned files through GitHub. Carbon received the question followed by the source bytes in one text attachment plus a short handling instruction. The interfaces differ. Neither request included the model weights or the raw token archives. The PDF digest identifies the edition. The source TeX was the review input.
 
+### Separate editorial consultation
+
+A later request about moving results to an appendix was prepared for Gemini Carbon with the original §6.2 excerpt and a preliminary short draft. The connection ended during attachment, before submission. No editorial answer or independent endorsement of the short paper is available. The disposition below is the editor's synthesis of the evidence, Astra's report and the earlier [Carbon critique of the 24-page edition](../round3/carbon.md). The latter identified the work imposed by splitting a message, choosing a recipient and inspecting the preview.
+
 ## What survives and what changes
 
 **Scope of the proof.** Section 6.2 is correct for exact actions at one decision point. For any two cases with the same observed state, a deterministic policy must choose the same action. Required action equalities have the same consequence. A path of either kind forces constancy. Each connected group must have a common permitted action. Choosing one per group gives a function because no observation belongs to two groups. This assumes a complete specification of relevant cases, independent permissions, and an unrestricted choice of function. The proof cannot recover a missing human intention.
@@ -40,6 +44,6 @@ The first command checks the reviewed source files, packet framing, edition PDF 
 
 ## 日本語の要約
 
-Astraは、27ページ版の第6.2節の証明を、許容される送信内容がすでに与えられた一時点の問題として支持した。ICML本会議向けには現状で不採択を勧告した。数学的な新規性と、人間の負担が減ったという証拠が足りない。Carbonは通信エラーで査読文を取得できず、今回の判定は未取得である。
+Astraは、27ページ版の第6.2節の証明を、許容される送信内容がすでに与えられた一時点の問題として支持した。ICML本会議向けには現状で不採択を勧告した。数学的な新規性と、人間の負担が減ったという証拠が足りない。Carbonは通信エラーで査読文を取得できず、今回の判定は未取得である。付録への振り分けについても、別途用意した相談を送信する前に接続が切れた。以前のCarbonの指摘と今回のAstraの査読を参考に、編集上の判断で構成を決めた。
 
 短縮版では「同じリクエストを送る」「トークン数を同じにする」「上限を超えない」を区別した。入力欄を一つにしても、利用者が節約できる書き方を覚えるなら、負担は残る。翻訳を待っている状態で英文のお礼が消える事例は、待機状態を受け渡す設計で改善できる。一方、観測できる情報が完全に同じ二人が異なる受け手を望む場合は、分類器の精度だけでは必ずしも解決できない。
