@@ -1,9 +1,13 @@
 # The Necessary Irrationality of Saying Thank You
 
-*When Can a Speaker Add “please” at No Extra Model Input Token Cost?*  
+*When Can Courtesy Add Zero Model Input Tokens?*  
 **Akira Okutomi** · Research preprint and reproducibility materials · 31 December 2026
 
-[Paper (27-page PDF)](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [Reviews of the previous 24-page edition](paper/reviews/round3/README.md) · [Experiments](EXPERIMENTS.md) · [日本語](README.ja.md)
+**[ICML 2027 preprint · 6 pages](paper/icml/paper.pdf)** · [LaTeX and build instructions](paper/icml/README.md) · [Review of the 27-page edition and new controls](paper/reviews/round4/README.md)
+
+The main text ends on page 4 and the appendices start on page 5. The short version keeps the speaker's reason for writing and asks what can be guaranteed with a single message. It separates request identity, equal token counts and caps. A pending translation and a one-word change expose two ways a system can leave work to its users. No participant study has established that writing became easier. Section and table numbers below refer to the detailed report.
+
+[Detailed report (27-page PDF)](paper/alphaxiv.pdf) · [TeX](paper/alphaxiv.tex) · [Reviews of the previous 24-page edition](paper/reviews/round3/README.md) · [Experiments](EXPERIMENTS.md) · [日本語](README.ja.md)
 
 > The burden of optimization should fall on the machine, not on the human practice that gives the interaction meaning.
 
@@ -51,7 +55,7 @@ Run `python3 -B choice_cli.py` to try the [separate diagnostic client](choice_cl
 
 In [Table 9](paper/alphaxiv.tex#L1269-L1310), a script recorded its choices **before** typing them. The client honored all 625 paths. We then reversed each nonempty destination just before preview. Every speaker's words still matched. Every preview still predicted the actual request. Yet **624 paths violated the original choice**. Only the all-blank path was unaffected. The script always confirmed. How often a person would notice the error remains an open question.
 
-The [third round of independent AI reviews](paper/reviews/round3/README.md) examines the previous 24-page edition. Neither reviewer has evaluated the new 27-page edition. Carbon recommended major revision and Astra recommended minor revision. Both supported Proposition 3 within its stated scope. The [follow-up experiments](paper/reviews/round3/checks.md) tested changes to a receipt alone, an altered backend reply and an extra line attributed to the speaker. See the [response to the earlier reviews](paper/reviews/revision.md) for the changes since the 21-page edition.
+The [third round of independent AI reviews](paper/reviews/round3/README.md) examines the previous 24-page edition. Carbon recommended major revision and Astra recommended minor revision. Both supported Proposition 3 within its stated scope. The [follow-up experiments](paper/reviews/round3/checks.md) tested changes to a receipt alone, an altered backend reply and an extra line attributed to the speaker. See the [response to the earlier reviews](paper/reviews/revision.md) for the changes since the 21-page edition.
 
 ## What the tests establish
 
@@ -93,4 +97,4 @@ The [build script](paper/build.mjs) checks the package digest and runs pdfTeX tw
 
 The [second round of independent AI reviews](paper/reviews/round2/README.md) examines the 21-page edition. Carbon recommended major revision and Astra recommended minor revision. Both accepted the proof under the stated coverage rule. An earlier [follow-up test](paper/reviews/round2/checks.md) swapped destinations before recording. All 625 transcripts matched while 624 backend records disagreed with the original choice. A separate [literature check](paper/reviews/round2/prior-art.md) relates the uniqueness proof to an existing matching criterion.
 
-The [archived 18-page edition](paper/reviews/reviewed/alphaxiv.pdf) corresponds to the TeX that Carbon and Astra read along with seven supporting files. The author commissioned all three rounds of AI critiques. In the first round, Carbon received additional questions listed in the [method record](paper/reviews/method.json). Both first-round reports predate Proposition 3 and the mixed-destination test. The current paper includes the author's statement and AI disclosure on page 25. The current build record pins the public verification commit. No venue has issued a decision through these reviews.
+The [archived 18-page edition](paper/reviews/reviewed/alphaxiv.pdf) corresponds to the TeX that Carbon and Astra read along with seven supporting files. The author commissioned these AI critiques. In the first round, Carbon received additional questions listed in the [method record](paper/reviews/method.json). Both first-round reports predate Proposition 3 and the mixed-destination test. The 27-page report includes the author's statement and AI disclosure on page 25. Its build record pins the public verification commit. No venue has issued a decision through these reviews.

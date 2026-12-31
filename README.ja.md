@@ -1,6 +1,10 @@
 # 「ありがとう」を言う自由と、必要な非合理性
 
-[英語論文（27ページ、PDF）](paper/alphaxiv.pdf) ・ [第6節](paper/alphaxiv.tex#L805-L1531) ・ [24ページ版の再査読と追試](paper/reviews/round3/README.md#日本語の要約) ・ [旧21ページ版の独立査読と追試](paper/reviews/round2/README.md) ・ [実験の再現方法](EXPERIMENTS.md) ・ [English](README.md)
+**[ICML 2027形式の短縮版（全6ページ）](paper/icml/paper.pdf)** ・ [LaTeXと組版手順](paper/icml/README.md) ・ [27ページ版の査読と反証実験](paper/reviews/round4/README.md#日本語の要約)
+
+本文は4ページまで、付録は5ページから。短縮版は、入力欄が一つでも利用者に残る負担から始まる。モデルへのリクエストを同一にする条件、トークン数を同一にする条件、上限を超えない条件を分けた。利用者が節約できる表現を覚えずに済むかは未検証である。以下の節番号と表番号は詳細版を指す。
+
+[詳細版（27ページ、PDF）](paper/alphaxiv.pdf) ・ [第6節](paper/alphaxiv.tex#L805-L1531) ・ [24ページ版の再査読と追試](paper/reviews/round3/README.md#日本語の要約) ・ [旧21ページ版の独立査読と追試](paper/reviews/round2/README.md) ・ [実験の再現方法](EXPERIMENTS.md) ・ [English](README.md)
 
 AIが感謝を必要としなくても、私には「ありがとう」と言う理由がある。
 
@@ -111,4 +115,4 @@ python3 -B choice_cli.py
 - [Quintによる検証の範囲](spec/README.md)
 - [組版記録と検証値](paper/reviews/build-7e66926.json)
 
-初回にCarbonとAstraが読んだのは[旧18ページ版](paper/reviews/reviewed/alphaxiv.pdf)の原稿と資料7点。改訂版の命題3と625通りの試験はその後に追加し、再査読の対象とした。今回の27ページ版では、著者の結びの言葉とAI利用の開示は25ページにある。CarbonとAstraによる直近の独立査読は24ページ版が対象である。
+初回にCarbonとAstraが読んだのは[旧18ページ版](paper/reviews/reviewed/alphaxiv.pdf)の原稿と資料7点。改訂版の命題3と625通りの試験はその後に追加し、再査読の対象とした。今回の27ページ版では、著者の結びの言葉とAI利用の開示は25ページにある。27ページ版の査読記録は[第4回](paper/reviews/round4/README.md)にまとめた。
