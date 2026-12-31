@@ -1,4 +1,4 @@
-"""Terminal demonstration of per-turn delivery choices. No network or model."""
+"""Diagnostic terminal demonstration of per-turn delivery choices. No network or model."""
 import json
 
 from courtesy import Chat
@@ -18,17 +18,17 @@ def run(chat, read=input, write=print):
                 return answer
             write("Choose " + ", ".join(choices) + ".")
 
-    def route():
-        return choose("Closing destination [literal/local, Enter for literal]> ",
-                      ("literal", "local"), "literal")
+    def route(default="literal"):
+        return choose(f"Closing destination [literal/local, Enter for {default}]> ",
+                      ("literal", "local"), default)
 
-    def closing_field():
+    def closing_field(default="literal"):
         text = read("Closing, including any spaces (Enter to omit)> ")
         if not text:
             return "", "literal"
         if choose("Start closing on a new line? [y/N]> ", ("y", "n"), "n") == "y":
             text = "\n" + text
-        return text, route()
+        return text, route(default)
 
     write("Literal sends the closing. Local keeps it in your transcript only.")
     while True:
@@ -60,15 +60,19 @@ def run(chat, read=input, write=print):
                 if revised.strip():
                     body = revised
             elif action == "closing":
-                closing, destination = closing_field()
+                closing, destination = closing_field(destination)
             elif action == "route":
-                destination = route()
+                destination = route(destination)
             else:
                 try:
                     reply = chat.confirm(plan)
-                except ValueError as exc:
-                    write(f"Confirmation failed. {exc}")
-                    break
+                except (TimeoutError, TypeError, ValueError) as exc:
+                    # The attempt consumed the plan. Only a new explicit send
+                    # after another preview may issue a second request.
+                    write(f"Confirmation failed ({type(exc).__name__}). "
+                          "No local commit. The backend may have processed the request. "
+                          "Review the draft before sending again, or cancel.")
+                    continue
                 receipt = chat.receipts[-1]
                 label = receipt.destination if receipt.closing else "omitted"
                 write(f"You [{label}] " + quoted(chat.display[-2][1]))

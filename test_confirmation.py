@@ -1,8 +1,18 @@
 """Contract tests for the serial preview, confirm and cancel interface."""
 from dataclasses import FrozenInstanceError, replace
+from itertools import product
 import unittest
 
+from check_choice import CLOSINGS, FOLLOW_UP, TASKS
 from courtesy import Chat, Decision, project
+
+
+class LoseCallNumber(Chat):
+    """Corrupt each raw reply before it reaches any of the chat's records."""
+    def __init__(self, backend):
+        def receive(request):
+            return backend(request).rsplit(":", 1)[-1]
+        super().__init__(receive)
 
 
 class ConfirmationTests(unittest.TestCase):
@@ -76,11 +86,11 @@ class ConfirmationTests(unittest.TestCase):
         c.confirm(c.preview("first"))
         prior = c.transcript, c.model, c.receipts
         old_backend = c.backend
-        for error in (TimeoutError, TypeError):
+        for error in (TimeoutError, TypeError, ValueError):
             def fail(req):
                 self.calls.append(req)
-                if error is TimeoutError:
-                    raise TimeoutError()
+                if error is not TypeError:
+                    raise error()
                 return None
             c.backend = fail
             plan = c.preview("second", closing="!", destination="local")
@@ -91,32 +101,61 @@ class ConfirmationTests(unittest.TestCase):
             self.assertEqual(prior, (c.transcript, c.model, c.receipts))
         c.backend = old_backend
         c.confirm(c.preview("second", closing="!", destination="local"))
-        self.assertEqual(len(self.calls), 4)
-        self.assertEqual(self.calls[1:], [plan.request] * 3)
+        self.assertEqual(len(self.calls), 5)
+        self.assertEqual(self.calls[1:], [plan.request] * 4)
         self.assertEqual(c.receipts[-1].turn, 2)
 
+    def variable_run(self, client, path):
+        calls, answers = [], []
+
+        def answer(request):
+            calls.append(request)
+            raw = f"{len(calls)}:{len(request[-1][1])}"
+            answers.append(raw)
+            return raw
+
+        chat = client(answer)
+        snapshots, first_error = [], {}
+        transcript = history = ()
+        for turn, (task, choice) in enumerate(
+                zip(TASKS + (FOLLOW_UP,), path + (0,), strict=True), 1):
+            closing = CLOSINGS[(0, 1, 2, 1, 2)[choice]]
+            sent = CLOSINGS[(0, 0, 0, 1, 2)[choice]]
+            route = "local" if choice in (1, 2) else "literal"
+            request = history + (("user", task + sent),)
+            plan = chat.preview(task, closing=closing, destination=route)
+            reply = chat.confirm(plan)
+            self.assertEqual((len(calls), len(answers)), (turn, turn))
+            self.assertEqual(plan.request, calls[-1])
+
+            # Never use the adapter's return value to predict a later request.
+            raw = answers[-1]
+            transcript += (("user", task + closing), ("assistant", raw))
+            history = request + (("assistant", raw),)
+            for field, actual, expected in (
+                ("return", reply, raw),
+                ("transcript", chat.transcript, transcript),
+                ("history", chat.model, history),
+                ("request", calls[-1], request),
+            ):
+                if actual != expected:
+                    first_error.setdefault(field, turn)
+            snapshots.append((chat.transcript, tuple(calls), chat.model))
+        return tuple(snapshots), first_error
+
+    def test_altered_raw_replies_change_the_next_request(self):
+        for path in product(range(5), repeat=4):
+            with self.subTest(path=path):
+                _, first = self.variable_run(LoseCallNumber, path)
+                self.assertEqual(first, {"return": 1, "transcript": 1, "history": 1,
+                                         "request": 2})
+
     def test_reply_length_is_outside_the_transcript_premise(self):
-        from itertools import product
-        from check_choice import CLOSINGS, TASKS, FOLLOW_UP
-
-        def run(path):
-            calls = []
-            def answer(request):
-                calls.append(request)
-                return f"{len(calls)}:{len(request[-1][1])}"
-            c = Chat(answer)
-            snapshots = []
-            for task, x in zip(TASKS + (FOLLOW_UP,), path + (0,), strict=True):
-                closing = CLOSINGS[x - 2 if x > 2 else x]
-                route = "local" if x in (1, 2) else "literal"
-                plan = c.preview(task, closing=closing, destination=route)
-                reply = c.confirm(plan)
-                self.assertEqual(plan.request, calls[-1])
-                self.assertEqual(c.transcript[-1], ("assistant", reply))
-                snapshots.append((c.transcript, tuple(calls), c.model))
-            return tuple(snapshots)
-
-        results = {p: run(p) for p in product(range(5), repeat=4)}
+        results = {}
+        for path in product(range(5), repeat=4):
+            results[path], first = self.variable_run(Chat, path)
+            self.assertEqual(first, {}, path)
+        self.assertEqual(len(results), 625)
         checked = 0
         for path, observed in results.items():
             i = next((j for j, x in enumerate(path) if x in (1, 2)), None)

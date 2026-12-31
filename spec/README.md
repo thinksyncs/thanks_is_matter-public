@@ -56,5 +56,6 @@ The Python adapter forwards decisions and has no authority to act on them.
 | R6–R7 | Plain and decorated symbols, no tokenizer or parser | Exact fields, serialized requests and separate input-ID checks |
 | R8 | Requests and committed abstract histories | Transcript, backend and final reply checked separately |
 | R9–R12 | No preview, receipt, or terminal in this model | [Confirmation](../test_confirmation.py) and [terminal controls](../test_choice_cli.py) |
+| R13–R16 | No single-input grammar in this model | [Natural input](../test_natural.py) and [whole messages](../check_natural.py) |
 
 Input symbol 7 stands for a local decoration around literal thanks. Its displayed wording differs from symbol 4, while both have intended body 4. This cannot establish verbatim forwarding of an independently decorated literal. The additional Python tests do not extend the bounded Quint result.

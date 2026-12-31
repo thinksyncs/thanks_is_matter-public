@@ -12,6 +12,8 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
+# These controls characterize the reviewed 24-page edition.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "reviewed"))
 from check_choice import CLOSINGS, TASKS, FOLLOW_UP
 from courtesy import Chat
 import test_confirmation

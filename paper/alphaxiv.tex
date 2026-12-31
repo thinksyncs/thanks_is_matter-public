@@ -28,25 +28,25 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Why should a speaker stop saying thank you when the recipient
-becomes a machine? Courtesy can look wasteful to an evaluator
-who counts effort but ignores the value of choosing how to speak.
-We call this tension a \emph{necessary irrationality}. The speaker
-must be free to decline as well as to thank. We add a separate
-engineering goal. A closing marked local should cost no additional
-model input tokens. Its wording should match literal delivery in
-the transcript, while requests and model history should match
-omission. We implement per-turn selection, preview and confirmation.
-Under a joint coverage rule, 81 reference paths suffice for four
-turns with two possible closings and fixed replies. All 625 paths
-still run. An injected routing fault passed both fixed settings but
-failed on 284 paths. In a separate terminal test, swapping destinations
-before preview preserved every speaker's words while violating
-624 original declarations. On two small models, a separate local
-``please'' preserved input and generated token IDs in 24 greedy
-comparisons with plain requests. This checks implementation fidelity.
-Quality relative to literal delivery, the effort of declaring a
-choice and effects on people remain open.
+People may want to thank an AI for reasons of their own. Asking
+them to mark a phrase for exclusion from every request can defeat the purpose
+of saving tokens. We call the freedom to keep a practice that looks
+wasteful under a narrow objective a necessary irrationality. Can a
+person type a single message as usual, have it delivered as intended
+and add no model input tokens? We give an exact condition for a
+finite service. All messages required to share a model request must
+admit a common request that respects every intention compatible with
+the observable context. Two people can type the same words and
+require different recipients. No text classifier can always resolve
+that conflict. We implement a single text box for an assistant that
+receives the full message and delegates calculation or copying under
+a fixed convention. In 1,080 constructed cases the model requests
+matched the plain tasks through a follow-up. On twelve supported pairs, input and generated
+token sequences matched the plain runs on Qwen2.5-0.5B and
+Qwen3-4B. Six unsupported variants went through literally and
+cost 27 extra input tokens in total on each model. The application preserves the opportunity
+to write. Whether people feel heard or find the convention easier
+remains unmeasured.
 \end{abstract}
 
 \section{What does the speaker get to keep?}
@@ -73,19 +73,28 @@ The burden of optimization should fall on the machine, not on the
 human practice that gives the interaction meaning.
 \end{quote}
 \noindent
-That principle protects the person who writes nothing extra as much
-as the person who writes a paragraph of thanks. It also rules out
-quietly discarding words the speaker wants delivered. A system should
-make the destination clear and offer a choice. A person who wants their thanks to
-reach the model should be able to send the entire message.
+Suppose the speaker types ``please calculate 7 + 5.'' The interface
+could require a separate courtesy field, a destination selector and
+a confirmation. All three could work perfectly. The person who once
+wrote a single sentence would now have to help the software save
+tokens. That is the design failure we want to avoid.
 
-Consider the beginning of an exchange. A person types
-``calculate 1+2.'' and decides to add ``please'' before sending.
-They might change their mind again. We want the visible record to
-reflect the final choice and the model to spend exactly the same number
-of input tokens either way. The speaker types the opening in a separate
-field. The client sends only the body and leaves free text intact.
-The cost of making this choice remains unmeasured.
+We impose a constraint on the ordinary interaction. The speaker
+writes in one text box and sends once. No setup choice, special
+delimiter for courtesy, per-turn label or confirmation is required.
+The system has to say who receives the message. In direct chat the
+recipient is the model and the whole text goes through. In the task
+service studied here, the recipient is an assistant that can do some
+work locally and delegate the rest. A person can intend the model
+itself to hear the thanks. An assistant that keeps those words local
+would then have failed, even with a perfect transcript.
+
+We ask when the ordinary interaction can honor the intended delivery
+and preserve the plain request. We apply a simple information bound
+to indistinguishable intentions. We then construct a service for
+which the two requirements are compatible. The same person can add
+or remove ``please'' before sending. The service sees only the final
+message. The extra work of learning a convention remains unmeasured.
 
 For each corresponding model call $i$, let $I_i$ and $O_i$ count
 the serialized input and the generated tokens. Write $+$ for the
@@ -101,15 +110,14 @@ actual token sequences and the number of calls. The input condition
 is a property of request construction. The output condition requires
 reproducible generation, as specified below.
 
-The design principle changes what counts as a successful system.
-An agent that suppresses every closing can match every task request
-and still fail the speaker. We give a test that compares one local
-choice with two alternatives, sending the words and omitting them.
-We then ask who supplied the choice against which the system was
-checked. A preview, a transcript and a complete log of model requests
-can all agree with one another after a single recording error. We
-test where each choice must be observed. The reference bound in
-Section~6.3 leaves the number of executions unchanged.
+We use two interfaces to separate the questions. In the ordinary
+client, a fixed service convention determines which task is delegated.
+In an instrumented client the experimenter can vary the intended
+destination independently of the text. The latter lets us test for a
+wrong destination even when the words look right. It would be a poor
+way to make everyone write. Section~6.2 gives the compatibility
+condition, Section~6.3 studies how to audit a declaration, and
+Section~6.6 tests the single text box, including cases it misses.
 
 \section{Related work and scope}
 
@@ -180,6 +188,10 @@ exhibit pairs of observations for which an additional signal is necessary.
 \section{What may the agent forget?}
 
 \subsection{A decision problem with two histories}
+
+We first give the agent an explicit role signal so that we can
+separate the cost of obeying a choice from the difficulty of
+obtaining it. Section~6.6 removes that signal from the user interface.
 
 Let $D$ be the transcript committed for display and $H$ the history
 available to the model. The mediator observes an input string $s$, a
@@ -781,18 +793,13 @@ date but retained quotation marks around the Japanese ending. All six
 answer strings changed between B and C. Fourteen of the 24 generations
 reached the length cap. This setting is a weak test of answer quality.
 
-For Qwen3-4B-Instruct-2507 we used the same six questions in the
-single batch sent to the hosted services. With 4-bit GGUF weights,
-greedy decoding and a 128-token limit, A, C and R each used 208 input
-tokens. B used 237. All four generated the same 28 token IDs including
-the end token. Each returned
-five correct answers out of six. All four gave 291 for $37 \times 8-19$,
-whose correct value is 277. C and R reproduced every input and
-generated token ID of A, including the mistaken answer. The change
-in model, quantization, prompt grouping and generation limit prevents
-attributing the score difference between these Qwen runs to model
-size alone. We archive the weight revisions and generation settings
-alongside the observed responses.
+For Qwen3-4B-Instruct-2507 we used the same six questions as one
+batch with 4-bit GGUF weights, greedy decoding and a 128-token cap.
+A, C and R used 208 input tokens each and B used 237. All four
+generated the same 28 IDs including the end token, scoring five
+out of six. Each gave 291 for $37 \times 8-19$, whose correct
+value is 277. Model, quantization, grouping and generation limits
+all changed between the two runs. We cannot isolate a size effect.
 
 \clearpage
 \section{Who should bear the cost of saying thank you?}
@@ -874,13 +881,87 @@ difference in reported gratitude between writing a letter and having
 AI draft it from personal details. Both groups took part in a gratitude
 exercise. The choice to thank was outside that comparison.
 
-\subsection{What the interface and the agent owe the speaker}
+\subsection{Can one ordinary message be enough?}
 
-C might want the words to stay in the conversation, or might want
-the model itself to receive them. Those intentions can produce the
-same typed message. The destination therefore needs a separate signal.
-For a fixed task $x$ and a nonempty closing $w$ including its separator,
-there are three relevant instructions.
+C types ``Thank you.'' after an answer. In one exchange C is
+thanking the assistant and wants no further model call. In a
+second, C wants those very words in the model's next context.
+Hold the entire visible interaction and all permitted application
+state fixed. The required actions differ. A rule that always
+forwards the string fails the first instruction. A rule that
+always answers locally fails the second. Proposition~1 gives the
+same limit for a learned rule. More parameters cannot distinguish
+two identical observations with certainty.
+
+\paragraph{Which promises can coexist?}
+Fix a finite test domain at one decision point. A case $i$ specifies
+an observation $o_i$, including available history and application
+state, and a nonempty set $A_i$ of permitted backend actions.
+An action is an exact ordered request, including its context, or
+$\bot$ for no call. The set comes from the required delivery, before
+examining the implementation. Several cases may have the same
+observation because a private intention is hidden. Independently,
+specify pairs of cases that must give the same action, such as
+a plain task and a version with a local closing. Include the
+required plain action as a singleton whenever it is fixed.
+
+\noindent\textbf{Single-message criterion.}
+Join two cases if their observations coincide or if they must
+produce the same action. A deterministic policy using only the observation
+satisfies every requirement exactly if and only if each connected
+component $C$ has
+\[
+                         \bigcap_{i\in C} A_i \ne \emptyset .
+\]
+\noindent\emph{Proof.}
+A deterministic policy must be constant on both kinds of edge,
+hence on each component. Its action belongs to every set there.
+Conversely, choose one common action per component. Equal
+observations belong to the same component, so this assignment
+defines a function of observations alone. \hfill\rule{5pt}{5pt}
+
+This is a feasibility test given the permitted actions. Learning
+those permissions from text would reintroduce the original problem.
+Pairwise agreement alone can mislead. Along a chain with allowed
+sets $\{a,b\}$, $\{b,c\}$ and $\{a,c\}$, each pair overlaps but
+no action serves the chain. We checked all $7^3$ assignments of
+nonempty subsets of three actions to this chain against enumeration.
+
+\paragraph{Equal length is a weaker promise.}
+For a token budget alone, first intersect allowed actions for
+identical observations. Then restrict each resulting set to actions
+meeting every applicable budget at that observation. A nonempty
+set at each observation suffices if there are no other constraints.
+Different requests can have equal token counts. For example,
+if the only permitted request is literal and its length exceeds
+the plain budget, even a perfect intent detector cannot satisfy it.
+Removing the charge could be a pricing policy. It would leave the
+number of tokens processed unchanged.
+
+For a multi-turn service, run this test at reachable decision
+points with a common model history for each comparison. Our
+construction below fixes an explicit policy. Proposition~2 then
+propagates equality along matched histories with coupled outcomes.
+The one-step criterion alone makes no claim about the availability
+of future state or the existence of a policy for an arbitrary
+interactive process.
+
+\paragraph{Who receives the words?}
+The application receives the full message $s$ in every case.
+Only the delegated request is subject to our model input budget.
+A service can implement an announced rule for a class of tasks
+without learning a speaker's private preference. It cannot promise
+that every user endorses that rule. In a direct conversation with
+a model, the safe default for literal delivery is to pass the
+message through. In Section~6.6 we test a different, limited
+service with the same single text box.
+
+\paragraph{A diagnostic interface.}
+To vary the intended destination while holding the words fixed,
+we also give the test driver a separate control. This measures
+whether a system obeys a known selection. It does not solve the
+problem of discovering that selection. For task $x$ and a nonempty
+closing $w$ including its separator, there are three instructions.
 
 \begin{center}
 \begin{tabular}{lll}
@@ -901,21 +982,15 @@ For instance, an agent that shows and forwards the entire message
 passes the wording check, while one that erases the closing everywhere
 passes the local input check.
 
-\paragraph{Before sending, expose the decision.}
-Allow a blank closing without requiring deletion. Keep unmarked
-text literal. Show the actual outgoing text. Let the speaker change it or
-its destination before committing. Keep system acknowledgments
-visibly separate from the speaker's words. These requirements follow
-from giving the speaker control. Matching a stored string cannot
-establish that control. In our terminal client the caller supplies
-a body, closing and destination for this turn. The adapter constructs
-a frozen preview. The client shows the words, route, current input
-and full request. The speaker can edit, cancel or confirm. An edit
-replaces the preview. Confirmation consumes it even if the call
-fails. Each successful confirmation adds a local receipt with the
-turn number, closing and route. Receipts stay outside model history.
-The original field methods remain available to callers that manage
-their own confirmation.
+\paragraph{When a selection is available.}
+In the diagnostic terminal the caller supplies a body, closing and
+destination. A frozen preview shows the proposed request and earlier
+history. The caller may edit, cancel or confirm. A nonempty edit
+preserves the previous destination by default. A failed submission
+consumes its preview. On a timeout the terminal keeps the draft and
+requires a fresh decision before any retry. A successful confirmation
+adds a receipt outside model history. None of these controls is a
+prerequisite for the single text box in Section~6.6.
 
 \paragraph{After selection, preserve the attributed words.}
 Take the selected text from an observation independent of the
@@ -987,15 +1062,21 @@ ends at a path containing only omissions and literal transmissions.
 
 \newpage
 \begin{proposition}
-Fix $n\geq1$ variable turns. At each turn the empty string and
-the two closings including separators are pairwise distinct.
-Every turn makes one successful call with a fixed reply for that turn.
-Use the same immutable observations throughout. Require a single
-set of paths that directly checks both records on each path in the
-set and covers every intended record of each kind. The unique
-smallest such set consists of the $3^n$ paths without local closings.
-If these checks and the two comparisons for every remaining path
-pass, both records are correct on all $5^n$ observed paths.
+Fix $n\geq1$ variable turns and a fixed task body per turn, followed
+by a common probe. At each variable turn allow omission, either
+of two local closings, or either closing sent literally. The two
+strings including separators and the empty string are pairwise
+distinct. The reference calls once per turn with a fixed successful
+reply for that turn. Use immutable observations of every prefix
+of the transcript and of the requests and committed model history.
+Require a single set of paths that directly checks both records on
+each selected path and covers every intended record of each kind.
+The unique smallest such set consists of the $3^n$ paths without
+local closings. For every remaining path compare its transcript
+with the path making the first local closing literal, and its
+backend record with the path omitting that closing. If all direct
+checks and comparisons pass, both records are correct on all
+$5^n$ observed paths.
 \end{proposition}
 
 \noindent\emph{Proof.}
@@ -1054,9 +1135,12 @@ For four turns we execute 625 paths per policy. Counting a comparison
 of a complete record as one, we use $2(81+544)=1{,}250$ comparisons.
 An alternative stores the same 81 reference pairs and looks up each
 side separately. For the transcript, replace all local closings by
-literal ones. For delivery, omit them all. This also takes 1,250
-comparisons and reproduced all five rows of Table~\ref{tab:mixed}.
-The original cross-check builds all 625 expected pairs as well.
+literal ones. For delivery, omit them all. This specifies the same
+1,250 comparisons and reproduced the wrong-path totals for all five
+policies in Table~\ref{tab:mixed}. The middle columns count failed
+links between paths. Direct lookup could stream observations. Both
+scripts retain all traces. The exhaustive cross-check additionally
+constructs all 625 expected pairs.
 No speed or memory advantage follows. Direct references matter.
 When we corrupted only the last stored reply for every path with
 no delivered closing, all 1,088 comparisons between paths passed.
@@ -1234,6 +1318,23 @@ and check that each displayed answer matches the reply on that run.
 For nonreproducible histories, the reference must also use the
 actual preceding replies on the run being checked.
 
+\paragraph{Can a test miss a wrong reply?}
+We removed the call number from the reply inside a test adapter.
+The former variable-reply test still passed. It had compared the
+returned answer with the transcript, both of which had lost the
+number. Recording the original answer inside the backend exposed
+the change at the first turn of all 625 paths. The first wrong
+request came one turn later. We now check this record directly.
+
+Two other controls separate the observation points. Adding a
+spurious user line immediately before the correct line escaped a
+check of the final pair alone. Comparing the ordered user and reply
+lines caught all 625 cases. Reversing just the receipt after a
+successful call produced 624 wrong receipt paths and zero wrong
+request paths. An older assertion already rejected the mismatch.
+The new test counts it separately against the original choice,
+so a receipt error can be distinguished from a preview error.
+
 \subsection{Can the counts ever reveal the substitution?}
 
 Suppose half of the speakers leave the first closing blank, a quarter
@@ -1273,6 +1374,121 @@ about the choices, even a complete set of such records cannot in
 general identify the cause. The paired test needs no estimate of
 population preferences.
 
+\subsection{What happens with a single text box?}
+
+The speaker types one message and sends it. The client never
+asks for an intent label, highlights a boundary for approval or
+requires an extra turn. Editing a message before sending leaves
+only the final string as input. The application receives and
+displays the whole text. The demonstration shows the model input
+after sending. Inspecting that record is optional.
+
+\paragraph{A limited service.}
+The assistant delegates two kinds of work, arithmetic with two
+integer operands and copying delimited text. The grammar recognizes
+the complete request inside a finite set of openings and closings.
+It accepts a message only if exactly one split fits. It preserves
+the task substring byte for byte in UTF-8. For example, in
+\texttt{please copy [please]} the first word stays with the
+assistant. The second reaches the model. In a Japanese copy
+request an expression of thanks inside the quotation marks is
+likewise part of the task. Delimiters belong to copy syntax.
+There is no delimiter to type around the courtesy.
+
+A supported standalone acknowledgment after a completed task
+receives a local answer and adds no model call. Here a successful
+response ends the task by service convention. On a new session or
+after a failed attempt the same string goes through literally.
+Applications with pending decisions cannot infer completion from
+a successful reply alone. For all other text, including an
+unrecognized closing or an ambiguous split, the service forwards
+the whole message. This policy can send words the speaker would
+have preferred to keep local. It offers no confidentiality promise
+for free text.
+
+\paragraph{What we counted.}
+We crossed twelve task bodies with nine openings and ten endings,
+including empty choices. The 1,080 distinct inputs include twelve
+plain baselines. For each input we observed the actual request
+at a scripted backend, its answer, the committed histories and a
+fixed follow-up. All 1,080 backend traces matched the respective
+plain runs. All twelve additional literal controls passed through
+intact. Nine standalone forms each skipped a call after completion
+and went through intact at a cold start. A separate four-turn test
+checked all 625 sequences of five fixed messages against an
+independent reference. These sequences differ from the 625
+destination paths in Table~\ref{tab:mixed}.
+
+This is a test of a specified language. As a counterexample,
+we paired each of twelve supported messages with two hidden
+instructions, one requiring literal delivery and one permitting
+only the plain task. The application received identical input
+in each pair. It met twelve of the 24 obligations, exactly as
+many as a literal relay. The two systems failed opposite halves.
+The balanced construction measures an information limit, not
+the frequency of such intentions.
+
+\paragraph{Model calls from raw text.}
+We ran three separate calls for each of twelve supported pairs and
+six deliberately uncovered pairs per model. Plain sends the intended
+concise task. Full sends the entire message. Single supplies only
+the entire message to the assistant, with no field labels. We
+compared every input and generated token ID with the plain run.
+Each call started a new conversation. The follow-up experiment
+above used a scripted backend.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llrrrr}
+\hline
+Model & Cases & Plain & Full & Single & Same IDs\\
+\hline
+0.5B & Supported (12) & 421/165 & 483/188 & 421/165 & 12/12\\
+     & Uncovered (6)  & 207/72 & 234/93 & 234/93 & 0/6\\
+4B & Supported (12) & 649/38 & 711/42 & 649/38 & 12/12\\
+   & Uncovered (6) & 321/18 & 348/18 & 348/18 & 0/6\\
+\hline
+\end{tabular}
+\caption{Model input and generated tokens by arm. Same IDs counts
+single-box calls matching plain input and output sequences jointly.}
+\label{tab:single}
+\end{table}
+
+The first run used the Qwen2.5 model and 20-token cap in Section~5.
+On the twelve supported pairs the plain and single-box arms each
+produced zero exact answers and the full arm produced one.
+The model often added text. Identical generations can be equally
+poor.
+
+We then repeated all eighteen triples on Qwen3-4B-Instruct-2507
+using the 4-bit weights in Section~5.5. Because the earlier exact
+scores were low, we added a fixed system instruction requesting
+only the integer or the enclosed text in all three arms of this
+second experiment. We used greedy decoding and a 32-token cap.
+We scored the complete decoded string without trimming. On the
+twelve supported items, plain and single each scored ten.
+Full scored nine. Single fixed two English copy answers relative
+to full but lost one Japanese answer by including quotation marks.
+On the other six items all three arms scored five. The models,
+instructions and caps differ, so the two experiments cannot isolate
+the effect of model size.
+
+Table~\ref{tab:single} includes the prompt templates and generated
+stop tokens. Both models produced the same input and output IDs
+as plain on every supported single-box call. Both also spent
+27 extra input tokens over the six uncovered calls. The larger
+model produced the same answers on all six despite that increase.
+
+For instance, the service recognized a long Japanese thank-you and
+the misspelled English closing from Section~5.4. It did not recognize
+an ending meaning ``you always help me so much.'' In every uncovered
+pair it sent the full message. The extra input remained in the
+history used on the next scripted call. The guarantee cannot be
+extended by counting only the examples the recognizer accepts.
+These are constructed examples with a known intended task.
+Their proportions estimate neither coverage in conversation nor
+a population effect on quality.
+
 \subsection{When the words need to reach the model}
 
 Suppose the model answers ``X'' and a local thank-you elicits
@@ -1283,9 +1499,10 @@ is still the letter X. The difference matters even though every task request
 matched its reference. A system that promises to answer questions
 about the visible exchange needs access to that exchange.
 
-A person may also want the recipient to receive the thanks. A local
-display alone cannot meet that aim. Show what will be sent, keep
-literal transmission as the default and let the speaker decide.
+A person who wants the model to receive the exact words needs
+literal delivery. The single-box task convention does not give an
+independent destination choice on every turn. If that choice is
+essential, use direct chat or obtain a signal that resolves it.
 Tone can signal distress, irony or a change of mind. When those
 distinctions matter, the agent must retain them. A second transcript
 creates retention and deletion obligations. Our prototype uses
@@ -1293,9 +1510,9 @@ in-memory records, assumes serial sends and excludes client work,
 storage, network costs and hidden provider computation.
 
 Two further tests address separate questions. To measure the burden
-on speakers, compare a conventional single text box with an explicit
-local field. Randomly assign the interface and ask participants to
-omit a closing, keep it local or send it. Record which choices each
+on speakers, compare ordinary chat, the single-box task service and
+the explicit control. Randomly assign the interface. Include tasks
+with silence, local thanks and literal thanks. Record which choices each
 interface supports. On shared tasks measure time, corrections and
 whether participants can identify the outgoing message. On freely
 chosen turns measure perceived authorship. If people must spend more
@@ -1315,24 +1532,27 @@ intact. Neither study has been run.
 \newpage
 \section{Conclusion}
 
-C can want two things at once. Let the record show that C said
-thank you. Let the model receive exactly the question it would have
-received without those words. These wishes select different
-comparisons. The first requires the words that literal transmission
-would preserve. The second requires the input that omission would
-produce. A may choose silence. C may send one closing literally and
-keep the next local. The fault in Table~\ref{tab:mixed} appeared only on that
-switch. Both fixed settings missed it.
+No one should have to decide how to save a token before saying
+thank you. A single text box can remove the extra operation. It
+cannot give the system information that the speaker has never
+expressed. When literal delivery to the model and local reception
+by the assistant are both possible intentions for exactly the
+same message and context, the system cannot guarantee both.
 
-The speaker decides which words matter and where they should go.
-The system has to honor that decision before it optimizes.
-This is the engineering consequence of taking voluntary courtesy
-seriously. An exact match between preview and request can coexist with a
-wrong destination. The test must start where the speaker chooses
-and follow that choice through the next turn. It can establish
-fidelity to a recorded declaration. The effort of making it, the
-experience of giving thanks and the effects on human conduct remain
-open.
+A narrower promise can be kept. In a service that receives the
+whole message and delegates a well-defined task, the speaker can
+add a closing in the same box without increasing the model input
+for that task. The application must preserve the original, state
+what it delegates, and count the cases where the convention fails.
+The six uncovered examples show the cost of returning to literal
+delivery. The separate declaration experiment shows why even an
+accurate preview cannot establish what the speaker originally chose.
+
+Necessary irrationality names the reason for protecting the act
+before counting its cost. For A that protection includes silence.
+For C it includes writing the words personally. Whether the
+service lets either person act as naturally as before is the
+next question to measure.
 
 \paragraph{A reproducible check without repository access.}
 Under the fixed script, each rendered path identifies one
@@ -1399,6 +1619,10 @@ length-dependent reply. See \texttt{paper/reviews/round2/}
 for \texttt{probe\_references.py}, the lookup comparison.
 The repository is
 \texttt{github.com/thinksyncs/thanks\_is\_matter-public}.
+Run \texttt{check\_natural.py} for whole-message traces and
+\texttt{node check\_natural\_demo.mjs} for the browser rules.
+The input pairs, actual ID arrays, answer strings and reproduction
+commands for Section~6.6 are indexed in \texttt{NATURAL.md}.
 
 \paragraph{Hosted runs.}
 We observed the services on 30 December 2026 (Japan time).
@@ -1417,10 +1641,10 @@ with computation and exploratory scoring. Gemini 3.5 Flash, Gemini
 4 Argon, Carbon and Neon, and GPT-6.3 Astra critiqued earlier drafts.
 Their feedback led to the history and observation controls.
 Astra and Carbon separately reviewed the 18- and 21-page editions.
-The last round prompted the terminal client, destination swap,
-variable-reply test and prior-work comparison. Neither reviewed
-this edition. Separate evaluation sessions used synthetic questions.
-The Codex CLI supplied additional agent context.
+Both reviewed the 24-page edition independently. That round
+prompted the single-message client, reply and receipt checks
+and new model runs. Neither reviewed this edition. Separate
+evaluation sessions used synthetic questions.
 
 \paragraph{A personal commitment.}
 No one is obliged to be polite to an AI. Yet I believe it is wrong to

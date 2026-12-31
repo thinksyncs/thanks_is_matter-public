@@ -1,31 +1,44 @@
-name: One-message Qwen3 4B experiment
+name: Verify one-box delivery and rebuild the paper
 on:
   push:
     branches: [build/single-input-edce76e]
 permissions:
   contents: read
 jobs:
-  qwen:
+  verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Install pinned inference runtime in a disposable environment
+      - name: Replay the one-box experiments and earlier controls
         run: |
           set -eo pipefail
-          python3 -m venv "$RUNNER_TEMP/model"
-          source "$RUNNER_TEMP/model/bin/activate"
-          export CMAKE_BUILD_PARALLEL_LEVEL=4
-          export CMAKE_ARGS="-DGGML_NATIVE=ON -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF"
-          python3 -m pip install -q llama-cpp-python==0.3.38
-      - name: Load the pinned 4B model and run the same 54 calls
+          python3 --version
+          node --version
+          python3 -B -m unittest
+          python3 -B -O -m unittest test_confirmation
+          python3 -B check_natural.py | diff -u data/natural_audit.json -
+          node check_natural_demo.mjs
+          python3 -B check_natural_results.py
+          python3 -B check_delivery.py | diff -u data/delivery_audit.json -
+          python3 -B check_history.py | diff -u data/history_audit.json -
+      - name: Verify three archived editions and replay the old counterexamples
         run: |
           set -eo pipefail
-          source "$RUNNER_TEMP/model/bin/activate"
-          curl -fsSL --retry 2 --max-time 450 https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf -o "$RUNNER_TEMP/model.gguf"
-          python3 -B natural_qwen3.py "$RUNNER_TEMP/model.gguf" > data/natural_qwen3.json
-          python3 -B -c "import json, natural_qwen; natural_qwen.summarize(json.load(open('data/natural_qwen3.json')))"
-          git hash-object data/natural_qwen3.json
-          base64 -w 2048 data/natural_qwen3.json | awk '{print "QWENpart" NR "=" $0}'
+          python3 -B paper/reviews/verify_packet.py
+          python3 -B paper/reviews/round2/verify_packet.py
+          python3 -B paper/reviews/round3/verify_packet.py
+          python3 -B paper/reviews/round3/probe_reply.py
+          python3 -B paper/reviews/round3/probe_output.py
+          python3 -B paper/reviews/round3/probe_receipt.py
+      - name: Rebuild the PDF and compare its bytes
+        run: |
+          set -eo pipefail
+          curl -fsSL --retry 2 https://registry.npmjs.org/texlive/-/texlive-1.2.0.tgz -o texlive.tgz
+          node paper/build.mjs texlive.tgz paper/alphaxiv.tex out
+          grep 'Output written on' out/alphaxiv.log
+          cmp out/alphaxiv.pdf paper/alphaxiv.pdf
+          git hash-object out/alphaxiv.pdf
+          if command -v pdffonts; then pdffonts out/alphaxiv.pdf; fi
