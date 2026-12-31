@@ -22,10 +22,10 @@ CASES = [
          '            reply = self.backend(request)\n'),
     ], "rollback"),
     ("drop_local_original", [
-        ('        self.display.extend((("user", text), ("assistant", reply)))\n',
+        ('        self._display += (("user", text), ("assistant", reply))\n',
          '        if d.prompt is not None:\n'
-         '            self.display.append(("user", text))\n'
-         '        self.display.append(("assistant", reply))\n'),
+         '            self._display += (("user", text),)\n'
+         '        self._display += (("assistant", reply),)\n'),
     ], "commit"),
 ]
 

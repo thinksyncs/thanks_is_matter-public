@@ -60,10 +60,13 @@ def observe(path, fault):
             literal = True
         if fault == "after_literal" and local and i and path[i - 1] in (3, 4):
             literal = True
-        if literal or not closing:
-            chat.send(body + closing)
-        else:
-            chat.send_parts(body, after=closing)
+        # Inject faults in the declaration. The adapter owns the routing.
+        route = "literal" if literal or not closing else "local"
+        plan = chat.preview(body, closing=closing, destination=route)
+        chat.confirm(plan)
+        assert plan.request == calls[-1]
+        receipt = chat.receipts[-1]
+        assert (receipt.turn, receipt.closing, receipt.destination) == (i + 1, closing, route)
         d.append(tuple(chat.display))
         b.append((tuple(calls), chat.model))
     return tuple(d), tuple(b)

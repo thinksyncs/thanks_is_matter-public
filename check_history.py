@@ -31,7 +31,7 @@ class NoCall(Chat):
     """Give the display the strongest possible advantage: know the script."""
     def _deliver(self, d):
         answer = self.script[len(self.display) // 2]
-        self.display.extend((("user", d.shown), ("assistant", answer)))
+        self._display += (("user", d.shown), ("assistant", answer))
         return answer
 
 

@@ -8,6 +8,8 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+# This probe documents the 21-page edition, including its type errors.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "reviewed"))
 from check_choice import CLOSINGS, TASKS, FOLLOW_UP
 from courtesy import Chat, project
 

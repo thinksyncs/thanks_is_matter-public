@@ -65,11 +65,83 @@ def project(text: str, *, mode: Mode, complete: bool = False) -> Decision:
     return Decision(text, body)
 
 
+Destination = Literal["literal", "local"]
+
+
+@dataclass(frozen=True)
+class Preview:
+    """One exact proposal, valid only in the chat that issued it."""
+    body: str
+    closing: str
+    destination: Destination
+    shown: str
+    prompt: str
+    request: History
+
+
+@dataclass(frozen=True)
+class Receipt:
+    """Local annotation of a successfully confirmed turn, outside model context."""
+    turn: int
+    closing: str
+    destination: Destination
+
+
 @dataclass
 class Chat:
+    """Serial, in-memory mediator. The caller observes the original choice."""
     backend: Backend
-    display: list[Message] = field(default_factory=list, init=False)
     model: History = field(default=(), init=False)
+    _display: History = field(default=(), init=False, repr=False)
+    _receipts: tuple[Receipt, ...] = field(default=(), init=False, repr=False)
+    _pending: Preview | None = field(default=None, init=False, repr=False)
+
+    @property
+    def display(self) -> list[Message]:
+        """Compatibility snapshot. Editing this list cannot change the record."""
+        return list(self._display)
+
+    @property
+    def transcript(self) -> History:
+        return self._display
+
+    @property
+    def receipts(self) -> tuple[Receipt, ...]:
+        return self._receipts
+
+    def preview(self, body: str, *, closing: str = "",
+                destination: Destination = "literal") -> Preview:
+        """Replace any outstanding proposal without calling the backend.
+
+        The closing includes its own separator. Empty means omission.
+        The prompt and full request are exact, including all whitespace.
+        """
+        self._pending = None
+        if not isinstance(body, str) or not isinstance(closing, str):
+            raise TypeError("body and closing must be text")
+        if not body.strip() or destination not in ("literal", "local"):
+            raise ValueError("expected a task and a known destination")
+        shown = body + closing
+        prompt = body if destination == "local" else shown
+        plan = Preview(body, closing, destination, shown, prompt,
+                       self.model + (("user", prompt),))
+        self._pending = plan
+        return plan
+
+    def cancel(self, plan: Preview) -> None:
+        """An older prompt or a plan from another chat cannot cancel this one."""
+        if plan is None or plan is not self._pending:
+            raise ValueError("preview is no longer current")
+        self._pending = None
+
+    def confirm(self, plan: Preview) -> str:
+        """Consume the current preview once, including on a failed call."""
+        self.cancel(plan)
+        if plan.request != self.model + (("user", plan.prompt),):
+            raise ValueError("history changed since preview")
+        reply = self._deliver(Decision(plan.shown, plan.prompt))
+        self._receipts += (Receipt(len(self._display) // 2, plan.closing, plan.destination),)
+        return reply
 
     def send(self, text: str, *, mode: Mode = "literal", complete: bool = False) -> str:
         return self._deliver(project(text, mode=mode, complete=complete))
@@ -80,6 +152,8 @@ class Chat:
         No inference, recasing or stripping occurs here. Use send(text) if the
         boundary is uncertain, including when the word is itself task data.
         """
+        if not isinstance(body, str) or not isinstance(opening, str):
+            raise TypeError("body and opening must be text")
         if opening not in ("", "please ", "Please ") or not body.strip():
             raise ValueError("expected an optional please opening and a nonempty body")
         return self.send_parts(body, before=opening)
@@ -98,9 +172,11 @@ class Chat:
         return self._deliver(Decision(before + body + after, body))
 
     def _deliver(self, d: Decision) -> str:
+        self._pending = None
         text = d.shown
         if d.prompt is None:
-            assert d.local_reply is not None
+            if not isinstance(d.local_reply, str):
+                raise ValueError("expected a local reply")
             reply = d.local_reply
         else:
             request = self.model + (("user", d.prompt),)
@@ -108,5 +184,5 @@ class Chat:
             if not isinstance(reply, str):
                 raise TypeError("backend must return text")
             self.model = request + (("assistant", reply),)
-        self.display.extend((("user", text), ("assistant", reply)))
+        self._display += (("user", text), ("assistant", reply))
         return reply

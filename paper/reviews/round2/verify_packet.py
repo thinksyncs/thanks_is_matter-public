@@ -17,14 +17,15 @@ def main():
     packet = bytearray(meta["question"].encode())
     for item in meta["files"]:
         name = item["path"]
-        content = (ROOT / name).read_bytes()
+        archived = HERE / "reviewed" / name
+        content = (archived if archived.is_file() else ROOT / name).read_bytes()
         blob = sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
         if blob != item["git_blob"]:
             raise SystemExit(f"Different Git blob for {name}. Use the reviewed revision.")
         packet.extend(f"\n\n===== {name} =====\n".encode())
         packet.extend(content)
     verify(packet, meta["carbon"]["request_sha256"], "Carbon text input")
-    verify((ROOT / "paper/alphaxiv.pdf").read_bytes(), meta["pdf_sha256"], "PDF")
+    verify((HERE / "reviewed/paper/alphaxiv.pdf").read_bytes(), meta["pdf_sha256"], "PDF")
     for name in ("astra", "carbon"):
         report = meta[name]
         verify((HERE / report["report"]).read_bytes(), report["report_sha256"], name)

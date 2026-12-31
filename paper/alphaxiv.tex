@@ -28,28 +28,25 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can a speaker say thank you without adding a model input token? The act can matter to the speaker even
-when the recipient needs no thanks. We call the tension a
-\emph{necessary irrationality}. Voluntary courtesy requires a choice.
-The act looks wasteful if an evaluator counts the effort but ignores
-its value. We turn this distinction into a design requirement.
-When speakers mark a closing as local, the transcript must preserve
-their words as if sent literally. With fixed outcomes, the model
-requests and committed history must match those obtained by omitting
-the closing.
-We prove which reference paths suffice and are necessary under a
-paired testing rule. Separately, we check a bounded routing
-model in Quint.
-In a synthetic test, a fault changed all four selected closings on each of 81 paths yet
-preserved the distribution of transcripts paired with requests.
-A second fault passed separate tests of local and literal use but
-misrouted 284 of 625 paths when both options were available.
-On two small models, adding a separate local ``please'' left input
-and generated token IDs unchanged in 24 greedy comparisons. In two
-bilingual batches Gemini and ChatGPT each scored 18/18 on both
-literal and projected requests. Total tokens could increase after
-projection. The cost of declaring a field, general task equivalence and
-human effects remain open.
+Why should a speaker stop saying thank you when the recipient
+becomes a machine? Courtesy can look wasteful to an evaluator
+who counts effort but ignores the value of choosing how to speak.
+We call this tension a \emph{necessary irrationality}. The speaker
+must be free to decline as well as to thank. We add a separate
+engineering goal. A closing marked local should cost no additional
+model input tokens. Its wording should match literal delivery in
+the transcript, while requests and model history should match
+omission. We implement per-turn selection, preview and confirmation.
+Under a joint coverage rule, 81 reference paths suffice for four
+turns with two possible closings and fixed replies. All 625 paths
+still run. An injected routing fault passed both fixed settings but
+failed on 284 paths. In a separate terminal test, swapping destinations
+before preview preserved every speaker's words while violating
+624 original declarations. On two small models, a separate local
+``please'' preserved input and generated token IDs in 24 greedy
+comparisons with plain requests. This checks implementation fidelity.
+Quality relative to literal delivery, the effort of declaring a
+choice and effects on people remain open.
 \end{abstract}
 
 \section{What does the speaker get to keep?}
@@ -108,9 +105,11 @@ The design principle changes what counts as a successful system.
 An agent that suppresses every closing can match every task request
 and still fail the speaker. We give a test that compares one local
 choice with two alternatives, sending the words and omitting them.
-We characterize the smallest set of reference conversations needed
-for this comparison and construct a fault that appears only when a
-speaker switches between destinations.
+We then ask who supplied the choice against which the system was
+checked. A preview, a transcript and a complete log of model requests
+can all agree with one another after a single recording error. We
+test where each choice must be observed. The reference bound in
+Section~6.3 leaves the number of executions unchanged.
 
 \section{Related work and scope}
 
@@ -157,6 +156,15 @@ an independent task reference. The very same words must reach
 the model if the speaker marks them as task data.
 Section~6 combines these obligations to test changes of destination.
 
+\paragraph{Testing related runs.}
+Chen et al.~\cite{semi} use metamorphic relations to extend correctness
+beyond directly checked cases. Niu et al.~\cite{comer} combine such
+relations with coverage of factor combinations. Kuhn et al.~\cite{order}
+study faults that depend on event order. Here we cover two complete
+sequences, the words attributed to a speaker and the words delivered.
+We check equalities on observed runs only. Our reference construction
+uses these ideas and a classical matching criterion~\cite{godsil,barik}.
+
 \paragraph{Agent state.}
 The ISO standard for dialogue acts separates task functions from
 the management of social obligations~\cite{iso}. Recognizing thanks
@@ -188,7 +196,9 @@ $\bot$ for a local acknowledgment. Literal input is the default for a new turn.
 A standalone acknowledgment requires both an acknowledgment role and
 a completed task, as well as a match to a small set of complete forms.
 For a message supplied as a single string, the remaining marked roles
-use anchored templates. For example, marking only the leading word
+use anchored templates. A line feed, carriage return or backtick
+causes this interface to forward the whole input. The explicit field
+interface below has no such restriction. Marking only the leading word
 in ``Please copy this exact phrase: Thank you.''
 preserves the final two words. An unrecognized boundary causes the
 original to be sent. This fallback prioritizes content over token equality.
@@ -469,7 +479,10 @@ A Quint specification pairs a reference with a mediator. The reference
 reads a table of intended task bodies. The mediator computes them by
 cases. Eight input symbols describe an ordinary or decorated task,
 assent, refusal, literal thanks, a marked acknowledgment, a correction
-and a decorated literal. Two answer symbols, success or failure, and
+and a decorated literal. Input 7 puts a local decoration around
+literal thanks. Its intended body is the same symbol as undecorated
+thanks. The model cannot certify verbatim delivery of a different
+decorated string or a terminal user's choice. Two answer symbols, success or failure, and
 the next completion bit give $8\cdot2^3=64$ environment choices per
 state. The initial state is incomplete. A local step ignores the
 backend choices. An observer tracks the latest typed assent or refusal
@@ -781,6 +794,7 @@ attributing the score difference between these Qwen runs to model
 size alone. We archive the weight revisions and generation settings
 alongside the observed responses.
 
+\clearpage
 \section{Who should bear the cost of saying thank you?}
 
 Consider three people who open separate chats and type the same request,
@@ -893,10 +907,15 @@ text literal. Show the actual outgoing text. Let the speaker change it or
 its destination before committing. Keep system acknowledgments
 visibly separate from the speaker's words. These requirements follow
 from giving the speaker control. Matching a stored string cannot
-establish that control. The accompanying local demo previews the
-body to copy. The Python adapter accepts the caller's declaration
-and cannot enforce a preview. A prefilled field or a concealed
-destination can escape every check inside that adapter.
+establish that control. In our terminal client the caller supplies
+a body, closing and destination for this turn. The adapter constructs
+a frozen preview. The client shows the words, route, current input
+and full request. The speaker can edit, cancel or confirm. An edit
+replaces the preview. Confirmation consumes it even if the call
+fails. Each successful confirmation adds a local receipt with the
+turn number, closing and route. Receipts stay outside model history.
+The original field methods remain available to callers that manage
+their own confirmation.
 
 \paragraph{After selection, preserve the attributed words.}
 Take the selected text from an observation independent of the
@@ -937,7 +956,6 @@ not keystrokes, prompt tokens or bits it must retain after sending.
 A field or a prior setting can carry the signal. Section~3.4 instead
 bounds memory for later questions about the past.
 
-\newpage
 \subsection{Testing a change of destination across turns}
 
 A speaker can send thanks to the model today and keep the next
@@ -967,13 +985,17 @@ closing to literal. To check the backend record, switch it to omission.
 Each comparison removes one local choice. Following either chain
 ends at a path containing only omissions and literal transmissions.
 
+\newpage
 \begin{proposition}
-For this test, suppose every intended record of each kind must have
-a directly checked representative, and each anchor checks both kinds
-on the same path. The unique smallest set of anchors consists of the
-$3^n$ paths without local closings. Checking these anchors and the
-two comparisons above for every other path certifies both records
-on all $5^n$ observed paths.
+Fix $n\geq1$ variable turns. At each turn the empty string and
+the two closings including separators are pairwise distinct.
+Every turn makes one successful call with a fixed reply for that turn.
+Use the same immutable observations throughout. Require a single
+set of paths that directly checks both records on each path in the
+set and covers every intended record of each kind. The unique
+smallest such set consists of the $3^n$ paths without local closings.
+If these checks and the two comparisons for every remaining path
+pass, both records are correct on all $5^n$ observed paths.
 \end{proposition}
 
 \noindent\emph{Proof.}
@@ -991,17 +1013,12 @@ fixed. Equality of the observed records propagates the independent
 check at the end of the chain back to the starting path.
 \hfill\rule{5pt}{5pt}
 
-This is a bound on joint references under the stated rule.
-All paths still run. For four turns the construction uses 81
-anchors and 544 comparisons per kind. Without anchors, withholding
-all literal closings would pass every comparison. The intended
-records come from the choices, independently of the implementation.
-Grouping the paths by observed output would make the test circular. A backend whose answers depend on the
-forwarded closing can change the transcript. In that setting the
-display comparison must isolate the user's words or supply controlled
-replies as here.
+The records to cover come from the declarations. Grouping by
+observed output would make the test circular. Separate reference
+sets need not be unique. For one turn, omission and both local
+closings cover the transcripts, while omission and both literal
+closings cover delivery.
 
-\clearpage
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{lrrrr}
@@ -1022,10 +1039,33 @@ all 625 paths are also checked directly.}
 \label{tab:mixed}
 \end{table}
 
+\paragraph{What is minimized?}
+View attributed sequences and delivered sequences as the two sides
+of a bipartite graph. Each path is an edge. Covering both sides with
+$3^n$ edges requires a perfect matching. Order both sides by nonblank
+count with the same tie order. Delivery can erase a closing and
+otherwise keeps it unchanged. The matrix is lower triangular with
+ones on the diagonal. Godsil's criterion~\cite{godsil,barik} therefore
+gives the same uniqueness result. Each diagonal pair determines
+exactly one path. The application here is the choice of two records
+and the comparisons that connect them.
+
+For four turns we execute 625 paths per policy. Counting a comparison
+of a complete record as one, we use $2(81+544)=1{,}250$ comparisons.
+An alternative stores the same 81 reference pairs and looks up each
+side separately. For the transcript, replace all local closings by
+literal ones. For delivery, omit them all. This also takes 1,250
+comparisons and reproduced all five rows of Table~\ref{tab:mixed}.
+The original cross-check builds all 625 expected pairs as well.
+No speed or memory advantage follows. Direct references matter.
+When we corrupted only the last stored reply for every path with
+no delivered closing, all 1,088 comparisons between paths passed.
+Only the all-blank anchor failed. Direct lookup found all 81 errors.
+
 \paragraph{A fault that requires a switch.}
 The last control in Table~\ref{tab:mixed} sends a local closing
-whenever the immediately preceding turn sent a nonempty closing
-literally. It passes all 81 paths that use only local closings and
+when the preceding declaration was literal with a nonempty
+closing. It passes all 81 paths that use only local closings and
 omissions, and all 81 that use only literal closings and omissions.
 The two sets share the all-blank path. Yet 284 paths are wrong
 when the speaker can switch destinations. There are three possible
@@ -1038,7 +1078,9 @@ A backend comparison fails exactly when the first local closing
 immediately follows a literal closing. For first local turns two,
 three and four this gives $4(25+15+9)=196$. Changing an earlier
 local choice to omission leaves a later error in both runs.
-All faults were injected for this test.
+All faults were injected into declarations for this test. The
+adapter selects the payload. The driver confirms each preview
+and compares it with the recorded call and receipt.
 
 \subsection{What can an audit miss?}
 
@@ -1139,8 +1181,58 @@ For an interface claim, observe the confirmed selection before
 the component under test and compare it with the output the speaker
 can actually inspect. The test here manipulates strings. It provides
 no evidence about a physical screen or a person's understanding.
-An auditor can compare each pair during the test and retain only
-the counts.
+
+\paragraph{What if only the destination changes?}
+C types the same thanks in two conversations. In one, C chooses
+literal delivery. In the other, C chooses local display and a
+recorder changes it to literal delivery before preview. From the
+preview onward, the two runs can be identical. No test confined
+to those records can distinguish them. To test this step the
+auditor needs an independent observation of the original destination.
+
+We ran the terminal client's input and output functions with
+scripted keystrokes on all 625 paths and again with a fault.
+The driver fixed the intended words and destinations before
+the first keystroke. The fault exchanged local and literal for
+each nonempty closing just before the adapter built the preview.
+The script always confirmed, even when the preview text
+disagreed with the original choice. It captured the preview
+before confirmation and compared its full request with the
+request observed on entry to the backend.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}
+\hline
+Paths passing at every turn & Normal & Swapped\\
+\hline
+Speaker's words match the original & 625 & 625\\
+Preview request matches actual request & 625 & 625\\
+Preview destination matches original choice & 625 & 1\\
+Receipt destination matches original choice & 625 & 1\\
+Backend record matches original choice & 625 & 1\\
+\hline
+\end{tabular}
+\caption{Scripted terminal sessions, five calls per path. Only the
+all-blank path survives a swap without a change of destination.}
+\label{tab:terminal}
+\end{table}
+
+The discrepancy in Table~\ref{tab:terminal} appeared in the text before
+sending. Separate scripts exercised editing and cancellation.
+We did not measure whether a person would notice the discrepancy.
+An auditor can compare declarations and previews as the test runs
+without retaining a second permanent log.
+
+\paragraph{When replies depend on delivery.}
+We replaced the scripted answer with the call number and the
+length of the current input. Even with correct routing, all 544
+local-to-literal transcript comparisons failed. All 544 comparisons
+of just the speaker's words passed, as did all 544 backend comparisons
+with omission. Outside Proposition~3, compare attributed words alone
+and check that each displayed answer matches the reply on that run.
+For nonreproducible histories, the reference must also use the
+actual preceding replies on the run being checked.
 
 \subsection{Can the counts ever reveal the substitution?}
 
@@ -1197,7 +1289,7 @@ literal transmission as the default and let the speaker decide.
 Tone can signal distress, irony or a change of mind. When those
 distinctions matter, the agent must retain them. A second transcript
 creates retention and deletion obligations. Our prototype uses
-in-memory lists, assumes serial sends and excludes client work,
+in-memory records, assumes serial sends and excludes client work,
 storage, network costs and hidden provider computation.
 
 Two further tests address separate questions. To measure the burden
@@ -1220,6 +1312,7 @@ uncertainty and total tokens. A loss beyond the margin would challenge
 substitution for literal delivery while leaving plain-input equality
 intact. Neither study has been run.
 
+\newpage
 \section{Conclusion}
 
 C can want two things at once. Let the record show that C said
@@ -1228,15 +1321,18 @@ received without those words. These wishes select different
 comparisons. The first requires the words that literal transmission
 would preserve. The second requires the input that omission would
 produce. A may choose silence. C may send one closing literally and
-keep the next local. Our last routing fault appeared only on that
+keep the next local. The fault in Table~\ref{tab:mixed} appeared only on that
 switch. Both fixed settings missed it.
 
 The speaker decides which words matter and where they should go.
 The system has to honor that decision before it optimizes.
 This is the engineering consequence of taking voluntary courtesy
-seriously. The evidence establishes conditional routing after a
-declaration. The effort of making it, the experience of giving
-thanks and the effects on human conduct remain open.
+seriously. An exact match between preview and request can coexist with a
+wrong destination. The test must start where the speaker chooses
+and follow that choice through the next turn. It can establish
+fidelity to a recorded declaration. The effort of making it, the
+experience of giving thanks and the effects on human conduct remain
+open.
 
 \paragraph{A reproducible check without repository access.}
 Under the fixed script, each rendered path identifies one
@@ -1297,6 +1393,10 @@ script. Run
 \texttt{probe\_carbon\_high.py} checks routing and the fifth request.
 The final-reply and rendering checks are in
 \texttt{probe\_final\_commit.py} and \texttt{probe\_observation.py}.
+Run \texttt{python3 -m unittest test\_choice\_cli} for
+Table~\ref{tab:terminal}. Run \texttt{test\_confirmation} in the same way for the
+length-dependent reply. See \texttt{paper/reviews/round2/}
+for \texttt{probe\_references.py}, the lookup comparison.
 The repository is
 \texttt{github.com/thinksyncs/thanks\_is\_matter-public}.
 
@@ -1313,22 +1413,14 @@ the goal of protecting the choice at no additional model input cost.
 OpenAI ChatGPT and Codex drafted most of the English text, assisted
 with literature searches, developed the code and Quint specification,
 ran the experiments and analyzed the outputs. GPT-6.1 Sol assisted
-with cloud execution, technical checks and an exploratory label
-scoring exercise excluded from the generation results. GPT-6.3 Astra,
-Gemini 3.5 Flash and Gemini 4 Argon reviewed earlier drafts. Astra
-and Argon also reviewed the version containing the initial choice
-audit and the author's closing note. Astra suggested the stale reply
-control. Astra and Argon later checked the expanded audit.
-Gemini 4 Carbon and Neon reviewed an earlier draft independently.
-Their critiques prompted the checks of retries, population shifts,
-standalone thanks and the fifth request. Astra and Carbon independently reviewed the
-subsequent 18-page draft. Their critiques prompted tests of the final
-reply and the observation boundary. ChatGPT and Codex helped derive
-the joint reference result, write the new tests and revise the paper.
-The reviews in the repository concern the earlier text.
-Evaluation used separate sessions with synthetic
-user messages. The Codex CLI also supplied agent context. Reviewer
-judgments were never task scores.
+with computation and exploratory scoring. Gemini 3.5 Flash, Gemini
+4 Argon, Carbon and Neon, and GPT-6.3 Astra critiqued earlier drafts.
+Their feedback led to the history and observation controls.
+Astra and Carbon separately reviewed the 18- and 21-page editions.
+The last round prompted the terminal client, destination swap,
+variable-reply test and prior-work comparison. Neither reviewed
+this edition. Separate evaluation sessions used synthetic questions.
+The Codex CLI supplied additional agent context.
 
 \paragraph{A personal commitment.}
 No one is obliged to be polite to an AI. Yet I believe it is wrong to
@@ -1342,8 +1434,8 @@ On this point I will not compromise.
 
 \clearpage
 \begin{thebibliography}{99}
-\fontsize{9}{10.0}\selectfont\raggedright
-\setlength{\itemsep}{2pt}
+\fontsize{10}{12.7}\selectfont\raggedright
+\setlength{\itemsep}{4pt}
 \setlength{\parsep}{0pt}
 \setlength{\parskip}{0pt}
 \renewcommand{\doi}[1]{\mbox{doi:\,\texttt{#1}}}
@@ -1429,6 +1521,7 @@ Extension ID \texttt{ghcbaoccbiijejbjjgjgaihpgiebfend}.
 Mark deGroat. @ty -- Thank Your AI.
 Visual Studio Marketplace. Extension ID \texttt{MarkdeGroat.vscode-ty}.
 
+\newpage
 \bibitem{geminicli}
 Zim-Inn. Feature Request: Implement a `Comfort' or `Thanks'
 Command/Button to Acknowledge User Sentiment While Saving Tokens.
@@ -1479,5 +1572,35 @@ Harry Bunt, Volha Petukhova, Emer Gilmartin, Catherine Pelachaud,
 Alex Fang, Simon Keizer and Laurent Pr\'evot.
 The ISO Standard for Dialogue Act Annotation, Second Edition.
 \emph{LREC}, 549--558, 2020. \texttt{https://aclanthology.org/2020.lrec-1.69/}.
+
+\bibitem{semi}
+Tsong Yueh Chen, T.~H. Tse and Zhi Quan Zhou.
+Semi-Proving: An Integrated Method for Program Proving, Testing, and Debugging.
+\emph{IEEE Transactions on Software Engineering}, 37(1), 109--125, 2011.
+\doi{10.1109/TSE.2010.23}.
+
+\bibitem{comer}
+Xintao Niu, Yanjie Sun, Huayao Wu, Gang Li, Changhai Nie, Yu Lei and Xiaoyin Wang.
+Enhance Combinatorial Testing with Metamorphic Relations.
+\emph{IEEE Transactions on Software Engineering}, 48(12), 5007--5029, 2022.
+\doi{10.1109/TSE.2021.3131548}.
+
+\bibitem{order}
+D. Richard Kuhn, James M. Higdon, James F. Lawrence, Raghu N. Kacker and Yu Lei.
+Combinatorial Methods for Event Sequence Testing.
+\emph{First International Workshop on Combinatorial Testing}, 601--609, 2012.
+\doi{10.1109/ICST.2012.147}.
+
+\bibitem{godsil}
+C.~D. Godsil. Inverses of trees. \emph{Combinatorica}, 5, 33--39, 1985.
+Lemma~2.1, as restated in~\cite{barik}.
+\doi{10.1007/BF02579440}.
+
+\bibitem{barik}
+Sasmita Barik, Shaun M. Fallat and Debabrota Mondal.
+Minimizing the smallest positive eigenvalue over bipartite and bipartite
+bicyclic graphs with a unique perfect matching.
+\emph{Linear Algebra and its Applications}, 740, 103--138, 2026.
+Lemma~1. \doi{10.1016/j.laa.2026.03.023}.
 \end{thebibliography}
 \end{document}
