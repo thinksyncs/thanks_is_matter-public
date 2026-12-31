@@ -2,7 +2,7 @@
 
 *A Decision Test and Paired Audit for AI Assistants*
 
-**[Preprint](paper.pdf)** · [arXiv source archive](thanks-is-matter-arxiv.tar.gz) · [Submission details](ARXIV.md) · [TeX](paper.tex) · [Bibliography](refs.bib) · [Review record](../reviews/arxiv/README.md) · [Cloud build](https://github.com/thinksyncs/thanks_is_matter-public/actions/runs/52963425462)
+**[Preprint](paper.pdf)** · [arXiv source archive](thanks-is-matter-arxiv.tar.gz) · [Submission details](ARXIV.md) · [TeX](paper.tex) · [Bibliography](refs.bib) · [Review record](../reviews/arxiv/README.md) · [Cloud build](https://github.com/thinksyncs/thanks_is_matter-public/actions/runs/52972808892)
 
 This author preprint uses the official [ICML 2027 author kit](https://icml.cc/Conferences/2027/AuthorInstructions). It has not been submitted or accepted. The author is listed as an independent researcher in Japan. Correspondence goes to the public GitHub profile.
 
@@ -29,6 +29,7 @@ See the [experiment guide](../../EXPERIMENTS.md) for the underlying records and 
 
 ## Other editions
 
+- [11-page preprint with the earlier AI disclosure](https://github.com/thinksyncs/thanks_is_matter-public/blob/a0a4e76a2d01d328ba75d7cd35698584f02f5733/paper/icml/paper.pdf)
 - [11-page preprint before the abstract and conclusion edits](https://github.com/thinksyncs/thanks_is_matter-public/blob/089842e854170fac8c961a127c9925ccbb79191f/paper/icml/paper.pdf)
 - [Earlier 11-page preprint before the submission review](https://github.com/thinksyncs/thanks_is_matter-public/blob/368e5451af86a2305e9f21e0d406a00cdd9b9fd5/paper/icml/paper.pdf)
 - [Six-page preprint](archive/six-page.pdf) · [Source and build record at 89c2899](https://github.com/thinksyncs/thanks_is_matter-public/tree/89c2899c3eae5a0e148bfece9cfb6f67a47a1fdd/paper/icml)
